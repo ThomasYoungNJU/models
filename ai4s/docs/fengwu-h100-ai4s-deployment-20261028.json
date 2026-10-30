@@ -1,0 +1,204 @@
+{
+  "date": "2026-10-28",
+  "asset_uuid": "fd6fb2f2-1ea7-4d26-921a-87a5c74479af",
+  "host": "p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152",
+  "ip": "10.8.1.152",
+  "root": "/public-mixed/yanglei/Ai4s",
+  "version": "1.0.10",
+  "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "controlled_files": 378,
+  "container": {
+    "Id": "9b1896cd6c3864f5ae44bd7f5acd340d8fa2251a60c4d15716c90c241a687886",
+    "Name": "/yl-fengwu-h100-ai4s",
+    "Image": "sha256:71f70ba9183bccdd17d633ae494507d7656be2392d4c9c5185a0f6a9afcb507a",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 1519343,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-10-28T14:45:01.277349779Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/public-mixed/yanglei/Ai4s",
+        "Destination": "/public-mixed/yanglei/Ai4s",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/yanglei/TempFile/fengwu_h100_ai4s_20261028_v1",
+        "Destination": "/root/yanglei_fengwu_h100_cache",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "options": {
+      "Privileged": false,
+      "SecurityOpt": [
+        "seccomp=unconfined"
+      ],
+      "ShmSize": 17179869184,
+      "Ulimits": [
+        {
+          "Name": "memlock",
+          "Hard": -1,
+          "Soft": -1
+        },
+        {
+          "Name": "stack",
+          "Hard": 67108864,
+          "Soft": 67108864
+        }
+      ],
+      "DeviceRequests": [
+        {
+          "Driver": "",
+          "Count": -1,
+          "DeviceIDs": null,
+          "Capabilities": [
+            [
+              "gpu"
+            ]
+          ],
+          "Options": {}
+        }
+      ]
+    }
+  },
+  "cpu_and_assets_ready": true,
+  "gpu_qualified": false,
+  "GPU_job_submitted": false,
+  "FlagGems": "off",
+  "defaults": {
+    "inference_steps": 40,
+    "training_epochs": 400,
+    "data_refresh_epochs": 200,
+    "checkpoint_output": "last",
+    "pinned_D2H": "on",
+    "peak_TFLOPS": 494.5,
+    "timing_contract": "user_compute_v3"
+  },
+  "cpu_validation": {
+    "state": "complete",
+    "gpu_qualified": false,
+    "dependencies": {
+      "exit": 0,
+      "log": "/public-mixed/yanglei/Ai4s/deploy/dependency_install.log",
+      "sha256": "f14fe3f7a6a609e2932efadf0cd100b3f4d075020db06f8ba137c24b3d0362af"
+    },
+    "imports": {
+      "exit": 0,
+      "log": "/public-mixed/yanglei/Ai4s/deploy/dependency_imports.log",
+      "sha256": "48f36e3169c63680b6b2062b2948aa5a882ac330d993571ace2e74e2370af70f"
+    },
+    "cpu_tests": {
+      "exit": 0,
+      "log": "/public-mixed/yanglei/Ai4s/deploy/cpu_tests.log",
+      "sha256": "9561f1c681ea1d554e1a127a28e69b21e810ac4a95d1275679084d48b5952e1a"
+    },
+    "assets": {
+      "state": "complete",
+      "verified_files": 556,
+      "verified_bytes": 4575753671,
+      "all_full_SHA256_verified": true,
+      "source_manifest_sha256": "3b639c08c61cb9bc0cbc479ba2eb52f16877b99a89785974bbbefec93d6b693f",
+      "archive_sha256": "963a8f83a5fb7d0fc91bbef729900bf3bc1c28b3ec05f12cbdbf9304624eb3a6",
+      "archive_bytes": 3308547950,
+      "independently_rechecked": true
+    },
+    "data_cpu_check": {
+      "exit": 0,
+      "log": "/public-mixed/yanglei/Ai4s/deploy/data_cpu_check.log",
+      "sha256": "25035b9041b7fdb4da642f7e5a2069bd909af45e5ebb0e04dc088a693f13de97"
+    },
+    "source_verified_files": 378,
+    "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+    "manual_entry_dry_runs": [
+      {
+        "site": "infer",
+        "exit": 0
+      },
+      {
+        "site": "train",
+        "exit": 0
+      },
+      {
+        "site": "tests/train-short",
+        "exit": 0
+      }
+    ],
+    "host_output_bind_verified": true,
+    "cpu_and_assets_ready": true,
+    "gpu_validation_status": "not_run_all8_H100s_occupied_by_existing_vllm",
+    "elapsed_s": 44.71871885750443,
+    "completed_utc": "2026-10-28T15:21:30.347309+00:00"
+  },
+  "model_preflight": {
+    "model_checkpoint_CPU": {
+      "exit": 0,
+      "log": "/public-mixed/yanglei/Ai4s/deploy/model_checkpoint_CPU.log",
+      "text": "/public-mixed/yanglei/Ai4s/deploy/python_deps/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n{\"inference_model_constructed_CPU\": true, \"default_torch_load_passed\": true, \"strict_checkpoint_match\": true, \"parameter_count\": 427437066, \"cuda_initialized\": false, \"FlagGems_imported\": false}\n",
+      "sha256": "58e4820ab30637884192b4cf4f026f7ac9b8314d74903ff0bcadeeaceefa6d67"
+    },
+    "training_import_CPU": {
+      "exit": 0,
+      "log": "/public-mixed/yanglei/Ai4s/deploy/training_import_CPU.log",
+      "text": "CPU training entry import passed; CUDA not initialized; FlagGems not imported\n",
+      "sha256": "c0090b1158d1d3e8cce757532998b681afdf40f33a134b8dc8a30dcf692fbad9"
+    }
+  },
+  "busy_guard": {
+    "checked_utc": "2026-10-28T15:29:53.558868+00:00",
+    "manual_command": "cd /public-mixed/yanglei/Ai4s/infer && ./applepen.sh 0",
+    "expected_busy_refusal": true,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/public-mixed/yanglei/Ai4s/deploy/h100_launch.py\", line 47, in <module>\n    if __name__=='__main__':main()\n  File \"/public-mixed/yanglei/Ai4s/deploy/h100_launch.py\", line 40, in main\n    if occupied or int(g[3])>512 or int(g[4])>0:raise RuntimeError(f'Selected H100 {args.card} is occupied: memory={g[3]}MiB utilization={g[4]}%; '+repr(occupied))\nRuntimeError: Selected H100 0 is occupied: memory=73951MiB utilization=0%; ['GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b, 2827004, VLLM::Worker_TP8_EP8']\n",
+    "new_submission": false,
+    "GPU_job_started": false
+  },
+  "gpu_snapshot": {
+    "queried_utc": "2026-10-28T15:26:36.004187+00:00",
+    "gpus": [
+      "0, GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b, NVIDIA H100 80GB HBM3, 73951, 81559, 0",
+      "1, GPU-744b7c82-24a6-06f0-3dc9-0c79e6f7d5c0, NVIDIA H100 80GB HBM3, 73935, 81559, 0",
+      "2, GPU-b03c0406-423e-d1c7-0f99-35567ecc24e8, NVIDIA H100 80GB HBM3, 73945, 81559, 0",
+      "3, GPU-bd2f38bd-b073-edc9-8f73-029c907450b6, NVIDIA H100 80GB HBM3, 73929, 81559, 0",
+      "4, GPU-11866cad-e6f6-8354-279b-61853bd7ff95, NVIDIA H100 80GB HBM3, 73937, 81559, 0",
+      "5, GPU-bc395d08-a9ad-3aaf-0072-975181419520, NVIDIA H100 80GB HBM3, 73921, 81559, 0",
+      "6, GPU-5a0bcb8c-7b5a-1225-b2b6-fe8bec260532, NVIDIA H100 80GB HBM3, 73937, 81559, 0",
+      "7, GPU-07f05434-aa80-c796-a934-3049a0fd9d28, NVIDIA H100 80GB HBM3, 73915, 81559, 0"
+    ],
+    "processes": [
+      "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b, 2827004, VLLM::Worker_TP8_EP8, 73942",
+      "GPU-744b7c82-24a6-06f0-3dc9-0c79e6f7d5c0, 2827005, VLLM::Worker_TP9_EP9, 73926",
+      "GPU-b03c0406-423e-d1c7-0f99-35567ecc24e8, 2827006, VLLM::Worker_TP10_EP10, 73936",
+      "GPU-bd2f38bd-b073-edc9-8f73-029c907450b6, 2827007, VLLM::Worker_TP11_EP11, 73920",
+      "GPU-11866cad-e6f6-8354-279b-61853bd7ff95, 2827008, VLLM::Worker_TP12_EP12, 73928",
+      "GPU-bc395d08-a9ad-3aaf-0072-975181419520, 2827009, VLLM::Worker_TP13_EP13, 73912",
+      "GPU-5a0bcb8c-7b5a-1225-b2b6-fe8bec260532, 2827010, VLLM::Worker_TP14_EP14, 73928",
+      "GPU-07f05434-aa80-c796-a934-3049a0fd9d28, 2827011, VLLM::Worker_TP15_EP15, 73906"
+    ]
+  },
+  "new_run_measurements": {
+    "inference": null,
+    "training": null,
+    "pure_compute_s": null,
+    "end_to_end_s": null,
+    "MFU": null,
+    "reason": "No free GPU; existing vLLM occupies all eight H100s. Device validation pending."
+  },
+  "source_archive_sha256": "965efd54eb8e1a1b689db9b4c496486ec2d1d409bedf6118221bf358490fc826",
+  "asset_manifest_sha256": "3b639c08c61cb9bc0cbc479ba2eb52f16877b99a89785974bbbefec93d6b693f",
+  "asset_archive_sha256": "963a8f83a5fb7d0fc91bbef729900bf3bc1c28b3ec05f12cbdbf9304624eb3a6"
+}

@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "elapsed_s": 22.84299999999348,
+  "stdout": "sftp> reput \"D:/CodeXworkspace/TempFile/fengwu_h100_new_deploy_20261028_v1/h100-runtime-wheels.tar\" \"/yanglei_h100_wheelhouse_20261028_v1.tar.part\"\nsftp> bye\n",
+  "stderr": ""
+}

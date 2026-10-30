@@ -1,0 +1,2254 @@
+{
+  "generated_at": "2026-10-26T18:44:34.724946+08:00",
+  "version": "1.0.10",
+  "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "archive_sha256": "965efd54eb8e1a1b689db9b4c496486ec2d1d409bedf6118221bf358490fc826",
+  "long_training_not_waited_for_completion": true,
+  "platforms": [
+    {
+      "node": "ascend110",
+      "family": "ascend",
+      "label": "华为910C",
+      "host": "bm-jn-zs-zone1-910C-64G-10-110",
+      "card": 4,
+      "Ai4s": "/public-flash/yanglei/Ai4s",
+      "container": "yl-fengwu-910c",
+      "FG_original": {
+        "type": "unmodified_upstream_Git_archive",
+        "commit": "98fae44cdf2898f39c7f24f080d7c88b83d7c593",
+        "repository": "https://github.com/flagos-ai/FlagGems.git"
+      },
+      "FG_original_archive_sha256": "b41904476f9b71d259a9f9641ec3f36ea1a9326f00d914b588cccf672e7aa204",
+      "FG_pristine_files": 1697,
+      "FG_qualified_files": 1720,
+      "FG_delta_files": 35,
+      "FG_removed_files": 0,
+      "science": {
+        "phase": "infer_warm",
+        "tag": "ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_173355_843030_4137784_60456405",
+        "mean_relative_percent": 0.40203788838870835,
+        "worst_field": "v500",
+        "worst_relative_percent": 1.3003068568195495,
+        "Z500_relative_percent": 0.009567078740259501,
+        "passed_fields": 34,
+        "reference_sha256": "ef40446ff1b1f78b36c94db70cc40eeb6a44c85564e42c1becec7aeb3cb8917c",
+        "candidate_sha256": "bba61591fb8826de60482d28498538e4c2f732532677e9e78913abdff4bd2c11",
+        "scope": "240h, 34 fields, full 721x1440 grid; original diagnostic, NC units preserved; all40 structural checks passed",
+        "transfer_method": "Recomputed original diagnostic using locally cached bytes after full new-remote SHA256, size and every 1MiB chunk matched"
+      },
+      "short_loss": {
+        "node": "ascend110",
+        "phase": "short_warm",
+        "tag": "ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_174921_760013_412126_1022ca23",
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "threshold_percent": 5.0,
+        "relative_percent": {
+          "train_loss": 0.001521402124193626,
+          "val_loss": 0.003815843746637835
+        },
+        "passed": true,
+        "scope": "First three matched epochs only; not full400 convergence validation",
+        "rows": [
+          {
+            "step": 1,
+            "train_loss": 0.994031,
+            "val_loss": 0.314696
+          },
+          {
+            "step": 2,
+            "train_loss": 0.186192,
+            "val_loss": 0.026445
+          },
+          {
+            "step": 3,
+            "train_loss": -0.068614,
+            "val_loss": -0.209187
+          }
+        ],
+        "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb"
+      },
+      "runs": {
+        "infer_cold_v2": {
+          "tag": "ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_172726_518267_3945032_1c745f5e",
+          "command": [
+            "./applepen.sh",
+            "4"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/infer",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/infer/ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_172726_518267_3945032_1c745f5e",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_172726_518267_3945032_1c745f5e.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 47.69564858265221,
+              "accelerator_compute_s": 20.746739662252367,
+              "pure_compute_total_s": 47.69564858265221,
+              "CPU_math_s": 26.948908920399845,
+              "CPU_math_in_primary": true,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 47.97622137982398,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 26.948908920399845,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 1,
+              "pinned_bytes": 286554240,
+              "preparation_s": 0.3918916704133153,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": true
+            },
+            "program_total_s": 226.69839250016958,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：47.695649 秒；华为含CPU反归一化",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：20.746740 秒；CPU反归一化：26.948909 秒",
+              "【次指标】端到端时间：47.976221 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：226.698393 秒",
+              "  计算MFU：7.266821%；固定计算量 651.600000 TFLOP；峰值分母 188.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "ascend",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 188.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 7.266821082854806,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "infer_warm": {
+          "tag": "ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_173355_843030_4137784_60456405",
+          "command": [
+            "./applepen.sh",
+            "4"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/infer",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/infer/ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_173355_843030_4137784_60456405",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_173355_843030_4137784_60456405.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 21.65220017079264,
+              "accelerator_compute_s": 20.77215153258294,
+              "pure_compute_total_s": 21.65220017079264,
+              "CPU_math_s": 0.8800486382097006,
+              "CPU_math_in_primary": true,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 21.936996259726584,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.8800486382097006,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 1,
+              "pinned_bytes": 286554240,
+              "preparation_s": 0.3895540200173855,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": true
+            },
+            "program_total_s": 78.71962106972933,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：21.652200 秒；华为含CPU反归一化",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：20.772152 秒；CPU反归一化：0.880049 秒",
+              "【次指标】端到端时间：21.936996 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：78.719621 秒",
+              "  计算MFU：16.007415%；固定计算量 651.600000 TFLOP；峰值分母 188.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "ascend",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 188.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 16.00741457897592,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_cold": {
+          "tag": "ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_173838_558153_89149_6ac218a0",
+          "command": [
+            "./applepen.sh",
+            "4"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/ascend_short3/world_size1-ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_173838_558153_89149_6ac218a0",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_173838_558153_89149_6ac218a0.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 76.42632580566408,
+              "pure_compute_total_s": 76.42632580566408,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 71.64226855468752,
+                  "steps": 17,
+                  "first_step_s": 273.1559375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 4.784057250976562,
+                  "steps": 5,
+                  "first_step_s": 4.53053125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 344.7982060546875,
+                  "steps": 18,
+                  "first_step_s": 273.1559375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 9.314588500976562,
+                  "steps": 6,
+                  "first_step_s": 4.53053125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 273.1559375,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 4.53053125,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 354.1127945556641,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 401.8420162,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 371.6491954000667,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 401.539216959849,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：76.426326 秒",
+              "  训练计算：71.642269 秒；17个统计batch；首有效batch 273.155937 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：4.784057 秒；5个统计batch；首有效batch 4.530531 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：354.112795 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：401.842016 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：401.539217 秒",
+              "  trainer调用分项：371.649195 秒（不是训练端到端）",
+              "  计算MFU：8.276431%；固定计算量 1189.170000 TFLOP；峰值分母 188.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "ascend",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 188.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 8.276431286922795,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_warm": {
+          "tag": "ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_174921_760013_412126_1022ca23",
+          "command": [
+            "./applepen.sh",
+            "4"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/ascend_short3/world_size1-ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_174921_760013_412126_1022ca23",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_174921_760013_412126_1022ca23.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 77.14760363769531,
+              "pure_compute_total_s": 77.14760363769531,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 72.35160791015625,
+                  "steps": 17,
+                  "first_step_s": 14.9687490234375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 4.795995727539062,
+                  "steps": 5,
+                  "first_step_s": 1.586202392578125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 87.32035693359374,
+                  "steps": 18,
+                  "first_step_s": 14.9687490234375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 6.382198120117187,
+                  "steps": 6,
+                  "first_step_s": 1.586202392578125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 14.9687490234375,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 1.586202392578125,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 93.70255505371092,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 142.66330415,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 112.45314797013998,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 142.38907280005515,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：77.147604 秒",
+              "  训练计算：72.351608 秒；17个统计batch；首有效batch 14.968749 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：4.795996 秒；5个统计batch；首有效batch 1.586202 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：93.702555 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：142.663304 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：142.389073 秒",
+              "  trainer调用分项：112.453148 秒（不是训练端到端）",
+              "  计算MFU：8.199052%；固定计算量 1189.170000 TFLOP；峰值分母 188.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "ascend",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 188.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 8.19905226108005,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "long": {
+          "tag": "ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_175601_520220_609434_992e6381",
+          "command": [
+            "./applepen.sh",
+            "4"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/train",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/ascend/world_size1-ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_175601_520220_609434_992e6381",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_175601_520220_609434_992e6381.log",
+          "no_submission_exports": true,
+          "status": "submitted_healthy",
+          "initial_loss": [
+            {
+              "step": 1,
+              "train_loss": 0.994031,
+              "val_loss": 0.314696
+            }
+          ],
+          "refresh_epochs": 200,
+          "checkpoint_policy": "last, expected epoch400"
+        }
+      },
+      "host_outputs_verified": {
+        "all_output_paths_on_host_bind": true,
+        "host_container_same_dev_inode_and_prefix": true,
+        "FG_pristine_and_qualified_exact": true,
+        "FG_active_readonly": true,
+        "no_NC_checkpoint_or_loss_in_container_writable_layer": true
+      }
+    },
+    {
+      "node": "metax122",
+      "family": "metax",
+      "label": "沐曦C550",
+      "host": "bm-zksg-wx-zone1-d-mc550-64g-2-122",
+      "card": 0,
+      "Ai4s": "/public-flash/yanglei/Ai4s",
+      "container": "yl-fengwu-metax",
+      "FG_original": {
+        "type": "unmodified_upstream_Git_archive",
+        "commit": "bc598906b9e495907bc0efbf20e24302b339f2fe",
+        "repository": "https://github.com/flagos-ai/FlagGems.git"
+      },
+      "FG_original_archive_sha256": "68943436fc8f6fba32b539f9b6ac4aef59d4dadc3cc4b43828ace203094c3fea",
+      "FG_pristine_files": 1744,
+      "FG_qualified_files": 1760,
+      "FG_delta_files": 30,
+      "FG_removed_files": 0,
+      "science": {
+        "phase": "infer_warm",
+        "tag": "metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173255_681876_959625_0028f573",
+        "mean_relative_percent": 0.1582030820092967,
+        "worst_field": "v500",
+        "worst_relative_percent": 0.49104958271682503,
+        "Z500_relative_percent": 0.0038658101685127054,
+        "passed_fields": 34,
+        "reference_sha256": "ef40446ff1b1f78b36c94db70cc40eeb6a44c85564e42c1becec7aeb3cb8917c",
+        "candidate_sha256": "52b7d6da24e541e727e666708d9bc8306eb5908d425c1f111b74cbfecae7388c",
+        "scope": "240h, 34 fields, full 721x1440 grid; original diagnostic, NC units preserved; all40 structural checks passed",
+        "transfer_method": "Recomputed original diagnostic using locally cached bytes after full new-remote SHA256, size and every 1MiB chunk matched"
+      },
+      "short_loss": {
+        "node": "metax122",
+        "phase": "short_warm",
+        "tag": "metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_174736_912488_977681_67c8f0f9",
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "threshold_percent": 5.0,
+        "relative_percent": {
+          "train_loss": 0.003202951840420442,
+          "val_loss": 0.009267049098996963
+        },
+        "passed": true,
+        "scope": "First three matched epochs only; not full400 convergence validation",
+        "rows": [
+          {
+            "step": 1,
+            "train_loss": 0.994047,
+            "val_loss": 0.314706
+          },
+          {
+            "step": 2,
+            "train_loss": 0.186211,
+            "val_loss": 0.02647
+          },
+          {
+            "step": 3,
+            "train_loss": -0.06859,
+            "val_loss": -0.209186
+          }
+        ],
+        "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb"
+      },
+      "runs": {
+        "infer_cold": {
+          "tag": "metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_172618_354504_924191_cfc2cd1c",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/infer",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/infer/metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_172618_354504_924191_cfc2cd1c",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_172618_354504_924191_cfc2cd1c.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 22.534062638878822,
+              "accelerator_compute_s": 22.534062638878822,
+              "pure_compute_total_s": 22.534062638878822,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 23.28781640715897,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 73.17084639519453,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 282.05355753935874,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：22.534063 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：22.534063 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：23.287816 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：282.053558 秒",
+              "  计算MFU：18.072640%；固定计算量 651.600000 TFLOP；峰值分母 160.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "metax",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 160.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 18.072639919681283,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "infer_warm": {
+          "tag": "metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173255_681876_959625_0028f573",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/infer",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/infer/metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173255_681876_959625_0028f573",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173255_681876_959625_0028f573.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 22.53765639476478,
+              "accelerator_compute_s": 22.53765639476478,
+              "pure_compute_total_s": 22.53765639476478,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 23.24492834880948,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 14.928129058331251,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 118.86708658374846,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：22.537656 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：22.537656 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：23.244928 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：118.867087 秒",
+              "  计算MFU：18.069758%；固定计算量 651.600000 TFLOP；峰值分母 160.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "metax",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 160.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 18.06975813574827,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_cold": {
+          "tag": "metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173932_794515_964141_0cbaa79e",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/metax_short3/world_size1-metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173932_794515_964141_0cbaa79e",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173932_794515_964141_0cbaa79e.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 75.89193225097658,
+              "pure_compute_total_s": 75.89193225097658,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 69.55968725585939,
+                  "steps": 17,
+                  "first_step_s": 52.2214609375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 6.332244995117188,
+                  "steps": 5,
+                  "first_step_s": 2.24276318359375,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 121.78114819335939,
+                  "steps": 18,
+                  "first_step_s": 52.2214609375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 8.575008178710938,
+                  "steps": 6,
+                  "first_step_s": 2.24276318359375,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 52.2214609375,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 2.24276318359375,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 130.35615637207033,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 190.962068091,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 169.74968745745718,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 190.75026671402156,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：75.891932 秒",
+              "  训练计算：69.559687 秒；17个统计batch；首有效batch 52.221461 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：6.332245 秒；5个统计batch；首有效batch 2.242763 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：130.356156 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：190.962068 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：190.750267 秒",
+              "  trainer调用分项：169.749687 秒（不是训练端到端）",
+              "  计算MFU：9.793284%；固定计算量 1189.170000 TFLOP；峰值分母 160.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "metax",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 160.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 9.793284054780885,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_warm": {
+          "tag": "metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_174736_912488_977681_67c8f0f9",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/metax_short3/world_size1-metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_174736_912488_977681_67c8f0f9",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_174736_912488_977681_67c8f0f9.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 75.64163317871093,
+              "pure_compute_total_s": 75.64163317871093,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 69.3047060546875,
+                  "steps": 17,
+                  "first_step_s": 30.491900390625,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 6.336927124023438,
+                  "steps": 5,
+                  "first_step_s": 1.337116455078125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 99.7966064453125,
+                  "steps": 18,
+                  "first_step_s": 30.491900390625,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 7.674043579101563,
+                  "steps": 6,
+                  "first_step_s": 1.337116455078125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 30.491900390625,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 1.337116455078125,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 107.47065002441407,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 158.548257813,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 136.3200576119125,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 158.37429070845246,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：75.641633 秒",
+              "  训练计算：69.304706 秒；17个统计batch；首有效batch 30.491900 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：6.336927 秒；5个统计batch；首有效batch 1.337116 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：107.470650 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：158.548258 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：158.374291 秒",
+              "  trainer调用分项：136.320058 秒（不是训练端到端）",
+              "  计算MFU：9.825690%；固定计算量 1189.170000 TFLOP；峰值分母 160.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "metax",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 160.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 9.825690149286462,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "long": {
+          "tag": "metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_175416_468884_985307_8d74d7ba",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/train",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/metax/world_size1-metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_175416_468884_985307_8d74d7ba",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_175416_468884_985307_8d74d7ba.log",
+          "no_submission_exports": true,
+          "status": "submitted_healthy",
+          "initial_loss": [
+            {
+              "step": 1,
+              "train_loss": 0.994047,
+              "val_loss": 0.314706
+            }
+          ],
+          "refresh_epochs": 200,
+          "checkpoint_policy": "last, expected epoch400"
+        }
+      },
+      "host_outputs_verified": {
+        "all_output_paths_on_host_bind": true,
+        "host_container_same_dev_inode_and_prefix": true,
+        "FG_pristine_and_qualified_exact": true,
+        "FG_active_readonly": true,
+        "no_NC_checkpoint_or_loss_in_container_writable_layer": true
+      }
+    },
+    {
+      "node": "mthreads16",
+      "family": "mthreads",
+      "label": "摩尔线程S5000",
+      "host": "bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16",
+      "card": 7,
+      "Ai4s": "/datapool/yanglei/Ai4s",
+      "container": "yl-fengwu-moore-data-musa7",
+      "FG_original": {
+        "type": "unmodified_original_wheel",
+        "filename": "flag_gems-5.0.2-py3-none-any.whl",
+        "sha256": "d7c5a6121bf2d3f7daddde43bfa7cae739de6cb5b294dcfe7ae6173045c35552"
+      },
+      "FG_original_archive_sha256": "d7c5a6121bf2d3f7daddde43bfa7cae739de6cb5b294dcfe7ae6173045c35552",
+      "FG_pristine_files": 1396,
+      "FG_qualified_files": 1413,
+      "FG_delta_files": 27,
+      "FG_removed_files": 0,
+      "science": {
+        "phase": "infer_warm",
+        "tag": "mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173220_156884_3169175_6c2ea6ea",
+        "mean_relative_percent": 0.36969056171839026,
+        "worst_field": "v500",
+        "worst_relative_percent": 1.211676043946802,
+        "Z500_relative_percent": 0.009790456568567052,
+        "passed_fields": 34,
+        "reference_sha256": "ef40446ff1b1f78b36c94db70cc40eeb6a44c85564e42c1becec7aeb3cb8917c",
+        "candidate_sha256": "4aedd354d34582e2e5405d4e03820fd1932a4ac7d3fe73fc7255043495dbdd62",
+        "scope": "240h, 34 fields, full 721x1440 grid; original diagnostic, NC units preserved; all40 structural checks passed",
+        "transfer_method": "Recomputed original diagnostic using locally cached bytes after full new-remote SHA256, size and every 1MiB chunk matched"
+      },
+      "short_loss": {
+        "node": "mthreads16",
+        "phase": "short_warm",
+        "tag": "mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174237_285420_3209921_f2c823fe",
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "threshold_percent": 5.0,
+        "relative_percent": {
+          "train_loss": 0.04844464658629126,
+          "val_loss": 0.10193754008907187
+        },
+        "passed": true,
+        "scope": "First three matched epochs only; not full400 convergence validation",
+        "rows": [
+          {
+            "step": 1,
+            "train_loss": 0.993749,
+            "val_loss": 0.314827
+          },
+          {
+            "step": 2,
+            "train_loss": 0.186345,
+            "val_loss": 0.026624
+          },
+          {
+            "step": 3,
+            "train_loss": -0.068445,
+            "val_loss": -0.208951
+          }
+        ],
+        "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb"
+      },
+      "runs": {
+        "infer_cold": {
+          "tag": "mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_172558_262301_3134069_560eeeaa",
+          "command": [
+            "./applepen.sh",
+            "7"
+          ],
+          "cwd": "/datapool/yanglei/Ai4s/infer",
+          "run_dir": "/datapool/yanglei/Ai4s/results/infer/mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_172558_262301_3134069_560eeeaa",
+          "host_log": "/datapool/yanglei/Ai4s/logs/mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_172558_262301_3134069_560eeeaa.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 19.957709703594446,
+              "accelerator_compute_s": 19.957709703594446,
+              "pure_compute_total_s": 19.957709703594446,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 20.38266201503575,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 18.970307959243655,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 217.76436589099467,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：19.957710 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：19.957710 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：20.382662 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：217.764366 秒",
+              "  计算MFU：15.185599%；固定计算量 651.600000 TFLOP；峰值分母 215.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "mthreads",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 215.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 15.185598545271786,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "infer_warm": {
+          "tag": "mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173220_156884_3169175_6c2ea6ea",
+          "command": [
+            "./applepen.sh",
+            "7"
+          ],
+          "cwd": "/datapool/yanglei/Ai4s/infer",
+          "run_dir": "/datapool/yanglei/Ai4s/results/infer/mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173220_156884_3169175_6c2ea6ea",
+          "host_log": "/datapool/yanglei/Ai4s/logs/mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173220_156884_3169175_6c2ea6ea.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 19.93945997208357,
+              "accelerator_compute_s": 19.93945997208357,
+              "pure_compute_total_s": 19.93945997208357,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 20.365116333588958,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 17.754803070798516,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 187.98567905463278,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：19.939460 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：19.939460 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：20.365116 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：187.985679 秒",
+              "  计算MFU：15.199497%；固定计算量 651.600000 TFLOP；峰值分母 215.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "mthreads",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 215.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 15.199497271549788,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_cold": {
+          "tag": "mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173902_191317_3187588_8fde5a7c",
+          "command": [
+            "./applepen.sh",
+            "7"
+          ],
+          "cwd": "/datapool/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/datapool/yanglei/Ai4s/results/train/mthreads_short3/world_size1-mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173902_191317_3187588_8fde5a7c",
+          "host_log": "/datapool/yanglei/Ai4s/logs/mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173902_191317_3187588_8fde5a7c.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 50.329526062011745,
+              "pure_compute_total_s": 50.329526062011745,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 46.7574577636719,
+                  "steps": 17,
+                  "first_step_s": 45.8481640625,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 3.5720682983398433,
+                  "steps": 5,
+                  "first_step_s": 0.7152930297851563,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 92.6056218261719,
+                  "steps": 18,
+                  "first_step_s": 45.8481640625,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 4.287361328125,
+                  "steps": 6,
+                  "first_step_s": 0.7152930297851563,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 45.8481640625,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 0.7152930297851563,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 96.8929831542969,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 128.910611452,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 111.01373977959156,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 128.74036812409759,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：50.329526 秒",
+              "  训练计算：46.757458 秒；17个统计batch；首有效batch 45.848164 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：3.572068 秒；5个统计batch；首有效batch 0.715293 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：96.892983 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：128.910611 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：128.740368 秒",
+              "  trainer调用分项：111.013740 秒（不是训练端到端）",
+              "  计算MFU：10.989619%；固定计算量 1189.170000 TFLOP；峰值分母 215.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "mthreads",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 215.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 10.98961919291491,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_warm": {
+          "tag": "mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174237_285420_3209921_f2c823fe",
+          "command": [
+            "./applepen.sh",
+            "7"
+          ],
+          "cwd": "/datapool/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/datapool/yanglei/Ai4s/results/train/mthreads_short3/world_size1-mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174237_285420_3209921_f2c823fe",
+          "host_log": "/datapool/yanglei/Ai4s/logs/mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174237_285420_3209921_f2c823fe.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 50.31191925048825,
+              "pure_compute_total_s": 50.31191925048825,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 46.74316015624997,
+                  "steps": 17,
+                  "first_step_s": 28.94303125,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 3.568759094238281,
+                  "steps": 5,
+                  "first_step_s": 0.7145979614257812,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 75.68619140624997,
+                  "steps": 18,
+                  "first_step_s": 28.94303125,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 4.283357055664062,
+                  "steps": 6,
+                  "first_step_s": 0.7145979614257812,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 28.94303125,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 0.7145979614257812,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 79.96954846191403,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 109.783599431,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 93.53350759483874,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 109.60637764632702,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：50.311919 秒",
+              "  训练计算：46.743160 秒；17个统计batch；首有效batch 28.943031 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：3.568759 秒；5个统计batch；首有效batch 0.714598 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：79.969548 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：109.783599 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：109.606378 秒",
+              "  trainer调用分项：93.533508 秒（不是训练端到端）",
+              "  计算MFU：10.993465%；固定计算量 1189.170000 TFLOP；峰值分母 215.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "mthreads",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 215.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 10.993465044091472,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "long": {
+          "tag": "mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174811_044151_3224967_12bb8eaf",
+          "command": [
+            "./applepen.sh",
+            "7"
+          ],
+          "cwd": "/datapool/yanglei/Ai4s/train",
+          "run_dir": "/datapool/yanglei/Ai4s/results/train/mthreads/world_size1-mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174811_044151_3224967_12bb8eaf",
+          "host_log": "/datapool/yanglei/Ai4s/logs/mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174811_044151_3224967_12bb8eaf.log",
+          "no_submission_exports": true,
+          "status": "submitted_healthy",
+          "initial_loss": [
+            {
+              "step": 1,
+              "train_loss": 0.993749,
+              "val_loss": 0.314827
+            }
+          ],
+          "refresh_epochs": 200,
+          "checkpoint_policy": "last, expected epoch400"
+        }
+      },
+      "host_outputs_verified": {
+        "all_output_paths_on_host_bind": true,
+        "host_container_same_dev_inode_and_prefix": true,
+        "FG_pristine_and_qualified_exact": true,
+        "FG_active_readonly": true,
+        "no_NC_checkpoint_or_loss_in_container_writable_layer": true
+      }
+    },
+    {
+      "node": "thead229",
+      "family": "thead",
+      "label": "平头哥PPU",
+      "host": "dsw-766246-9578bd86-vmm4s",
+      "card": 0,
+      "Ai4s": "/mnt/cpfs/yanglei/Ai4s",
+      "container": "yl-fengwu-pingtou-shared",
+      "FG_original": {
+        "type": "unmodified_upstream_Git_archive",
+        "commit": "6d8afe3d04d5280a4ed0a971583031f3fe3abe48",
+        "repository": "https://github.com/flagos-ai/FlagGems.git"
+      },
+      "FG_original_archive_sha256": "cf1ef2a71f9b814b76131a319c5d52c17abab3b0ba32ecdcd473f117d9d8ec91",
+      "FG_pristine_files": 1658,
+      "FG_qualified_files": 1677,
+      "FG_delta_files": 31,
+      "FG_removed_files": 0,
+      "science": {
+        "phase": "infer_warm",
+        "tag": "thead_infer_dsw-766246-9578bd86-vmm4s_20261026_102631_088153_527780_5f675206",
+        "mean_relative_percent": 0.16512527723463422,
+        "worst_field": "v500",
+        "worst_relative_percent": 0.5072162652722714,
+        "Z500_relative_percent": 0.0035082421631557246,
+        "passed_fields": 34,
+        "reference_sha256": "ef40446ff1b1f78b36c94db70cc40eeb6a44c85564e42c1becec7aeb3cb8917c",
+        "candidate_sha256": "264eb92a13cc8874baa12f783d1c4e426fc42de5f963027ba1bb650d6153d705",
+        "scope": "240h, 34 fields, full 721x1440 grid; original diagnostic, NC units preserved; all40 structural checks passed",
+        "transfer_method": "Recomputed original diagnostic using locally cached bytes after full new-remote SHA256, size and every 1MiB chunk matched"
+      },
+      "short_loss": {
+        "node": "thead229",
+        "phase": "short_warm",
+        "tag": "thead_train_dsw-766246-9578bd86-vmm4s_20261026_103335_584551_537953_61fedd51",
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "threshold_percent": 5.0,
+        "relative_percent": {
+          "train_loss": 0.0003202951840463781,
+          "val_loss": 0.0019987752958655386
+        },
+        "passed": true,
+        "scope": "First three matched epochs only; not full400 convergence validation",
+        "rows": [
+          {
+            "step": 1,
+            "train_loss": 0.994043,
+            "val_loss": 0.314692
+          },
+          {
+            "step": 2,
+            "train_loss": 0.186197,
+            "val_loss": 0.026446
+          },
+          {
+            "step": 3,
+            "train_loss": -0.068612,
+            "val_loss": -0.209206
+          }
+        ],
+        "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb"
+      },
+      "runs": {
+        "infer_cold_v2": {
+          "tag": "thead_infer_dsw-766246-9578bd86-vmm4s_20261026_095635_734738_480637_358c2c7a",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/mnt/cpfs/yanglei/Ai4s/infer",
+          "run_dir": "/mnt/cpfs/yanglei/Ai4s/results/infer/thead_infer_dsw-766246-9578bd86-vmm4s_20261026_095635_734738_480637_358c2c7a",
+          "host_log": "/mnt/cpfs/yanglei/Ai4s/logs/thead_infer_dsw-766246-9578bd86-vmm4s_20261026_095635_734738_480637_358c2c7a.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 20.69140627468005,
+              "accelerator_compute_s": 20.69140627468005,
+              "pure_compute_total_s": 20.69140627468005,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 21.495647091884166,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 12.712324845604599,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 1681.009261973668,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：20.691406 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：20.691406 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：21.495647 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：1681.009262 秒",
+              "  计算MFU：48.448207%；固定计算量 651.600000 TFLOP；峰值分母 65.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "thead",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 65.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 48.44820720031217,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "infer_warm": {
+          "tag": "thead_infer_dsw-766246-9578bd86-vmm4s_20261026_102631_088153_527780_5f675206",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/mnt/cpfs/yanglei/Ai4s/infer",
+          "run_dir": "/mnt/cpfs/yanglei/Ai4s/results/infer/thead_infer_dsw-766246-9578bd86-vmm4s_20261026_102631_088153_527780_5f675206",
+          "host_log": "/mnt/cpfs/yanglei/Ai4s/logs/thead_infer_dsw-766246-9578bd86-vmm4s_20261026_102631_088153_527780_5f675206.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 20.694749631453305,
+              "accelerator_compute_s": 20.694749631453305,
+              "pure_compute_total_s": 20.694749631453305,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 21.498859712854028,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 8.837367502972484,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 175.61175412125885,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：20.694750 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：20.694750 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：21.498860 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：175.611754 秒",
+              "  计算MFU：48.440380%；固定计算量 651.600000 TFLOP；峰值分母 65.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "thead",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 65.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 48.440380111578065,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_cold": {
+          "tag": "thead_train_dsw-766246-9578bd86-vmm4s_20261026_103100_753316_533448_a70e1e8b",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/mnt/cpfs/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/mnt/cpfs/yanglei/Ai4s/results/train/thead_short3/world_size1-thead_train_dsw-766246-9578bd86-vmm4s_20261026_103100_753316_533448_a70e1e8b",
+          "host_log": "/mnt/cpfs/yanglei/Ai4s/logs/thead_train_dsw-766246-9578bd86-vmm4s_20261026_103100_753316_533448_a70e1e8b.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 40.71737310791015,
+              "pure_compute_total_s": 40.71737310791015,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 37.095446533203116,
+                  "steps": 17,
+                  "first_step_s": 2.432546630859375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 3.6219265747070315,
+                  "steps": 5,
+                  "first_step_s": 0.7233627319335938,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 39.527993164062494,
+                  "steps": 18,
+                  "first_step_s": 2.432546630859375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 4.345289306640625,
+                  "steps": 6,
+                  "first_step_s": 0.7233627319335938,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 2.432546630859375,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 0.7233627319335938,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 43.87328247070312,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 114.117424164,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 95.01687957672402,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 113.67032608529553,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：40.717373 秒",
+              "  训练计算：37.095447 秒；17个统计batch；首有效batch 2.432547 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：3.621927 秒；5个统计batch；首有效batch 0.723363 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：43.873282 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：114.117424 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：113.670326 秒",
+              "  trainer调用分项：95.016880 秒（不是训练端到端）",
+              "  计算MFU：44.931492%；固定计算量 1189.170000 TFLOP；峰值分母 65.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "thead",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 65.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 44.931491598039585,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_warm": {
+          "tag": "thead_train_dsw-766246-9578bd86-vmm4s_20261026_103335_584551_537953_61fedd51",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/mnt/cpfs/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/mnt/cpfs/yanglei/Ai4s/results/train/thead_short3/world_size1-thead_train_dsw-766246-9578bd86-vmm4s_20261026_103335_584551_537953_61fedd51",
+          "host_log": "/mnt/cpfs/yanglei/Ai4s/logs/thead_train_dsw-766246-9578bd86-vmm4s_20261026_103335_584551_537953_61fedd51.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 40.90078405761719,
+              "pure_compute_total_s": 40.90078405761719,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 37.286875,
+                  "steps": 17,
+                  "first_step_s": 2.29584375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 3.613909057617187,
+                  "steps": 5,
+                  "first_step_s": 0.7249417724609375,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 39.582718750000005,
+                  "steps": 18,
+                  "first_step_s": 2.29584375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 4.338850830078124,
+                  "steps": 6,
+                  "first_step_s": 0.7249417724609375,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 2.29584375,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 0.7249417724609375,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 43.92156958007813,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 104.90130598,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 84.84039977518842,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 104.4580402825959,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：40.900784 秒",
+              "  训练计算：37.286875 秒；17个统计batch；首有效batch 2.295844 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：3.613909 秒；5个统计batch；首有效batch 0.724942 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：43.921570 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：104.901306 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：104.458040 秒",
+              "  trainer调用分项：84.840400 秒（不是训练端到端）",
+              "  计算MFU：44.730006%；固定计算量 1189.170000 TFLOP；峰值分母 65.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "thead",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 65.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 44.73000578950004,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "long": {
+          "tag": "thead_train_dsw-766246-9578bd86-vmm4s_20261026_103607_095390_541692_5fe2e90b",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/mnt/cpfs/yanglei/Ai4s/train",
+          "run_dir": "/mnt/cpfs/yanglei/Ai4s/results/train/thead/world_size1-thead_train_dsw-766246-9578bd86-vmm4s_20261026_103607_095390_541692_5fe2e90b",
+          "host_log": "/mnt/cpfs/yanglei/Ai4s/logs/thead_train_dsw-766246-9578bd86-vmm4s_20261026_103607_095390_541692_5fe2e90b.log",
+          "no_submission_exports": true,
+          "status": "submitted_healthy",
+          "initial_loss": [
+            {
+              "step": 1,
+              "train_loss": 0.994043,
+              "val_loss": 0.314692
+            }
+          ],
+          "refresh_epochs": 200,
+          "checkpoint_policy": "last, expected epoch400"
+        }
+      },
+      "host_outputs_verified": {
+        "all_output_paths_on_host_bind": true,
+        "host_container_same_dev_inode_and_prefix": true,
+        "FG_pristine_and_qualified_exact": true,
+        "FG_active_readonly": true,
+        "no_NC_checkpoint_or_loss_in_container_writable_layer": true
+      }
+    },
+    {
+      "node": "hygon1_2",
+      "family": "hcu",
+      "label": "海光BW1101",
+      "host": "bm-srwl-sh-zone9-d-bw1100-144g-1-2",
+      "card": 0,
+      "Ai4s": "/public-flash/yanglei/Ai4s",
+      "container": "yl-fengwu-hygon",
+      "FG_original": {
+        "type": "unmodified_upstream_Git_archive",
+        "commit": "6d8afe3d04d5280a4ed0a971583031f3fe3abe48",
+        "repository": "https://github.com/flagos-ai/FlagGems.git"
+      },
+      "FG_original_archive_sha256": "cf1ef2a71f9b814b76131a319c5d52c17abab3b0ba32ecdcd473f117d9d8ec91",
+      "FG_pristine_files": 1658,
+      "FG_qualified_files": 1663,
+      "FG_delta_files": 66,
+      "FG_removed_files": 15,
+      "science": {
+        "phase": "infer_warm",
+        "tag": "hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173544_924797_1079629_85df612f",
+        "mean_relative_percent": 0.4392374834313061,
+        "worst_field": "v500",
+        "worst_relative_percent": 1.4253264021057306,
+        "Z500_relative_percent": 0.009890892405804107,
+        "passed_fields": 34,
+        "reference_sha256": "ef40446ff1b1f78b36c94db70cc40eeb6a44c85564e42c1becec7aeb3cb8917c",
+        "candidate_sha256": "663aa5e032a5c4cec49d95b5f03384de8b2fa253f2160d771f678745886dbf09",
+        "scope": "240h, 34 fields, full 721x1440 grid; original diagnostic, NC units preserved; all40 structural checks passed",
+        "transfer_method": "Recomputed original diagnostic using locally cached bytes after full new-remote SHA256, size and every 1MiB chunk matched"
+      },
+      "short_loss": {
+        "node": "hygon1_2",
+        "phase": "short_warm",
+        "tag": "hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174758_192335_1114547_6a6ad05c",
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "threshold_percent": 5.0,
+        "relative_percent": {
+          "train_loss": 0.0018416973082322253,
+          "val_loss": 0.004906084817115334
+        },
+        "passed": true,
+        "scope": "First three matched epochs only; not full400 convergence validation",
+        "rows": [
+          {
+            "step": 1,
+            "train_loss": 0.994029,
+            "val_loss": 0.314691
+          },
+          {
+            "step": 2,
+            "train_loss": 0.186186,
+            "val_loss": 0.026445
+          },
+          {
+            "step": 3,
+            "train_loss": -0.06861,
+            "val_loss": -0.209176
+          }
+        ],
+        "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb"
+      },
+      "runs": {
+        "infer_cold_v2": {
+          "tag": "hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173007_213033_1060093_a18094be",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/infer",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/infer/hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173007_213033_1060093_a18094be",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173007_213033_1060093_a18094be.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 25.927221828955226,
+              "accelerator_compute_s": 25.927221828955226,
+              "pure_compute_total_s": 25.927221828955226,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 26.526594204013236,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 9.714649364934303,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 235.23906566901132,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：25.927222 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：25.927222 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：26.526594 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：235.239066 秒",
+              "  计算MFU：14.783463%；固定计算量 651.600000 TFLOP；峰值分母 170.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "hcu",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 170.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 14.7834627317841,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "infer_warm": {
+          "tag": "hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173544_924797_1079629_85df612f",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/infer",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/infer/hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173544_924797_1079629_85df612f",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173544_924797_1079629_85df612f.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 25.421597559121437,
+              "accelerator_compute_s": 25.421597559121437,
+              "pure_compute_total_s": 25.421597559121437,
+              "CPU_math_s": 0.0,
+              "CPU_math_in_primary": false,
+              "steps": 40,
+              "method": "existing_synchronized_compute_wall_segments",
+              "effective_TFLOP": 651.5999999999999,
+              "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+              "timing_contract": "user_compute_v3",
+              "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 26.02532243600581,
+            "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+            "CPU_compute_s": 0.0,
+            "output_transfer": {
+              "state": "enabled",
+              "mode": "preallocated_pinned_host_output",
+              "pinned_slots": 40,
+              "pinned_bytes": 22924339200,
+              "preparation_s": 9.593063266947865,
+              "allocation_scope": "untimed warmup before formal inference loop",
+              "formal_copies": 40,
+              "full_tensor_warmup_bitwise_equal": true,
+              "actual_copy_and_completion_inside_loop": true,
+              "reuse_only_before_original_independent_host_denormalization": false
+            },
+            "program_total_s": 111.44871552404948,
+            "workload": "infer",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 推理结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：25.421598 秒",
+              "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+              "  accelerator compute：25.421598 秒；CPU反归一化：0.000000 秒",
+              "【次指标】端到端时间：26.025322 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+              "程序总墙钟（Python入口至最终计时点）：111.448716 秒",
+              "  计算MFU：15.077499%；固定计算量 651.600000 TFLOP；峰值分母 170.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "hcu",
+              "effective_TFLOP": 651.5999999999999,
+              "peak_TFLOPS": 170.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 15.077499230945474,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_cold": {
+          "tag": "hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174005_290916_1092312_a8a50b11",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/hcu_short3/world_size1-hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174005_290916_1092312_a8a50b11",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174005_290916_1092312_a8a50b11.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 74.26802893066406,
+              "pure_compute_total_s": 74.26802893066406,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 67.7328271484375,
+                  "steps": 17,
+                  "first_step_s": 55.2663125,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 6.535201782226563,
+                  "steps": 5,
+                  "first_step_s": 1.3976544189453124,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 122.99913964843749,
+                  "steps": 18,
+                  "first_step_s": 55.2663125,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 7.932856201171876,
+                  "steps": 6,
+                  "first_step_s": 1.3976544189453124,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 55.2663125,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 1.3976544189453124,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 130.93199584960936,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 182.08199959,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 159.96009159798268,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 181.64496645296458,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：74.268029 秒",
+              "  训练计算：67.732827 秒；17个统计batch；首有效batch 55.266312 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：6.535202 秒；5个统计batch；首有效batch 1.397654 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：130.931996 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：182.082000 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：181.644966 秒",
+              "  trainer调用分项：159.960092 秒（不是训练端到端）",
+              "  计算MFU：9.418747%；固定计算量 1189.170000 TFLOP；峰值分母 170.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "hcu",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 170.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 9.418746865612121,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "short_warm": {
+          "tag": "hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174758_192335_1114547_6a6ad05c",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/tests/train-short",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/hcu_short3/world_size1-hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174758_192335_1114547_6a6ad05c",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_174758_192335_1114547_6a6ad05c.log",
+          "no_submission_exports": true,
+          "status": "passed",
+          "timing": {
+            "gpu_pure_compute": {
+              "state": "segmented_complete",
+              "gpu_pure_compute_s": 74.03063220214842,
+              "pure_compute_total_s": 74.03063220214842,
+              "CPU_math_s": 0.0,
+              "phases": {
+                "train": {
+                  "seconds": 67.50451586914062,
+                  "steps": 17,
+                  "first_step_s": 23.290896484375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  },
+                  "first_step_included": false
+                },
+                "validation": {
+                  "seconds": 6.5261163330078125,
+                  "steps": 5,
+                  "first_step_s": 1.3121358642578125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  },
+                  "first_step_included": false
+                }
+              },
+              "missing_segments": {},
+              "raw_phases": {
+                "train": {
+                  "seconds": 90.79541235351562,
+                  "steps": 18,
+                  "first_step_s": 23.290896484375,
+                  "methods": {
+                    "device_stream_event_segment": 18
+                  }
+                },
+                "validation": {
+                  "seconds": 7.838252197265625,
+                  "steps": 6,
+                  "first_step_s": 1.3121358642578125,
+                  "methods": {
+                    "device_stream_event_segment": 6
+                  }
+                }
+              },
+              "cold_excluded": {
+                "train": {
+                  "seconds": 23.290896484375,
+                  "steps": 1
+                },
+                "validation": {
+                  "seconds": 1.3121358642578125,
+                  "steps": 1
+                }
+              },
+              "raw_compute_s": 98.63366455078125,
+              "training_scope": {
+                "run_kind": "short",
+                "executed_epochs": 3,
+                "cold_start_policy": "exclude_first_effective_batch_per_phase"
+              },
+              "effective_TFLOP": 1189.17,
+              "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+              "timing_contract": "user_compute_v3",
+              "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+            },
+            "timing_contract": "user_compute_v3",
+            "end_to_end_s": 139.651087601,
+            "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+            "CPU_compute_s": 0.0,
+            "trainer_call_s": 117.43436833901796,
+            "end_to_end_clock_source": "host_launcher_to_completion",
+            "program_total_s": 139.2236257980112,
+            "workload": "train",
+            "completed": true,
+            "final_summary_lines": [
+              "==============================================================================",
+              "FengWu 训练结束：最终计时摘要 [完成]",
+              "【主指标】GPU上纯计算时间：74.030632 秒",
+              "  训练计算：67.504516 秒；17个统计batch；首有效batch 23.290896 秒（短测已剔除，计算量同步扣除）",
+              "  验证计算：6.526116 秒；5个统计batch；首有效batch 1.312136 秒（短测已剔除，计算量同步扣除）",
+              "  原始全部有效批次计算：98.633665 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+              "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+              "【次指标】端到端时间：139.651088 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+              "程序总墙钟（Python入口至最终计时点）：139.223626 秒",
+              "  trainer调用分项：117.434368 秒（不是训练端到端）",
+              "  计算MFU：9.448950%；固定计算量 1189.170000 TFLOP；峰值分母 170.000000 TFLOPS。",
+              "=============================================================================="
+            ],
+            "accounting": {
+              "platform": "hcu",
+              "effective_TFLOP": 1189.17,
+              "peak_TFLOPS": 170.0,
+              "peak_source": "user_project_comparison_convention",
+              "MFU_percent": 9.448950304730506,
+              "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+            }
+          }
+        },
+        "long": {
+          "tag": "hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_175422_564528_1133124_c53e54ef",
+          "command": [
+            "./applepen.sh",
+            "0"
+          ],
+          "cwd": "/public-flash/yanglei/Ai4s/train",
+          "run_dir": "/public-flash/yanglei/Ai4s/results/train/hcu/world_size1-hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_175422_564528_1133124_c53e54ef",
+          "host_log": "/public-flash/yanglei/Ai4s/logs/hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_175422_564528_1133124_c53e54ef.log",
+          "no_submission_exports": true,
+          "status": "submitted_healthy",
+          "initial_loss": [
+            {
+              "step": 1,
+              "train_loss": 0.994029,
+              "val_loss": 0.314691
+            }
+          ],
+          "refresh_epochs": 200,
+          "checkpoint_policy": "last, expected epoch400"
+        }
+      },
+      "host_outputs_verified": {
+        "all_output_paths_on_host_bind": true,
+        "host_container_same_dev_inode_and_prefix": true,
+        "FG_pristine_and_qualified_exact": true,
+        "FG_active_readonly": true,
+        "no_NC_checkpoint_or_loss_in_container_writable_layer": true
+      }
+    }
+  ]
+}

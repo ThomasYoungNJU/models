@@ -1,0 +1,102 @@
+{
+  "version": "hcu-gfx938-inference-v1-20261020",
+  "runtime": {
+    "architecture": "gfx938",
+    "torch": "2.10.0",
+    "hip": "6.3.26093",
+    "triton": "3.5.0"
+  },
+  "source_SHA256": {
+    "FengWu/networks/LGUnet_all.py": "2918a2ad02006f7117b336444ec01c0d54f04d476808f52848b102e0aecd67c7",
+    "FengWu/networks/utils/Attention.py": "b5df946b903ba92889ee105389645154d0c39afd97d5903d28210c0ff90cc643",
+    "FengWu/networks/utils/hcu_infer_opt/__init__.py": "51f94b47ddf1cd22a09a9bc1643f6a7998a8aebe927888c291eeab472a1a604c",
+    "FengWu/networks/utils/hcu_infer_opt/gfx938.py": "cf55be6c49218f781293ce3214070c119c4171c0a4ce3b010ab03e5e90f8d901",
+    "FengWu/networks/utils/mthreads_infer_opt/round2/selected_norm.py": "7184abce4db7c2167d9bdccf04c9e788551adbf4c8862e09016c11ee5bae741f",
+    "FengWu/networks/utils/thead_infer_opt/denorm_candidate.py": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
+    "FengWu/networks/utils/thead_infer_opt/mask_cache.py": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
+    "FengWu/networks/utils/thead_infer_opt/masked_softmax.py": "d4d500239df4261e19936961b41cd071d05307c5db0d611e3c6432df9da84101",
+    "FengWu/networks/utils/thead_infer_opt/rope_pair.py": "ae43158376869118d0310201a591466043fdd278a2be57b2c7dd2be4de9bf828",
+    "FengWu/networks/utils/thead_infer_opt/window_fused.py": "565e477c8025bc46fcc99517dfe2bb2ba9939057275b10352b5e7fe939a72b68",
+    "fengwu_gems/inference/__init__.py": "a81f6f33b3f3d29626f4320e923b9a66f0fa5c32a643456230629b9f87f11bfc",
+    "fengwu_gems/inference/hcu/__init__.py": "045bca97181c0ddc32f51111f7ec4c69a095310d45e7bc9282137425ded6397e",
+    "fengwu_gems/inference/hcu/branch_streams.py": "b583e03c450335525c5dccf51895423b288b6acca971884946563b748a8e63e0",
+    "fengwu_gems/inference/hcu/layouts.py": "bb815dd41ef715b214f80c8948fba5f79c9ad7913969ef450edb3b710490c974",
+    "fengwu_gems/inference/hcu/private_blas.py": "e63e08c691a28c4b3c3692017ba60f9f643ececb3990c488b9b7857074b57eaa",
+    "fengwu_gems/inference/hcu/private_xf32.py": "e39513c06891784aa907d3c60f1407b742f6073eff60cf64098876f2d088cded",
+    "fengwu_gems/inference/hcu/qualified_shapes.json": "374908e770676cc0c9113d0470e4609dce90b737a5aa905bbc3168dd1582f333",
+    "fengwu_gems/inference/hcu/residual_norm.py": "cb929969776c5489228ce04129d4b0950eec9d40e59fa97b7d0a524a4ed3adea",
+    "fengwu_gems/inference/hcu/routing.py": "35694c66354a906c5006051b9d4d1442402901bbe5829b83a0117434326ea766",
+    "fengwu_gems/inference/hcu/scaled_rne.py": "303879b442237dab2efcad9c3ddf3c4d1593de5a81ad631839026e102f8302cb"
+  },
+  "inference_asset_SHA256": {
+    "2023010200_fengwu_inpt.npy": "5446cf5e92d702fe867df9169eb9f6ed552c318014d727332af1c942d1dafce6",
+    "data_mean.npy": "e7f1276309f30eccea9bd22df8ef3a81e7229e5be58ce2dfed77101e674983af",
+    "data_std.npy": "fb4344358691f26eb0797611db7000d9837d7577f7a9c38420b02bcbcdb83087",
+    "fengwu_v1_converted.pth": "4aa073536669957a305b47e250141e310fb889214b48edf0d1c47ccf36738449"
+  },
+  "mathematical_function_AST_SHA256": {
+    "scaled_rne.py": {
+      "checked_product": "ab2a8b76888a78a304acc0fd879f7fb689ddb95c4900a45d485e86208b58979d",
+      "rne": "1d45291cd0f1b3f84ea9a953512af36ab5100ef95df3467852c287e434b238e5",
+      "maxima": "c162a13a6e82ab6072a51caadc47bd90ec3ac28eb123ec0a528faa23402ebceb",
+      "scales": "3be156e9c908bd333aa6b53275f96a22abafe09e49395e7b655379b8e76a70f7",
+      "packing": "991f23c4af666e90335faec6b3e3ed5c62b5ca8cf557cb6d8e906a6d06105b10",
+      "product": "e36a2f109237e5d5e8c79ad5198b3f3744eccb34f910c6204fb401093403cd98",
+      "pack": "465a42f72a7e58d951365a1ea84820b03f39947506d9aaf736332ded76fc7135",
+      "run": "da03cd023d943ce71158a980068f234a2d8ae24b3a34ec04613452e403cea02f",
+      "run_checked": "e2b3d0ac334bf95e8f53e1266532e0a17327a16f1db142bda12c3c5ff99259f0",
+      "run_mul": "59a1358f70a9d003f61353049869e5bfa52acf177a19136b971805ace4432ccf"
+    },
+    "private_blas.py": {
+      "checked": "c3ceb5649ddd1a2da07e66bd9177dae41f8a7c764d7661697df733fb14b42e81",
+      "library": "8d168cf24f677e641e9f3d6468a8facf691a26be90f22685e378ba2c7c7c593b",
+      "handle": "41eab2b29982cfafdbbdd3a69b5abefe2fbd641a96c6cf7eb8963449db18d62c",
+      "close": "d965912b587e07f241044bb5fbe0fe774a4f64db77901de1fe2206040adaaca8",
+      "rescale": "2ab4b2c4d735cd9b898a0967deaa6c2ddf635f67ddfe84fb84547edcc2a4e45a",
+      "run": "763bc7d25ec744b5531a5289b449839477161033be0a8f9a08281428fd73692d",
+      "run_mul": "6a1eee3d85e4175c04207dcb9d2ed7bc1a9f746b4741b6e29ca2b836cb921541"
+    },
+    "private_xf32.py": {
+      "handle": "db3061cbe787ce67069123f6b3eb99d500ca55092a54b5e6bcbffc1d04df7610",
+      "close": "5e1fe63d6702855fe919241a5fbae7e225b005a590f20df45800b552bc75025b",
+      "pack_kernel": "b2c906f144076bac9235a049b609405ef8f4f15083f35138b1eaa1230c0bdb27",
+      "bias_kernel": "f78006e449f0cd2058a86ec36fa7a67f16fdc6c5fe54eec37f2776cd84e4b519",
+      "pack": "da621893506cb6a7c68469c6c4bf740922e0fe055db0e1893fc62144f8e5d2d8",
+      "run": "65ec1394ec39aaa0783d0bc5691ebeb3be37bffc2d85dfbb0698113ef37d19f6"
+    },
+    "residual_norm.py": {
+      "fused": "5dc8debde703ddc1830e1888b1544c75004bac78c30fb4e59a270ebee23509cb",
+      "add_norm": "b4622b6e0ce6b0dc713f7c0c0112494281cee9872b7658d171be255b9545ad12",
+      "install": "5163ffd1023f079e9a5e4f2370b4ec63d1d6cbd3d3f28171dc999dad9965f145"
+    },
+    "branch_streams.py": {
+      "record": "dcb60dfa5d0351e6338c738ddd47ee9316e241ed4244785363d7d4935c466aec",
+      "execute": "cee812900268c0a648c87e37af87ac22d2a01226a30b3c7c6d68aa180e109b7a",
+      "join": "7464e5ae791f425a2c44f5728f0130f1e8ef00eddfe2903c38f7069dbf7d3a1d",
+      "close": "aeb8e71ad718000e420659da59f125fa419f534202c107492c3bf0316bb807cb",
+      "install": "f6e7453f74e2f3e867e719811d4dae526fb0456825878f36f101c07789ea211c"
+    }
+  },
+  "policy": {
+    "workers": 2,
+    "linear_contracts": 8,
+    "public_dtype": "FP32",
+    "AMP": false,
+    "native_BLAS_is_not_FG": true
+  },
+  "evidence": {
+    "stage": "full_parallel40",
+    "compute_s": 26.17359589471016,
+    "merged_semantic_kinds": [
+      17,
+      20
+    ],
+    "H100_fixed_NC_fields_pass": [
+      34,
+      34
+    ],
+    "peak_TFLOPS": 170,
+    "peak_source": "user comparison convention, 20261020",
+    "historical_raw_240T_unchanged": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "hostname": "p-ef-ch-su02-gpu41-h1-aq-2f-2-cm-284-7-8u-1-41",
+  "CPU_tests_after_GPU_runtime_exit": 0,
+  "CPU_tests_tail": "_boundaries) ... ok\ntest_invalid_interval (test_resident_data.Schedule.test_invalid_interval) ... ok\n\n----------------------------------------------------------------------\nRan 73 tests in 2.005s\n\nOK\n",
+  "reference_variables_saved_not_sourced": true,
+  "model_version": "1.0.10",
+  "GPU_runtime_ready": true,
+  "GPU_model_qualification_pending": true
+}

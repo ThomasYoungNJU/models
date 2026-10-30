@@ -1,0 +1,416 @@
+{
+  "tag": "h10041_long_20261030_v1",
+  "node": "h10041",
+  "hostname": "p-ef-ch-su02-gpu41-h1-aq-2f-2-cm-284-7-8u-1-41",
+  "collected_utc": "2026-10-30T05:52:26.298097+00:00",
+  "completed": true,
+  "completion": {
+    "exit": 0,
+    "tag": "h10041_long_20261030_v1",
+    "workload": "train",
+    "host_driver_start_ns": 1793328188127307929,
+    "finished_ns": 1793331643442761992,
+    "finished_utc": "2026-10-30T03:40:43.442772+00:00"
+  },
+  "intent": {
+    "hostname": "p-ef-ch-su02-gpu41-h1-aq-2f-2-cm-284-7-8u-1-41",
+    "container_id": "c9c420607093b039961b56ca44e64658c4b042534891a037773a2c199b9b7187",
+    "tag": "h10041_long_20261030_v1",
+    "workload": "train",
+    "site": {
+      "platform": "nvidia",
+      "family": "h100",
+      "workload": "train",
+      "container": "yl-fengwu-h100-ai4s",
+      "defaults": {
+        "FENGWU_FLAGGEMS": "off",
+        "FENGWU_TIMING": "1",
+        "FENGWU_FP32_ACCEL": "auto",
+        "FENGWU_PINNED_D2H": "on",
+        "FENGWU_CHECKPOINT_OUTPUT": "last",
+        "FENGWU_DATA_CACHE_MAX_GIB": "8",
+        "FENGWU_PEAK_TFLOPS": "494.5",
+        "TMPDIR": "/root/yanglei_fengwu_h100_cache/tmp",
+        "TRITON_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/triton",
+        "TORCHINDUCTOR_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/inductor",
+        "CUDA_CACHE_PATH": "/root/yanglei_fengwu_h100_cache/cuda",
+        "TORCH_EXTENSIONS_DIR": "/root/yanglei_fengwu_h100_cache/extensions",
+        "FENGWU_H100_COMPILE_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/h100",
+        "XDG_CACHE_HOME": "/root/yanglei_fengwu_h100_cache/xdg",
+        "HF_HOME": "/root/yanglei_fengwu_h100_cache/hf",
+        "FENGWU_CONFIG": "/public-mixed/yanglei/Ai4s/configs/h100.yaml",
+        "FENGWU_DATA_REFRESH_EPOCHS": "200"
+      }
+    },
+    "command": [
+      "docker",
+      "exec",
+      "-w",
+      "/public-mixed/yanglei/Ai4s/fengwu/FengWu_train",
+      "-e",
+      "CUDA_CACHE_PATH=/root/yanglei_fengwu_h100_cache/cuda",
+      "-e",
+      "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+      "-e",
+      "CUDA_VISIBLE_DEVICES=GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9",
+      "-e",
+      "FENGWU_BACKGROUND=1",
+      "-e",
+      "FENGWU_CHECKPOINT_OUTPUT=last",
+      "-e",
+      "FENGWU_CONFIG=/public-mixed/yanglei/Ai4s/configs/h100.yaml",
+      "-e",
+      "FENGWU_DATA_CACHE_MAX_GIB=8",
+      "-e",
+      "FENGWU_DATA_REFRESH_EPOCHS=200",
+      "-e",
+      "FENGWU_DESC=h10041_long_20261030_v1",
+      "-e",
+      "FENGWU_DEVICE=0",
+      "-e",
+      "FENGWU_FLAGGEMS=off",
+      "-e",
+      "FENGWU_FP32_ACCEL=auto",
+      "-e",
+      "FENGWU_H100_COMPILE_CACHE_DIR=/root/yanglei_fengwu_h100_cache/h100",
+      "-e",
+      "FENGWU_IDENTITY_FILE=/public-mixed/yanglei/Ai4s/results/identities/h10041_long_20261030_v1.json",
+      "-e",
+      "FENGWU_LOG=/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+      "-e",
+      "FENGWU_OUTDIR=/public-mixed/yanglei/Ai4s/results/train",
+      "-e",
+      "FENGWU_PEAK_TFLOPS=494.5",
+      "-e",
+      "FENGWU_PINNED_D2H=on",
+      "-e",
+      "FENGWU_PLATFORM=nvidia",
+      "-e",
+      "FENGWU_TIMING=1",
+      "-e",
+      "FENGWU_TRAIN_START_NS=1793328187694466422",
+      "-e",
+      "HF_HOME=/root/yanglei_fengwu_h100_cache/hf",
+      "-e",
+      "MAX_JOBS=2",
+      "-e",
+      "MKL_NUM_THREADS=4",
+      "-e",
+      "OMP_NUM_THREADS=4",
+      "-e",
+      "OPENBLAS_NUM_THREADS=1",
+      "-e",
+      "PYTHONPATH=/public-mixed/yanglei/Ai4s/deploy/python_deps",
+      "-e",
+      "TMPDIR=/root/yanglei_fengwu_h100_cache/tmp",
+      "-e",
+      "TORCHINDUCTOR_CACHE_DIR=/root/yanglei_fengwu_h100_cache/inductor",
+      "-e",
+      "TORCHINDUCTOR_COMPILE_THREADS=2",
+      "-e",
+      "TORCH_EXTENSIONS_DIR=/root/yanglei_fengwu_h100_cache/extensions",
+      "-e",
+      "TRITON_CACHE_DIR=/root/yanglei_fengwu_h100_cache/triton",
+      "-e",
+      "XDG_CACHE_HOME=/root/yanglei_fengwu_h100_cache/xdg",
+      "yl-fengwu-h100-ai4s",
+      "bash",
+      "./run_train.sh"
+    ],
+    "manual_command": [
+      "./applepen.sh",
+      "1"
+    ],
+    "host_log": "/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+    "physical_device": 1,
+    "uuid": "GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9",
+    "visible_logical_device": 0,
+    "controls": {
+      "FENGWU_DESC": "h10041_long_20261030_v1",
+      "FENGWU_FLAGGEMS": "off",
+      "FENGWU_TIMING": "1",
+      "FENGWU_FP32_ACCEL": "auto",
+      "FENGWU_PINNED_D2H": "on",
+      "FENGWU_CHECKPOINT_OUTPUT": "last",
+      "FENGWU_DATA_CACHE_MAX_GIB": "8",
+      "FENGWU_PEAK_TFLOPS": "494.5",
+      "TMPDIR": "/root/yanglei_fengwu_h100_cache/tmp",
+      "TRITON_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/triton",
+      "TORCHINDUCTOR_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/inductor",
+      "CUDA_CACHE_PATH": "/root/yanglei_fengwu_h100_cache/cuda",
+      "TORCH_EXTENSIONS_DIR": "/root/yanglei_fengwu_h100_cache/extensions",
+      "FENGWU_H100_COMPILE_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/h100",
+      "XDG_CACHE_HOME": "/root/yanglei_fengwu_h100_cache/xdg",
+      "HF_HOME": "/root/yanglei_fengwu_h100_cache/hf",
+      "FENGWU_CONFIG": "/public-mixed/yanglei/Ai4s/configs/h100.yaml",
+      "FENGWU_DATA_REFRESH_EPOCHS": "200",
+      "FENGWU_BACKGROUND": "1",
+      "FENGWU_OUTDIR": "/public-mixed/yanglei/Ai4s/results/train",
+      "FENGWU_LOG": "/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+      "FENGWU_PLATFORM": "nvidia",
+      "FENGWU_DEVICE": "0",
+      "CUDA_VISIBLE_DEVICES": "GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TORCHINDUCTOR_COMPILE_THREADS": "2",
+      "MAX_JOBS": "2",
+      "PYTHONPATH": "/public-mixed/yanglei/Ai4s/deploy/python_deps",
+      "FENGWU_TRAIN_START_NS": "1793328187694466422",
+      "FENGWU_IDENTITY_FILE": "/public-mixed/yanglei/Ai4s/results/identities/h10041_long_20261030_v1.json"
+    },
+    "start_ns": 1793328187694466422,
+    "source_manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8"
+  },
+  "run_dir": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1",
+  "files": {
+    "host.log": {
+      "path": "/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+      "size": 1548830,
+      "inode": 4917639938,
+      "mtime_ns": 1793331643000000000,
+      "stable": true,
+      "sha256": "90a241feeaefd7213d4b133f576fa8baddcea93817bf76762587fec66c4c410e"
+    },
+    "submission/running_confirmation.json": {
+      "path": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/running_confirmation.json",
+      "size": 3085,
+      "inode": 5128764206,
+      "mtime_ns": 1793328246000000000,
+      "stable": true,
+      "sha256": "a5b0e457644be49d88c9ed3fb51522ff31f2998c79b95f2d9b44114dbe4ef12d"
+    },
+    "submission/completion.json": {
+      "path": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/completion.json",
+      "size": 214,
+      "inode": 5129129518,
+      "mtime_ns": 1793331643000000000,
+      "stable": true,
+      "sha256": "ea55ce2450332e7b240d4bda23f1569b4b9d0b4039be84eee74eecb682716275"
+    },
+    "submission/intent.json": {
+      "path": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/intent.json",
+      "size": 5326,
+      "inode": 6464989519,
+      "mtime_ns": 1793328188000000000,
+      "stable": true,
+      "sha256": "cc517d79c21309b5cd84cb5b837495edd07d863cc2abc0077326bde590f0542c"
+    },
+    "run/training_options.yaml": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/training_options.yaml",
+      "size": 3374,
+      "inode": 4768429652,
+      "mtime_ns": 1793328191000000000,
+      "stable": true,
+      "sha256": "b4ec1c9bba9637d7bfd54bd3e90f344338cc6d067b883ff122eb4f7aad14050e"
+    },
+    "run/iter.log": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/iter.log",
+      "size": 1547192,
+      "inode": 4768429908,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "319c42af248ed27ef1364007786a3ba38b576708a740d179fbd7a53750bbcbf4"
+    },
+    "run/resident_data.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/resident_data.json",
+      "size": 1222,
+      "inode": 4769640276,
+      "mtime_ns": 1793329918000000000,
+      "stable": true,
+      "sha256": "32e9c0ff731e2de786a3526f923ca3122bd8bed41dfe46368b0a6516f2c73b8f"
+    },
+    "run/checkpoint_output_policy.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_output_policy.json",
+      "size": 364,
+      "inode": 4770835028,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "6b19e1251b437e7822db58a2842b1a6bf78d9aa3c5b9af8177eaf9fcdfc8ed91"
+    },
+    "run/timing.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/timing.json",
+      "size": 3632,
+      "inode": 4770835284,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "92f06a6441ae4c7617e8dbbcc3b027e7bebe77739563bf8b6360be8c39b3b9a9"
+    },
+    "run/training_loss.jsonl": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/training_loss.jsonl",
+      "size": 24589,
+      "inode": 4859578165,
+      "mtime_ns": 1793331633000000000,
+      "stable": true,
+      "sha256": "5b33cfafb5d98793b0f61ef5fee69cdd462a21926e79b65d0b39281fd796ac54"
+    },
+    "run/project_flaggems_sources.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/project_flaggems_sources.json",
+      "size": 57,
+      "inode": 4862142517,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "e28aeb6f24bf39b53cbe4697f5cbd768dd48d6c7b5154afdd40e0687042c6c0e"
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_latest.pth",
+      "name": "checkpoint_latest.pth",
+      "size": 6850173899,
+      "inode": 4862131509,
+      "mtime_ns": 1793331641000000000,
+      "zip_members": 4714,
+      "pickle_members": [
+        "checkpoint_latest/data.pkl"
+      ]
+    }
+  ],
+  "own_tag_processes": [],
+  "current_source_files": 378,
+  "current_sources_exact": true,
+  "source_manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "loss_rows": 400,
+  "loss_finite": true,
+  "loss_steps_contiguous": true,
+  "terminal_policy_verified": true,
+  "timing": {
+    "gpu_pure_compute": {
+      "state": "segmented_complete",
+      "gpu_pure_compute_s": 3379.034780059813,
+      "pure_compute_total_s": 3379.034780059813,
+      "CPU_math_s": 0.0,
+      "phases": {
+        "train": {
+          "seconds": 3103.8755480957016,
+          "steps": 2400,
+          "first_step_s": 1.8729189453125,
+          "methods": {
+            "device_stream_event_segment": 2400
+          },
+          "first_step_included": true
+        },
+        "validation": {
+          "seconds": 275.15923196411137,
+          "steps": 800,
+          "first_step_s": 0.3380292053222656,
+          "methods": {
+            "device_stream_event_segment": 800
+          },
+          "first_step_included": true
+        }
+      },
+      "missing_segments": {},
+      "raw_phases": {
+        "train": {
+          "seconds": 3103.8755480957016,
+          "steps": 2400,
+          "first_step_s": 1.8729189453125,
+          "methods": {
+            "device_stream_event_segment": 2400
+          }
+        },
+        "validation": {
+          "seconds": 275.15923196411137,
+          "steps": 800,
+          "first_step_s": 0.3380292053222656,
+          "methods": {
+            "device_stream_event_segment": 800
+          }
+        }
+      },
+      "cold_excluded": {},
+      "raw_compute_s": 3379.034780059813,
+      "training_scope": {
+        "run_kind": "long",
+        "executed_epochs": 400,
+        "cold_start_policy": "include_first_effective_batches"
+      },
+      "effective_TFLOP": 169416.0,
+      "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+      "timing_contract": "user_compute_v3",
+      "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+    },
+    "timing_contract": "user_compute_v3",
+    "end_to_end_s": 3454.920678721,
+    "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+    "CPU_compute_s": 0.0,
+    "trainer_call_s": 3440.578370570205,
+    "end_to_end_clock_source": "host_launcher_to_completion",
+    "program_total_s": 3454.2632680935785,
+    "workload": "train",
+    "completed": true,
+    "final_summary_lines": [
+      "==============================================================================",
+      "FengWu 训练结束：最终计时摘要 [完成]",
+      "【主指标】GPU上纯计算时间：3379.034780 秒",
+      "  训练计算：3103.875548 秒；2400个统计batch；首有效batch 1.872919 秒（长测已计入）",
+      "  验证计算：275.159232 秒；800个统计batch；首有效batch 0.338029 秒（长测已计入）",
+      "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+      "【次指标】端到端时间：3454.920679 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+      "程序总墙钟（Python入口至最终计时点）：3454.263268 秒",
+      "  trainer调用分项：3440.578371 秒（不是训练端到端）",
+      "  计算MFU：10.139008%；固定计算量 169416.000000 TFLOP；峰值分母 494.500000 TFLOPS。",
+      "=============================================================================="
+    ],
+    "accounting": {
+      "platform": "nvidia",
+      "effective_TFLOP": 169416.0,
+      "peak_TFLOPS": 494.5,
+      "peak_source": "explicit_FENGWU_PEAK_TFLOPS",
+      "MFU_percent": 10.139008000010673,
+      "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+    }
+  },
+  "resident_data": {
+    "mode": "periodic_device_resident",
+    "refresh_epochs": 200,
+    "configured_device_budget_gib": 8.0,
+    "expected_device_bytes": 5157976320,
+    "unique_frames": 8,
+    "unique_pairs": 6,
+    "samples": {
+      "train": 6,
+      "test": 2
+    },
+    "refresh_events": [
+      {
+        "epoch": 1,
+        "unique_frames": 8,
+        "device_bytes_uploaded": 5157976320,
+        "read_normalize_s": 1.7362024765461683,
+        "cpu_pack_s": 0.4095709202811122,
+        "h2d_completed_s": 0.6258203918114305,
+        "total_s": 2.771593788638711,
+        "memory_reserved_bytes": 7501512704,
+        "max_memory_allocated_bytes": 7470223360
+      },
+      {
+        "epoch": 201,
+        "unique_frames": 8,
+        "device_bytes_uploaded": 5157976320,
+        "read_normalize_s": 1.7442806009203196,
+        "cpu_pack_s": 0.41197921987622976,
+        "h2d_completed_s": 0.6203569872304797,
+        "total_s": 2.776616808027029,
+        "memory_reserved_bytes": 51237617664,
+        "max_memory_allocated_bytes": 45845080064
+      }
+    ],
+    "cpu_preprocessing": "original Dataset.get_data then CPU torch.cat/float",
+    "shuffle": "original sampler and batch_sampler; per-iterator CPU base seed preserved",
+    "timing": "refresh included in full E2E; outside pure compute windows"
+  },
+  "checkpoint_policy": {
+    "policy": "last",
+    "expected_final_epoch": 400,
+    "written_epochs": [
+      400
+    ],
+    "activation_checkpoint_unchanged": true,
+    "payload": "original full model/optimizer/lr_scheduler/epoch/metric_best",
+    "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_latest.pth",
+    "checkpoint_writing_enabled": true
+  }
+}

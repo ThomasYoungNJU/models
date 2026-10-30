@@ -1,0 +1,25 @@
+{
+  "platform": "nvidia",
+  "family": "h100",
+  "workload": "train",
+  "container": "yl-fengwu-h100-ai4s",
+  "defaults": {
+    "FENGWU_FLAGGEMS": "off",
+    "FENGWU_TIMING": "1",
+    "FENGWU_FP32_ACCEL": "auto",
+    "FENGWU_PINNED_D2H": "on",
+    "FENGWU_CHECKPOINT_OUTPUT": "last",
+    "FENGWU_DATA_CACHE_MAX_GIB": "8",
+    "FENGWU_PEAK_TFLOPS": "494.5",
+    "TMPDIR": "/root/yanglei_fengwu_h100_cache/tmp",
+    "TRITON_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/triton",
+    "TORCHINDUCTOR_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/inductor",
+    "CUDA_CACHE_PATH": "/root/yanglei_fengwu_h100_cache/cuda",
+    "TORCH_EXTENSIONS_DIR": "/root/yanglei_fengwu_h100_cache/extensions",
+    "FENGWU_H100_COMPILE_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/h100",
+    "XDG_CACHE_HOME": "/root/yanglei_fengwu_h100_cache/xdg",
+    "HF_HOME": "/root/yanglei_fengwu_h100_cache/hf",
+    "FENGWU_CONFIG": "/public-mixed/yanglei/Ai4s/configs/h100_short3.yaml",
+    "FENGWU_DATA_REFRESH_EPOCHS": "2"
+  }
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export FENGWU_TRAIN_START_NS="${FENGWU_TRAIN_START_NS:-$(date +%s%N)}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT_DIR}"

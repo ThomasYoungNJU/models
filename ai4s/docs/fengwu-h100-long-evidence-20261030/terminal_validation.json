@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "tag": "h10041_long_20261030_v1",
+  "epochs": 400,
+  "batches": {
+    "train": 2400,
+    "validation": 800
+  },
+  "all400_loss_finite": true,
+  "loss_steps_contiguous": true,
+  "complete_loss_reference_gate_passed": true,
+  "refresh_epochs": [
+    1,
+    201
+  ],
+  "checkpoint_written_epochs": [
+    400
+  ],
+  "checkpoint_epoch": 400,
+  "checkpoint_all_tensors_cpu": true,
+  "checkpoint_floating_tensors_finite": true,
+  "Adam_steps": [
+    2400.0
+  ],
+  "scheduler_epochs": 400,
+  "scheduler_steps": 2400,
+  "metric_best_matches_loss": true,
+  "FlagGems": "off",
+  "source_files_exact": 378,
+  "source_manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "no_own_tag_processes": true,
+  "source_file_stability": true
+}

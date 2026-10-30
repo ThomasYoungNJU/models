@@ -1,0 +1,30 @@
+{
+  "hosts": {
+    "p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152": {
+      "node": "h100152",
+      "role": "primary",
+      "uuid": "fd6fb2f2-1ea7-4d26-921a-87a5c74479af",
+      "ip": "10.8.1.152",
+      "container_id": "9b1896cd6c3864f5ae44bd7f5acd340d8fa2251a60c4d15716c90c241a687886",
+      "ready_file": "/public-mixed/yanglei/Ai4s/deploy/nodes/h100152/deployment_ready.json",
+      "GPU_runtime_ready": false,
+      "GPU_model_qualified": false,
+      "qualification_note": "CPU-only; personal container lacks NVIDIA devices; GPU injection and model acceptance required before use"
+    },
+    "p-ef-ch-su02-gpu41-h1-aq-2f-2-cm-284-7-8u-1-41": {
+      "node": "h10041",
+      "role": "secondary",
+      "uuid": "fd6fb2f2-1ea7-4d26-921a-87a5c74411af",
+      "ip": "10.8.1.41",
+      "container_id": "c9c420607093b039961b56ca44e64658c4b042534891a037773a2c199b9b7187",
+      "ready_file": "/public-mixed/yanglei/Ai4s/deploy/nodes/h10041/deployment_ready.json",
+      "GPU_runtime_ready": true,
+      "GPU_model_qualified": true,
+      "qualified_card": 1,
+      "qualification_file": "/public-mixed/yanglei/Ai4s/deploy/nodes/h10041/deployment_ready.json",
+      "long_run_tag": "h10041_long_20261030_v1"
+    }
+  },
+  "shared_root": "/public-mixed/yanglei/Ai4s",
+  "FlagGems": "off"
+}

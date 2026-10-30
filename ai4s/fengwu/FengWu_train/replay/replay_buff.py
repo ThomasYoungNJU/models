@@ -25,7 +25,7 @@ class replay_buff():
         self.buffer['target_idx'] = np.zeros((max_size, 1), dtype=np.uint32)
         if weighted:
             self.buffer['counter'] = np.zeros((max_size, 1), dtype=np.uint32)
-
+            
 
     def store(self, inp_data, tar_idx, counter=None):
 
@@ -47,7 +47,7 @@ class replay_buff():
                 if self.size > self.max_size:
                     self.size = self.max_size
 
-
+    
     def sample(self, batch_size, return_target=True, sample_num=1):
         idx = np.random.permutation(self.size)
         inp = copy.deepcopy(self.buffer['inp'][idx[0:batch_size]])

@@ -1,0 +1,869 @@
+{
+  "platform": "thead",
+  "contracts": {
+    "mm": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              16200,
+              384
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              384,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              384,
+              768
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              1,
+              384
+            ]
+          }
+        ],
+        "inference_calls": 24,
+        "training_calls": 144,
+        "selection": [
+          "inference top2 or largest"
+        ],
+        "case_id": "mm_00"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              64800,
+              192
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              192,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              192,
+              384
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              1,
+              192
+            ]
+          }
+        ],
+        "inference_calls": 24,
+        "training_calls": 144,
+        "selection": [
+          "inference top2 or largest"
+        ],
+        "case_id": "mm_01"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              259200,
+              96
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              96,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              96,
+              384
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              384,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 0,
+        "training_calls": 288,
+        "selection": [
+          "training top2 or largest"
+        ],
+        "case_id": "mm_02"
+      }
+    ]
+  },
+  "evidence": {
+    "mm": [
+      {
+        "case": "mm_00",
+        "contract": {
+          "inputs": [
+            {
+              "path": "args[0]",
+              "kind": "tensor",
+              "shape": [
+                16200,
+                384
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "layout": "torch.strided",
+              "stride": [
+                384,
+                1
+              ]
+            },
+            {
+              "path": "args[1]",
+              "kind": "tensor",
+              "shape": [
+                384,
+                768
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "layout": "torch.strided",
+              "stride": [
+                1,
+                384
+              ]
+            }
+          ],
+          "inference_calls": 24,
+          "training_calls": 144,
+          "selection": [
+            "inference top2 or largest"
+          ],
+          "case_id": "mm_00"
+        },
+        "checks": [
+          {
+            "seed": 0,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.0005950927734375
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.0005950927734375
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 5.917411884581725e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 17,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00057220458984375
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00057220458984375
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 6.667200820231756e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 20261010,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00052642822265625
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00052642822265625
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 4.256835327964836e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 0,
+            "pattern": "zeros",
+            "fg_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 0.0,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 0,
+            "pattern": "ones",
+            "fg_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 0.0,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 71,
+            "pattern": "large",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 648.0
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 648.0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 48.32867777347565,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          }
+        ],
+        "passed": true,
+        "baseline_cpu_ops": [],
+        "timing": {
+          "torch_ms": 0.32491999864578247,
+          "fg_ms": 1.100600004196167,
+          "candidate_ms": 0.9749199748039246,
+          "speedup": 1.1289131750711325,
+          "samples": [
+            [
+              0.385560005903244,
+              0.3355199992656708,
+              0.3181599974632263,
+              0.3295600116252899,
+              0.31672000885009766,
+              0.330159991979599,
+              0.3224399983882904,
+              0.32491999864578247,
+              0.31703999638557434,
+              0.33243998885154724,
+              0.31648001074790955
+            ],
+            [
+              1.1461999416351318,
+              1.1068400144577026,
+              1.1028000116348267,
+              1.0998799800872803,
+              1.1100399494171143,
+              1.1034400463104248,
+              1.0994800329208374,
+              1.0998400449752808,
+              1.0954400300979614,
+              1.100600004196167,
+              1.096119999885559
+            ],
+            [
+              0.9837200045585632,
+              0.9746400117874146,
+              0.9749199748039246,
+              0.9755200147628784,
+              0.9751200079917908,
+              0.9728000164031982,
+              0.9717199802398682,
+              0.9708399772644043,
+              0.9747999906539917,
+              0.9751999974250793,
+              0.981440007686615
+            ]
+          ],
+          "baseline_kind": "current FlagGems"
+        },
+        "selected_configs": {}
+      },
+      {
+        "case": "mm_01",
+        "contract": {
+          "inputs": [
+            {
+              "path": "args[0]",
+              "kind": "tensor",
+              "shape": [
+                64800,
+                192
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "layout": "torch.strided",
+              "stride": [
+                192,
+                1
+              ]
+            },
+            {
+              "path": "args[1]",
+              "kind": "tensor",
+              "shape": [
+                192,
+                384
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "layout": "torch.strided",
+              "stride": [
+                1,
+                192
+              ]
+            }
+          ],
+          "inference_calls": 24,
+          "training_calls": 144,
+          "selection": [
+            "inference top2 or largest"
+          ],
+          "case_id": "mm_01"
+        },
+        "checks": [
+          {
+            "seed": 0,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.000244140625
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.000244140625
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 1.9852189328872782e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 17,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00026702880859375
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00026702880859375
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 2.1369407782856342e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 20261010,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00023651123046875
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00023651123046875
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 2.2779826224450517e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 0,
+            "pattern": "zeros",
+            "fg_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 0.0,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 0,
+            "pattern": "ones",
+            "fg_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 0.0,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 71,
+            "pattern": "large",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 232.0
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 232.0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 24.717410996556282,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          }
+        ],
+        "passed": true,
+        "baseline_cpu_ops": [],
+        "timing": {
+          "torch_ms": 0.34299999475479126,
+          "fg_ms": 1.125480055809021,
+          "candidate_ms": 0.9991599917411804,
+          "speedup": 1.1264262631730377,
+          "samples": [
+            [
+              0.3548800051212311,
+              0.3458000123500824,
+              0.3275200128555298,
+              0.3471600115299225,
+              0.32368001341819763,
+              0.35012000799179077,
+              0.3413200080394745,
+              0.3314799964427948,
+              0.3409999907016754,
+              0.35308000445365906,
+              0.34299999475479126
+            ],
+            [
+              1.1493200063705444,
+              1.129480004310608,
+              1.1284799575805664,
+              1.1297999620437622,
+              1.1272399425506592,
+              1.125440001487732,
+              1.1241600513458252,
+              1.125480055809021,
+              1.1253199577331543,
+              1.124959945678711,
+              1.1253199577331543
+            ],
+            [
+              1.0053600072860718,
+              0.9984800219535828,
+              0.998520016670227,
+              0.9991599917411804,
+              1.003440022468567,
+              0.9963600039482117,
+              1.0020400285720825,
+              0.9970800280570984,
+              1.0005199909210205,
+              0.9991199970245361,
+              1.0039199590682983
+            ]
+          ],
+          "baseline_kind": "current FlagGems"
+        },
+        "selected_configs": {}
+      },
+      {
+        "case": "mm_02",
+        "contract": {
+          "inputs": [
+            {
+              "path": "args[0]",
+              "kind": "tensor",
+              "shape": [
+                259200,
+                96
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "layout": "torch.strided",
+              "stride": [
+                96,
+                1
+              ]
+            },
+            {
+              "path": "args[1]",
+              "kind": "tensor",
+              "shape": [
+                96,
+                384
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "layout": "torch.strided",
+              "stride": [
+                384,
+                1
+              ]
+            }
+          ],
+          "inference_calls": 0,
+          "training_calls": 288,
+          "selection": [
+            "training top2 or largest"
+          ],
+          "case_id": "mm_02"
+        },
+        "checks": [
+          {
+            "seed": 0,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.000141143798828125
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.000141143798828125
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 1.062121114614456e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 17,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.0001373291015625
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.0001373291015625
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 1.386287846827372e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 20261010,
+            "pattern": "normal",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00012969970703125
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 0.00012969970703125
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 1.0018868344729981e-05,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 0,
+            "pattern": "zeros",
+            "fg_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 0.0,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 0,
+            "pattern": "ones",
+            "fg_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_torch": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 0.0,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          },
+          {
+            "seed": 71,
+            "pattern": "large",
+            "fg_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 128.0
+            },
+            "candidate_vs_torch": {
+              "passed": false,
+              "bitwise": false,
+              "max_abs": 128.0
+            },
+            "candidate_vs_fg": {
+              "passed": true,
+              "bitwise": true,
+              "max_abs": 0
+            },
+            "fp64": {
+              "passed": true,
+              "max_abs": 9.1439735814929,
+              "criterion": "CPU FP64 dot sample, 4*K*eps*sum_abs bound",
+              "points": 2048
+            }
+          }
+        ],
+        "passed": true,
+        "baseline_cpu_ops": [],
+        "timing": {
+          "torch_ms": 0.6674000024795532,
+          "fg_ms": 1.5825200080871582,
+          "candidate_ms": 1.1101200580596924,
+          "speedup": 1.4255395140352147,
+          "samples": [
+            [
+              0.6771199703216553,
+              0.6648399829864502,
+              0.670199990272522,
+              0.6636800169944763,
+              0.6508399844169617,
+              0.6841199994087219,
+              0.6840400099754333,
+              0.6620399951934814,
+              0.6674000024795532,
+              0.6687999963760376,
+              0.6666799783706665
+            ],
+            [
+              1.5825200080871582,
+              1.5805200338363647,
+              1.5840799808502197,
+              1.582319974899292,
+              1.5848400592803955,
+              1.5803200006484985,
+              1.5791599750518799,
+              1.579800009727478,
+              1.5855599641799927,
+              1.5841200351715088,
+              1.5978000164031982
+            ],
+            [
+              1.121359944343567,
+              1.10371994972229,
+              1.112280011177063,
+              1.1057599782943726,
+              1.1101200580596924,
+              1.1094800233840942,
+              1.1039999723434448,
+              1.1129599809646606,
+              1.1206799745559692,
+              1.1022000312805176,
+              1.1233199834823608
+            ]
+          ],
+          "baseline_kind": "current FlagGems"
+        },
+        "selected_configs": {}
+      }
+    ]
+  }
+}

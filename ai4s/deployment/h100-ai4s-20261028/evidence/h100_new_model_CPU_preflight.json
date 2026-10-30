@@ -1,0 +1,14 @@
+{
+  "model_checkpoint_CPU": {
+    "exit": 0,
+    "log": "/public-mixed/yanglei/Ai4s/deploy/model_checkpoint_CPU.log",
+    "text": "/public-mixed/yanglei/Ai4s/deploy/python_deps/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n{\"inference_model_constructed_CPU\": true, \"default_torch_load_passed\": true, \"strict_checkpoint_match\": true, \"parameter_count\": 427437066, \"cuda_initialized\": false, \"FlagGems_imported\": false}\n",
+    "sha256": "58e4820ab30637884192b4cf4f026f7ac9b8314d74903ff0bcadeeaceefa6d67"
+  },
+  "training_import_CPU": {
+    "exit": 0,
+    "log": "/public-mixed/yanglei/Ai4s/deploy/training_import_CPU.log",
+    "text": "CPU training entry import passed; CUDA not initialized; FlagGems not imported\n",
+    "sha256": "c0090b1158d1d3e8cce757532998b681afdf40f33a134b8dc8a30dcf692fbad9"
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "queried_utc": "2026-10-28T15:26:36.004187+00:00",
+  "hostname": "p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152",
+  "root": "/public-mixed/yanglei/Ai4s",
+  "files": {
+    "cpu_deployment_status.json": {
+      "sha256": "89a7ca6ff143dbf11f3c8111b071cc4c96a3f75873ac77451cc19f2305b3932c",
+      "value": {
+        "state": "complete",
+        "gpu_qualified": false,
+        "dependencies": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/dependency_install.log",
+          "sha256": "f14fe3f7a6a609e2932efadf0cd100b3f4d075020db06f8ba137c24b3d0362af"
+        },
+        "imports": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/dependency_imports.log",
+          "sha256": "48f36e3169c63680b6b2062b2948aa5a882ac330d993571ace2e74e2370af70f"
+        },
+        "cpu_tests": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/cpu_tests.log",
+          "sha256": "9561f1c681ea1d554e1a127a28e69b21e810ac4a95d1275679084d48b5952e1a"
+        },
+        "assets": {
+          "state": "complete",
+          "verified_files": 556,
+          "verified_bytes": 4575753671,
+          "all_full_SHA256_verified": true,
+          "source_manifest_sha256": "3b639c08c61cb9bc0cbc479ba2eb52f16877b99a89785974bbbefec93d6b693f",
+          "archive_sha256": "963a8f83a5fb7d0fc91bbef729900bf3bc1c28b3ec05f12cbdbf9304624eb3a6",
+          "archive_bytes": 3308547950,
+          "independently_rechecked": true
+        },
+        "data_cpu_check": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/data_cpu_check.log",
+          "sha256": "25035b9041b7fdb4da642f7e5a2069bd909af45e5ebb0e04dc088a693f13de97"
+        },
+        "source_verified_files": 378,
+        "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+        "manual_entry_dry_runs": [
+          {
+            "site": "infer",
+            "exit": 0
+          },
+          {
+            "site": "train",
+            "exit": 0
+          },
+          {
+            "site": "tests/train-short",
+            "exit": 0
+          }
+        ],
+        "host_output_bind_verified": true,
+        "cpu_and_assets_ready": true,
+        "gpu_validation_status": "not_run_all8_H100s_occupied_by_existing_vllm",
+        "elapsed_s": 44.71871885750443,
+        "completed_utc": "2026-10-28T15:21:30.347309+00:00"
+      }
+    },
+    "deployment_ready.json": {
+      "sha256": "89a7ca6ff143dbf11f3c8111b071cc4c96a3f75873ac77451cc19f2305b3932c",
+      "value": {
+        "state": "complete",
+        "gpu_qualified": false,
+        "dependencies": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/dependency_install.log",
+          "sha256": "f14fe3f7a6a609e2932efadf0cd100b3f4d075020db06f8ba137c24b3d0362af"
+        },
+        "imports": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/dependency_imports.log",
+          "sha256": "48f36e3169c63680b6b2062b2948aa5a882ac330d993571ace2e74e2370af70f"
+        },
+        "cpu_tests": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/cpu_tests.log",
+          "sha256": "9561f1c681ea1d554e1a127a28e69b21e810ac4a95d1275679084d48b5952e1a"
+        },
+        "assets": {
+          "state": "complete",
+          "verified_files": 556,
+          "verified_bytes": 4575753671,
+          "all_full_SHA256_verified": true,
+          "source_manifest_sha256": "3b639c08c61cb9bc0cbc479ba2eb52f16877b99a89785974bbbefec93d6b693f",
+          "archive_sha256": "963a8f83a5fb7d0fc91bbef729900bf3bc1c28b3ec05f12cbdbf9304624eb3a6",
+          "archive_bytes": 3308547950,
+          "independently_rechecked": true
+        },
+        "data_cpu_check": {
+          "exit": 0,
+          "log": "/public-mixed/yanglei/Ai4s/deploy/data_cpu_check.log",
+          "sha256": "25035b9041b7fdb4da642f7e5a2069bd909af45e5ebb0e04dc088a693f13de97"
+        },
+        "source_verified_files": 378,
+        "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+        "manual_entry_dry_runs": [
+          {
+            "site": "infer",
+            "exit": 0
+          },
+          {
+            "site": "train",
+            "exit": 0
+          },
+          {
+            "site": "tests/train-short",
+            "exit": 0
+          }
+        ],
+        "host_output_bind_verified": true,
+        "cpu_and_assets_ready": true,
+        "gpu_validation_status": "not_run_all8_H100s_occupied_by_existing_vllm",
+        "elapsed_s": 44.71871885750443,
+        "completed_utc": "2026-10-28T15:21:30.347309+00:00"
+      }
+    },
+    "asset_validation.json": {
+      "sha256": "01fafa30a27a159ae554bf2bbc27b346e875d761fc40d1f04b1d0329f403b32e",
+      "value": {
+        "state": "complete",
+        "verified_files": 556,
+        "verified_bytes": 4575753671,
+        "all_full_SHA256_verified": true,
+        "source_manifest_sha256": "3b639c08c61cb9bc0cbc479ba2eb52f16877b99a89785974bbbefec93d6b693f",
+        "archive_sha256": "963a8f83a5fb7d0fc91bbef729900bf3bc1c28b3ec05f12cbdbf9304624eb3a6",
+        "archive_bytes": 3308547950,
+        "independently_rechecked": true
+      }
+    },
+    "data_cpu_check.log": {
+      "sha256": "25035b9041b7fdb4da642f7e5a2069bd909af45e5ebb0e04dc088a693f13de97",
+      "value": "{\"npy_files\": 555, \"npy_dtype_counts\": {\"float64\": 2, \"float32\": 553}, \"inference_weight_tensors\": 1175, \"all_finite\": true, \"CPU_only\": true, \"cuda_initialized\": false, \"FlagGems_imported\": false}\n"
+    },
+    "dependency_imports.log": {
+      "sha256": "48f36e3169c63680b6b2062b2948aa5a882ac330d993571ace2e74e2370af70f",
+      "value": "{\"torch\": \"2.10.0a0+b558c986e8.nv25.11\", \"triton\": \"3.5.0\", \"timm\": \"1.0.22\", \"numpy\": \"2.1.0\", \"pandas\": \"2.3.3\", \"xarray\": \"2025.10.1\", \"netCDF4\": \"1.7.3\", \"h5py\": \"3.15.1\", \"cuda_initialized\": false, \"FlagGems_imported\": false, \"inductor_imported\": true}\n"
+    },
+    "infer_dry_run.json": {
+      "sha256": "cfcd8f98455d6fc6b5755f5120a07a3d836537ee8de5a7a9b3dfa22528bef2fe",
+      "value": {
+        "tag": "h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003",
+        "physical_device": 0,
+        "uuid": "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b",
+        "command": "docker exec -w /public-mixed/yanglei/Ai4s/fengwu/FengWu/networks -e CUDA_CACHE_PATH=/root/yanglei_fengwu_h100_cache/cuda -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CUDA_VISIBLE_DEVICES=GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b -e FENGWU_BACKGROUND=1 -e FENGWU_CHECKPOINT_OUTPUT=last -e FENGWU_DATA_CACHE_MAX_GIB=8 -e FENGWU_DEVICE=0 -e FENGWU_DRY_RUN=1 -e FENGWU_FLAGGEMS=off -e FENGWU_FP32_ACCEL=auto -e FENGWU_H100_COMPILE_CACHE_DIR=/root/yanglei_fengwu_h100_cache/h100 -e FENGWU_IDENTITY_FILE=/public-mixed/yanglei/Ai4s/results/identities/h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003.json -e FENGWU_LOG=/public-mixed/yanglei/Ai4s/logs/h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003.log -e FENGWU_MODEL_PATH=/public-mixed/yanglei/Ai4s/assets/model -e FENGWU_OUTPUT_DIR=/public-mixed/yanglei/Ai4s/results/infer/h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003 -e FENGWU_PEAK_TFLOPS=494.5 -e FENGWU_PINNED_D2H=on -e FENGWU_PLATFORM=nvidia -e FENGWU_PREDICT_STEPS=40 -e FENGWU_RUN_TAG=h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003 -e FENGWU_TIMING=1 -e FENGWU_TORCH_COMPILE=on -e HF_HOME=/root/yanglei_fengwu_h100_cache/hf -e MAX_JOBS=2 -e MKL_NUM_THREADS=4 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1 -e PYTHONPATH=/public-mixed/yanglei/Ai4s/deploy/python_deps -e TMPDIR=/root/yanglei_fengwu_h100_cache/tmp -e TORCHINDUCTOR_CACHE_DIR=/root/yanglei_fengwu_h100_cache/inductor -e TORCHINDUCTOR_COMPILE_THREADS=2 -e TORCH_EXTENSIONS_DIR=/root/yanglei_fengwu_h100_cache/extensions -e TRITON_CACHE_DIR=/root/yanglei_fengwu_h100_cache/triton -e XDG_CACHE_HOME=/root/yanglei_fengwu_h100_cache/xdg yl-fengwu-h100-ai4s python3 -B -u run_fengwu.py",
+        "controls": {
+          "FENGWU_DRY_RUN": "1",
+          "FENGWU_FLAGGEMS": "off",
+          "FENGWU_TIMING": "1",
+          "FENGWU_FP32_ACCEL": "auto",
+          "FENGWU_PINNED_D2H": "on",
+          "FENGWU_CHECKPOINT_OUTPUT": "last",
+          "FENGWU_DATA_CACHE_MAX_GIB": "8",
+          "FENGWU_PEAK_TFLOPS": "494.5",
+          "TMPDIR": "/root/yanglei_fengwu_h100_cache/tmp",
+          "TRITON_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/triton",
+          "TORCHINDUCTOR_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/inductor",
+          "CUDA_CACHE_PATH": "/root/yanglei_fengwu_h100_cache/cuda",
+          "TORCH_EXTENSIONS_DIR": "/root/yanglei_fengwu_h100_cache/extensions",
+          "FENGWU_H100_COMPILE_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/h100",
+          "XDG_CACHE_HOME": "/root/yanglei_fengwu_h100_cache/xdg",
+          "HF_HOME": "/root/yanglei_fengwu_h100_cache/hf",
+          "FENGWU_TORCH_COMPILE": "on",
+          "FENGWU_MODEL_PATH": "/public-mixed/yanglei/Ai4s/assets/model",
+          "FENGWU_PREDICT_STEPS": "40",
+          "FENGWU_BACKGROUND": "1",
+          "FENGWU_RUN_TAG": "h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003",
+          "FENGWU_OUTPUT_DIR": "/public-mixed/yanglei/Ai4s/results/infer/h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003",
+          "FENGWU_LOG": "/public-mixed/yanglei/Ai4s/logs/h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003.log",
+          "FENGWU_PLATFORM": "nvidia",
+          "FENGWU_DEVICE": "0",
+          "CUDA_VISIBLE_DEVICES": "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b",
+          "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+          "OMP_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TORCHINDUCTOR_COMPILE_THREADS": "2",
+          "MAX_JOBS": "2",
+          "PYTHONPATH": "/public-mixed/yanglei/Ai4s/deploy/python_deps",
+          "FENGWU_IDENTITY_FILE": "/public-mixed/yanglei/Ai4s/results/identities/h100_infer_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_700970_1595423_6c4b6003.json"
+        },
+        "dry_run": true,
+        "source_verified": {
+          "version": "1.0.10",
+          "files": 378,
+          "state": "source_integrity_only"
+        }
+      }
+    },
+    "train_dry_run.json": {
+      "sha256": "410eb3fb62fee6d72c9aefae823c6e217e5e35bd60f5ca0877537e918ec234a9",
+      "value": {
+        "tag": "h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35",
+        "physical_device": 0,
+        "uuid": "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b",
+        "command": "docker exec -w /public-mixed/yanglei/Ai4s/fengwu/FengWu_train -e CUDA_CACHE_PATH=/root/yanglei_fengwu_h100_cache/cuda -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CUDA_VISIBLE_DEVICES=GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b -e FENGWU_BACKGROUND=1 -e FENGWU_CHECKPOINT_OUTPUT=last -e FENGWU_CONFIG=/public-mixed/yanglei/Ai4s/configs/h100.yaml -e FENGWU_DATA_CACHE_MAX_GIB=8 -e FENGWU_DATA_REFRESH_EPOCHS=200 -e FENGWU_DESC=h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35 -e FENGWU_DEVICE=0 -e FENGWU_DRY_RUN=1 -e FENGWU_FLAGGEMS=off -e FENGWU_FP32_ACCEL=auto -e FENGWU_H100_COMPILE_CACHE_DIR=/root/yanglei_fengwu_h100_cache/h100 -e FENGWU_IDENTITY_FILE=/public-mixed/yanglei/Ai4s/results/identities/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35.json -e FENGWU_LOG=/public-mixed/yanglei/Ai4s/logs/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35.log -e FENGWU_OUTDIR=/public-mixed/yanglei/Ai4s/results/train -e FENGWU_PEAK_TFLOPS=494.5 -e FENGWU_PINNED_D2H=on -e FENGWU_PLATFORM=nvidia -e FENGWU_TIMING=1 -e FENGWU_TRAIN_START_NS=1793200889729355153 -e HF_HOME=/root/yanglei_fengwu_h100_cache/hf -e MAX_JOBS=2 -e MKL_NUM_THREADS=4 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1 -e PYTHONPATH=/public-mixed/yanglei/Ai4s/deploy/python_deps -e TMPDIR=/root/yanglei_fengwu_h100_cache/tmp -e TORCHINDUCTOR_CACHE_DIR=/root/yanglei_fengwu_h100_cache/inductor -e TORCHINDUCTOR_COMPILE_THREADS=2 -e TORCH_EXTENSIONS_DIR=/root/yanglei_fengwu_h100_cache/extensions -e TRITON_CACHE_DIR=/root/yanglei_fengwu_h100_cache/triton -e XDG_CACHE_HOME=/root/yanglei_fengwu_h100_cache/xdg yl-fengwu-h100-ai4s bash ./run_train.sh",
+        "controls": {
+          "FENGWU_DRY_RUN": "1",
+          "FENGWU_FLAGGEMS": "off",
+          "FENGWU_TIMING": "1",
+          "FENGWU_FP32_ACCEL": "auto",
+          "FENGWU_PINNED_D2H": "on",
+          "FENGWU_CHECKPOINT_OUTPUT": "last",
+          "FENGWU_DATA_CACHE_MAX_GIB": "8",
+          "FENGWU_PEAK_TFLOPS": "494.5",
+          "TMPDIR": "/root/yanglei_fengwu_h100_cache/tmp",
+          "TRITON_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/triton",
+          "TORCHINDUCTOR_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/inductor",
+          "CUDA_CACHE_PATH": "/root/yanglei_fengwu_h100_cache/cuda",
+          "TORCH_EXTENSIONS_DIR": "/root/yanglei_fengwu_h100_cache/extensions",
+          "FENGWU_H100_COMPILE_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/h100",
+          "XDG_CACHE_HOME": "/root/yanglei_fengwu_h100_cache/xdg",
+          "HF_HOME": "/root/yanglei_fengwu_h100_cache/hf",
+          "FENGWU_CONFIG": "/public-mixed/yanglei/Ai4s/configs/h100.yaml",
+          "FENGWU_DATA_REFRESH_EPOCHS": "200",
+          "FENGWU_BACKGROUND": "1",
+          "FENGWU_DESC": "h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35",
+          "FENGWU_OUTDIR": "/public-mixed/yanglei/Ai4s/results/train",
+          "FENGWU_LOG": "/public-mixed/yanglei/Ai4s/logs/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35.log",
+          "FENGWU_PLATFORM": "nvidia",
+          "FENGWU_DEVICE": "0",
+          "CUDA_VISIBLE_DEVICES": "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b",
+          "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+          "OMP_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TORCHINDUCTOR_COMPILE_THREADS": "2",
+          "MAX_JOBS": "2",
+          "PYTHONPATH": "/public-mixed/yanglei/Ai4s/deploy/python_deps",
+          "FENGWU_TRAIN_START_NS": "1793200889729355153",
+          "FENGWU_IDENTITY_FILE": "/public-mixed/yanglei/Ai4s/results/identities/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232129_912035_1595469_855b9b35.json"
+        },
+        "dry_run": true,
+        "source_verified": {
+          "version": "1.0.10",
+          "files": 378,
+          "state": "source_integrity_only"
+        }
+      }
+    },
+    "tests_train-short_dry_run.json": {
+      "sha256": "b3235d5b22b04ffe4dcf0e972522ecccd6a3f3fbc824b21fc4f47716df64a33d",
+      "value": {
+        "tag": "h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d",
+        "physical_device": 0,
+        "uuid": "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b",
+        "command": "docker exec -w /public-mixed/yanglei/Ai4s/fengwu/FengWu_train -e CUDA_CACHE_PATH=/root/yanglei_fengwu_h100_cache/cuda -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CUDA_VISIBLE_DEVICES=GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b -e FENGWU_BACKGROUND=1 -e FENGWU_CHECKPOINT_OUTPUT=last -e FENGWU_CONFIG=/public-mixed/yanglei/Ai4s/configs/h100_short3.yaml -e FENGWU_DATA_CACHE_MAX_GIB=8 -e FENGWU_DATA_REFRESH_EPOCHS=2 -e FENGWU_DESC=h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d -e FENGWU_DEVICE=0 -e FENGWU_DRY_RUN=1 -e FENGWU_FLAGGEMS=off -e FENGWU_FP32_ACCEL=auto -e FENGWU_H100_COMPILE_CACHE_DIR=/root/yanglei_fengwu_h100_cache/h100 -e FENGWU_IDENTITY_FILE=/public-mixed/yanglei/Ai4s/results/identities/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d.json -e FENGWU_LOG=/public-mixed/yanglei/Ai4s/logs/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d.log -e FENGWU_OUTDIR=/public-mixed/yanglei/Ai4s/results/train -e FENGWU_PEAK_TFLOPS=494.5 -e FENGWU_PINNED_D2H=on -e FENGWU_PLATFORM=nvidia -e FENGWU_TIMING=1 -e FENGWU_TRAIN_START_NS=1793200889940076470 -e HF_HOME=/root/yanglei_fengwu_h100_cache/hf -e MAX_JOBS=2 -e MKL_NUM_THREADS=4 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1 -e PYTHONPATH=/public-mixed/yanglei/Ai4s/deploy/python_deps -e TMPDIR=/root/yanglei_fengwu_h100_cache/tmp -e TORCHINDUCTOR_CACHE_DIR=/root/yanglei_fengwu_h100_cache/inductor -e TORCHINDUCTOR_COMPILE_THREADS=2 -e TORCH_EXTENSIONS_DIR=/root/yanglei_fengwu_h100_cache/extensions -e TRITON_CACHE_DIR=/root/yanglei_fengwu_h100_cache/triton -e XDG_CACHE_HOME=/root/yanglei_fengwu_h100_cache/xdg yl-fengwu-h100-ai4s bash ./run_train.sh",
+        "controls": {
+          "FENGWU_DRY_RUN": "1",
+          "FENGWU_FLAGGEMS": "off",
+          "FENGWU_TIMING": "1",
+          "FENGWU_FP32_ACCEL": "auto",
+          "FENGWU_PINNED_D2H": "on",
+          "FENGWU_CHECKPOINT_OUTPUT": "last",
+          "FENGWU_DATA_CACHE_MAX_GIB": "8",
+          "FENGWU_PEAK_TFLOPS": "494.5",
+          "TMPDIR": "/root/yanglei_fengwu_h100_cache/tmp",
+          "TRITON_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/triton",
+          "TORCHINDUCTOR_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/inductor",
+          "CUDA_CACHE_PATH": "/root/yanglei_fengwu_h100_cache/cuda",
+          "TORCH_EXTENSIONS_DIR": "/root/yanglei_fengwu_h100_cache/extensions",
+          "FENGWU_H100_COMPILE_CACHE_DIR": "/root/yanglei_fengwu_h100_cache/h100",
+          "XDG_CACHE_HOME": "/root/yanglei_fengwu_h100_cache/xdg",
+          "HF_HOME": "/root/yanglei_fengwu_h100_cache/hf",
+          "FENGWU_CONFIG": "/public-mixed/yanglei/Ai4s/configs/h100_short3.yaml",
+          "FENGWU_DATA_REFRESH_EPOCHS": "2",
+          "FENGWU_BACKGROUND": "1",
+          "FENGWU_DESC": "h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d",
+          "FENGWU_OUTDIR": "/public-mixed/yanglei/Ai4s/results/train",
+          "FENGWU_LOG": "/public-mixed/yanglei/Ai4s/logs/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d.log",
+          "FENGWU_PLATFORM": "nvidia",
+          "FENGWU_DEVICE": "0",
+          "CUDA_VISIBLE_DEVICES": "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b",
+          "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+          "OMP_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "1",
+          "TORCHINDUCTOR_COMPILE_THREADS": "2",
+          "MAX_JOBS": "2",
+          "PYTHONPATH": "/public-mixed/yanglei/Ai4s/deploy/python_deps",
+          "FENGWU_TRAIN_START_NS": "1793200889940076470",
+          "FENGWU_IDENTITY_FILE": "/public-mixed/yanglei/Ai4s/results/identities/h100_train_p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152_20261028_232130_121405_1595511_04b5ed8d.json"
+        },
+        "dry_run": true,
+        "source_verified": {
+          "version": "1.0.10",
+          "files": 378,
+          "state": "source_integrity_only"
+        }
+      }
+    },
+    "wheel_manifest.json": {
+      "sha256": "3e88acfbda3e47bb3f8cfba5bec454258961fecf89723c79b17935eb59c0719a",
+      "value": [
+        {
+          "name": "triton",
+          "version": "3.5.0",
+          "filename": "triton-3.5.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "size": 170476535,
+          "sha256": "c9e71db82261c4ffa3921cd050cd5faa18322d2d405c30eb56084afaff3b0833",
+          "official_url": "https://files.pythonhosted.org/packages/f5/3a/e991574f3102147b642e49637e0281e9bb7c4ba254edb2bab78247c85e01/triton-3.5.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+        },
+        {
+          "name": "xarray",
+          "version": "2025.10.1",
+          "filename": "xarray-2025.10.1-py3-none-any.whl",
+          "size": 1365202,
+          "sha256": "a4e699433b87a7fac340951bc36648645eeef72bdd915ff055ac2fd99865a73d",
+          "official_url": "https://files.pythonhosted.org/packages/c3/78/4d6d68555a92cb97b4c192759c4ab585c5cb23490f64d4ddf12c66a3b051/xarray-2025.10.1-py3-none-any.whl"
+        },
+        {
+          "name": "netCDF4",
+          "version": "1.7.3",
+          "filename": "netcdf4-1.7.3-cp311-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "size": 9453727,
+          "sha256": "0c764ba6f6a1421cab5496097e8a1c4d2e36be2a04880dfd288bb61b348c217e",
+          "official_url": "https://files.pythonhosted.org/packages/97/1a/78b19893197ed7525edfa7f124a461626541e82aec694a468ba97755c24e/netcdf4-1.7.3-cp311-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+        },
+        {
+          "name": "cftime",
+          "version": "1.6.5",
+          "filename": "cftime-1.6.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 1642614,
+          "sha256": "85ba8e7356d239cfe56ef7707ac30feaf67964642ac760a82e507ee3c5db4ac4",
+          "official_url": "https://files.pythonhosted.org/packages/d1/fd/a7266970312df65e68b5641b86e0540a739182f5e9c62eec6dbd29f18055/cftime-1.6.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        },
+        {
+          "name": "h5py",
+          "version": "3.15.1",
+          "filename": "h5py-3.15.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "size": 5109965,
+          "sha256": "25c8843fec43b2cc368aa15afa1cdf83fc5e17b1c4e10cd3771ef6c39b72e5ce",
+          "official_url": "https://files.pythonhosted.org/packages/3a/30/d1c94066343a98bb2cea40120873193a4fed68c4ad7f8935c11caf74c681/h5py-3.15.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+        },
+        {
+          "name": "timm",
+          "version": "1.0.22",
+          "filename": "timm-1.0.22-py3-none-any.whl",
+          "size": 2530238,
+          "sha256": "888981753e65cbaacfc07494370138b1700a27b1f0af587f4f9b47bc024161d0",
+          "official_url": "https://files.pythonhosted.org/packages/d6/14/fc04d491527b774ec7479897f5861959209de1480e4c4cd32ed098ff8bea/timm-1.0.22-py3-none-any.whl"
+        },
+        {
+          "name": "huggingface-hub",
+          "version": "0.36.0",
+          "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+          "size": 566094,
+          "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+          "official_url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl"
+        },
+        {
+          "name": "safetensors",
+          "version": "0.6.2",
+          "filename": "safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "size": 485835,
+          "sha256": "8045db2c872db8f4cbe3faa0495932d89c38c899c603f21e9b6486951a5ecb8f",
+          "official_url": "https://files.pythonhosted.org/packages/fe/5d/5a514d7b88e310c8b146e2404e0dc161282e78634d9358975fd56dfd14be/safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        }
+      ]
+    },
+    "asset_metadata_helper_fix.json": {
+      "sha256": "3e224ee09a71b4a81bb92601612c93ba386491623626d0cb8098fba661bde12a",
+      "value": {
+        "before": "01136ca2f4744456dc333222515f150bd23197f74179feb779218e4cc54abc6f",
+        "after": "7f4325f3b9ac538ba72b98fffc777a4a9702edad9bd8319c9bfb2c3f1bc6020e",
+        "reason": "Correct final stat size metadata; CPU qualification independently rechecks all556 completed assets",
+        "original_log_retained": true
+      }
+    },
+    "environment_thread_fix.json": {
+      "sha256": "18191db6282245a098827989812bf52f38d85f4527c9f6084ea850621013da2a",
+      "value": {
+        "container": "yl-fengwu-h100-ai4s",
+        "id": "9b1896cd6c3864f5ae44bd7f5acd340d8fa2251a60c4d15716c90c241a687886",
+        "privileged": false,
+        "security_opt": [
+          "seccomp=unconfined"
+        ],
+        "backup": "yl-fengwu-h100-ai4s-before-thread-fix",
+        "reason": "Default Docker seccomp blocked even a standard Python thread; scoped new-container fix only",
+        "cpu_probe": {
+          "exit": 0,
+          "stdout": "{\"python\": \"3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]\", \"packages\": {\"torch\": \"2.10.0a0+b558c986e8.nv25.11\", \"torchvision\": \"0.25.0a0+7a13ad0f\", \"triton\": null, \"numpy\": \"2.1.0\", \"pandas\": \"2.3.3\", \"xarray\": null, \"netCDF4\": null, \"scipy\": \"1.16.3\", \"PyYAML\": \"6.0.3\", \"h5py\": null, \"einops\": \"0.8.1\", \"timm\": null, \"fairscale\": null, \"psutil\": \"7.1.3\"}, \"torch_version\": \"2.10.0a0+b558c986e8.nv25.11\", \"cuda_build\": \"13.0\", \"cuda_initialized\": false, \"native_precision\": {\"matmul_tf32\": true, \"cudnn_tf32\": true, \"precision\": \"high\", \"benchmark\": false}, \"flag_gems_imported\": false, \"thread_creation\": true}\n",
+          "stderr": "/usr/local/lib/python3.12/dist-packages/torch/backends/cuda/__init__.py:131: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/Context.cpp:45.)\n  return torch._C._get_cublas_allow_tf32()\n"
+        },
+        "environment": {
+          "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+          "packages": {
+            "torch": "2.10.0a0+b558c986e8.nv25.11",
+            "torchvision": "0.25.0a0+7a13ad0f",
+            "triton": null,
+            "numpy": "2.1.0",
+            "pandas": "2.3.3",
+            "xarray": null,
+            "netCDF4": null,
+            "scipy": "1.16.3",
+            "PyYAML": "6.0.3",
+            "h5py": null,
+            "einops": "0.8.1",
+            "timm": null,
+            "fairscale": null,
+            "psutil": "7.1.3"
+          },
+          "torch_version": "2.10.0a0+b558c986e8.nv25.11",
+          "cuda_build": "13.0",
+          "cuda_initialized": false,
+          "native_precision": {
+            "matmul_tf32": true,
+            "cudnn_tf32": true,
+            "precision": "high",
+            "benchmark": false
+          },
+          "flag_gems_imported": false,
+          "thread_creation": true
+        }
+      }
+    }
+  },
+  "gpus": [
+    "0, GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b, NVIDIA H100 80GB HBM3, 73951, 81559, 0",
+    "1, GPU-744b7c82-24a6-06f0-3dc9-0c79e6f7d5c0, NVIDIA H100 80GB HBM3, 73935, 81559, 0",
+    "2, GPU-b03c0406-423e-d1c7-0f99-35567ecc24e8, NVIDIA H100 80GB HBM3, 73945, 81559, 0",
+    "3, GPU-bd2f38bd-b073-edc9-8f73-029c907450b6, NVIDIA H100 80GB HBM3, 73929, 81559, 0",
+    "4, GPU-11866cad-e6f6-8354-279b-61853bd7ff95, NVIDIA H100 80GB HBM3, 73937, 81559, 0",
+    "5, GPU-bc395d08-a9ad-3aaf-0072-975181419520, NVIDIA H100 80GB HBM3, 73921, 81559, 0",
+    "6, GPU-5a0bcb8c-7b5a-1225-b2b6-fe8bec260532, NVIDIA H100 80GB HBM3, 73937, 81559, 0",
+    "7, GPU-07f05434-aa80-c796-a934-3049a0fd9d28, NVIDIA H100 80GB HBM3, 73915, 81559, 0"
+  ],
+  "gpu_processes": [
+    "GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b, 2827004, VLLM::Worker_TP8_EP8, 73942",
+    "GPU-744b7c82-24a6-06f0-3dc9-0c79e6f7d5c0, 2827005, VLLM::Worker_TP9_EP9, 73926",
+    "GPU-b03c0406-423e-d1c7-0f99-35567ecc24e8, 2827006, VLLM::Worker_TP10_EP10, 73936",
+    "GPU-bd2f38bd-b073-edc9-8f73-029c907450b6, 2827007, VLLM::Worker_TP11_EP11, 73920",
+    "GPU-11866cad-e6f6-8354-279b-61853bd7ff95, 2827008, VLLM::Worker_TP12_EP12, 73928",
+    "GPU-bc395d08-a9ad-3aaf-0072-975181419520, 2827009, VLLM::Worker_TP13_EP13, 73912",
+    "GPU-5a0bcb8c-7b5a-1225-b2b6-fe8bec260532, 2827010, VLLM::Worker_TP14_EP14, 73928",
+    "GPU-07f05434-aa80-c796-a934-3049a0fd9d28, 2827011, VLLM::Worker_TP15_EP15, 73906"
+  ],
+  "container": {
+    "Id": "9b1896cd6c3864f5ae44bd7f5acd340d8fa2251a60c4d15716c90c241a687886",
+    "Name": "/yl-fengwu-h100-ai4s",
+    "Image": "sha256:71f70ba9183bccdd17d633ae494507d7656be2392d4c9c5185a0f6a9afcb507a",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 1519343,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-10-28T14:45:01.277349779Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/public-mixed/yanglei/Ai4s",
+        "Destination": "/public-mixed/yanglei/Ai4s",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/yanglei/TempFile/fengwu_h100_ai4s_20261028_v1",
+        "Destination": "/root/yanglei_fengwu_h100_cache",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "options": {
+      "Privileged": false,
+      "SecurityOpt": [
+        "seccomp=unconfined"
+      ],
+      "ShmSize": 17179869184,
+      "Ulimits": [
+        {
+          "Name": "memlock",
+          "Hard": -1,
+          "Soft": -1
+        },
+        {
+          "Name": "stack",
+          "Hard": 67108864,
+          "Soft": 67108864
+        }
+      ],
+      "DeviceRequests": [
+        {
+          "Driver": "",
+          "Count": -1,
+          "DeviceIDs": null,
+          "Capabilities": [
+            [
+              "gpu"
+            ]
+          ],
+          "Options": {}
+        }
+      ]
+    }
+  },
+  "entries": {
+    "infer/applepen.sh": {
+      "text": "#!/usr/bin/env bash\nset -euo pipefail\nexec python3 /public-mixed/yanglei/Ai4s/deploy/h100_launch.py /public-mixed/yanglei/Ai4s/infer/site.json \"$@\"\n",
+      "sha256": "4c115a3b4d317ab086833c2daf8020b63b24926dc20090150c3f6cc84df0bfb1"
+    },
+    "infer/site.json": {
+      "text": "{\n  \"platform\": \"nvidia\",\n  \"family\": \"h100\",\n  \"workload\": \"infer\",\n  \"container\": \"yl-fengwu-h100-ai4s\",\n  \"defaults\": {\n    \"FENGWU_FLAGGEMS\": \"off\",\n    \"FENGWU_TIMING\": \"1\",\n    \"FENGWU_FP32_ACCEL\": \"auto\",\n    \"FENGWU_PINNED_D2H\": \"on\",\n    \"FENGWU_CHECKPOINT_OUTPUT\": \"last\",\n    \"FENGWU_DATA_CACHE_MAX_GIB\": \"8\",\n    \"FENGWU_PEAK_TFLOPS\": \"494.5\",\n    \"TMPDIR\": \"/root/yanglei_fengwu_h100_cache/tmp\",\n    \"TRITON_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/triton\",\n    \"TORCHINDUCTOR_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/inductor\",\n    \"CUDA_CACHE_PATH\": \"/root/yanglei_fengwu_h100_cache/cuda\",\n    \"TORCH_EXTENSIONS_DIR\": \"/root/yanglei_fengwu_h100_cache/extensions\",\n    \"FENGWU_H100_COMPILE_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/h100\",\n    \"XDG_CACHE_HOME\": \"/root/yanglei_fengwu_h100_cache/xdg\",\n    \"HF_HOME\": \"/root/yanglei_fengwu_h100_cache/hf\",\n    \"FENGWU_TORCH_COMPILE\": \"on\",\n    \"FENGWU_MODEL_PATH\": \"/public-mixed/yanglei/Ai4s/assets/model\",\n    \"FENGWU_PREDICT_STEPS\": \"40\"\n  }\n}\n",
+      "sha256": "43ceb77590342170f0f354e3c88063b6378e5792d1437ae79632e4f8779ace29"
+    },
+    "train/applepen.sh": {
+      "text": "#!/usr/bin/env bash\nset -euo pipefail\nexec python3 /public-mixed/yanglei/Ai4s/deploy/h100_launch.py /public-mixed/yanglei/Ai4s/train/site.json \"$@\"\n",
+      "sha256": "a4d19d979f27b7778d567bf8622044beaa48130264cbc5e24fbf68046b0b9533"
+    },
+    "train/site.json": {
+      "text": "{\n  \"platform\": \"nvidia\",\n  \"family\": \"h100\",\n  \"workload\": \"train\",\n  \"container\": \"yl-fengwu-h100-ai4s\",\n  \"defaults\": {\n    \"FENGWU_FLAGGEMS\": \"off\",\n    \"FENGWU_TIMING\": \"1\",\n    \"FENGWU_FP32_ACCEL\": \"auto\",\n    \"FENGWU_PINNED_D2H\": \"on\",\n    \"FENGWU_CHECKPOINT_OUTPUT\": \"last\",\n    \"FENGWU_DATA_CACHE_MAX_GIB\": \"8\",\n    \"FENGWU_PEAK_TFLOPS\": \"494.5\",\n    \"TMPDIR\": \"/root/yanglei_fengwu_h100_cache/tmp\",\n    \"TRITON_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/triton\",\n    \"TORCHINDUCTOR_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/inductor\",\n    \"CUDA_CACHE_PATH\": \"/root/yanglei_fengwu_h100_cache/cuda\",\n    \"TORCH_EXTENSIONS_DIR\": \"/root/yanglei_fengwu_h100_cache/extensions\",\n    \"FENGWU_H100_COMPILE_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/h100\",\n    \"XDG_CACHE_HOME\": \"/root/yanglei_fengwu_h100_cache/xdg\",\n    \"HF_HOME\": \"/root/yanglei_fengwu_h100_cache/hf\",\n    \"FENGWU_CONFIG\": \"/public-mixed/yanglei/Ai4s/configs/h100.yaml\",\n    \"FENGWU_DATA_REFRESH_EPOCHS\": \"200\"\n  }\n}\n",
+      "sha256": "01711eee57eaf057106a68340fe6456ad0786290aa872bad2e5fead8af11ec20"
+    },
+    "tests/train-short/applepen.sh": {
+      "text": "#!/usr/bin/env bash\nset -euo pipefail\nexec python3 /public-mixed/yanglei/Ai4s/deploy/h100_launch.py /public-mixed/yanglei/Ai4s/tests/train-short/site.json \"$@\"\n",
+      "sha256": "c8f827355a9a0ba46fcd8f14ee79dd4b38356f1350056d887439fd6157bc0072"
+    },
+    "tests/train-short/site.json": {
+      "text": "{\n  \"platform\": \"nvidia\",\n  \"family\": \"h100\",\n  \"workload\": \"train\",\n  \"container\": \"yl-fengwu-h100-ai4s\",\n  \"defaults\": {\n    \"FENGWU_FLAGGEMS\": \"off\",\n    \"FENGWU_TIMING\": \"1\",\n    \"FENGWU_FP32_ACCEL\": \"auto\",\n    \"FENGWU_PINNED_D2H\": \"on\",\n    \"FENGWU_CHECKPOINT_OUTPUT\": \"last\",\n    \"FENGWU_DATA_CACHE_MAX_GIB\": \"8\",\n    \"FENGWU_PEAK_TFLOPS\": \"494.5\",\n    \"TMPDIR\": \"/root/yanglei_fengwu_h100_cache/tmp\",\n    \"TRITON_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/triton\",\n    \"TORCHINDUCTOR_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/inductor\",\n    \"CUDA_CACHE_PATH\": \"/root/yanglei_fengwu_h100_cache/cuda\",\n    \"TORCH_EXTENSIONS_DIR\": \"/root/yanglei_fengwu_h100_cache/extensions\",\n    \"FENGWU_H100_COMPILE_CACHE_DIR\": \"/root/yanglei_fengwu_h100_cache/h100\",\n    \"XDG_CACHE_HOME\": \"/root/yanglei_fengwu_h100_cache/xdg\",\n    \"HF_HOME\": \"/root/yanglei_fengwu_h100_cache/hf\",\n    \"FENGWU_CONFIG\": \"/public-mixed/yanglei/Ai4s/configs/h100_short3.yaml\",\n    \"FENGWU_DATA_REFRESH_EPOCHS\": \"2\"\n  }\n}\n",
+      "sha256": "1698fb153868d1935632a3e8dc9d2b31133e9c76f009752d3dddf75aa2348d1e"
+    },
+    "configs/h100.yaml": {
+      "text": "era5: &era5\n  type: \"era5_npy_f32\"\n  data_dir: \"./fengwu_era5\"\n  length: 3\n  file_stride: 6\n  sample_stride: 1\n  years:\n    train: ['2024-01-01 00:00:00', '2024-01-02 18:00:00']\n    valid: ['2024-01-02 00:00:00', '2024-01-02 18:00:00']\n    test: ['2024-01-02 00:00:00', '2024-01-02 18:00:00']\n    all: ['2024-01-01 00:00:00', '2024-01-02 18:00:00']\n  vnames:\n    constants: []\n    single_level_vnames: ['u10', 'v10', 't2m', 'msl']\n    multi_level_vnames: ['z', 'q', 'u', 'v', 't']\n    hight_level_list: [50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 850, 925, 1000]\n  process_num: 0\n\n\nmodel:\n  type: \"mts2d_model\"\n  params:\n    sub_model:\n      lgunet_all:\n        img_size: [721, 1440]\n        patch_size: [3, 2]\n        stride: [2, 2]\n        inchans_list: [4, 13, 13, 13, 13, 13, 4, 13, 13, 13, 13, 13]\n        outchans_list: [8, 26, 26, 26, 26, 26]\n        in_chans: 138\n        out_chans: 138\n        enc_dim: 96\n        embed_dim: 1152\n        window_size: [6, 12]\n        enc_depths: [2, 2, 2]\n        enc_heads: [3, 6, 6]\n        lg_depths: [4, 4, 4]\n        lg_heads: [6, 6, 6]\n        Weather_T: 1\n        drop_path: 0.\n        use_checkpoint: true\n        inp_length: 2\n        use_mlp: False\n\n    use_ceph: False\n    save_best: &loss_type \"Possloss\"\n    metrics_list: [\"MAE\", \"MSE\"]\n    use_fsdp: false\n\n    optimizer:\n      lgunet_all:\n        type: \"AdamW\"\n        params:\n          lr: 0.0005\n          betas: [0.9, 0.9]\n\n    lr_scheduler:\n      lgunet_all:\n        by_step: True\n        sched: cosine\n        epochs: &maxepoch 400\n        min_lr: 0.\n        warmup_lr: 0.00000001\n        warmup_epochs: 0\n        lr_noise:\n        cooldown_epochs: 0\n\n    extra_params:\n      two_step_training: False\n      loss_type: *loss_type\n      enabled_amp: False\n      use_noise: False\n      whether_save_checkpoint: True\n      save_best: True\n      save_last: False\n      checkpoint_path: \"\"\n\n\ndataset:\n  train:\n    <<: *era5\n\n  test:\n    <<: *era5\n\n\ndataloader:\n  num_workers: 0\n  pin_memory: False\n  # prefetch_factor: 2\n  persistent_workers: False\n\n\ntrainer:\n  batch_size: 1\n  test_batch_size: 1\n  max_epoch: *maxepoch\n",
+      "sha256": "d32746c8043faa943f7dfc3d801b645a02e008c2e22f3e85f4556311b68051dd"
+    },
+    "configs/h100_short3.yaml": {
+      "text": "era5:\n  type: era5_npy_f32\n  data_dir: ./fengwu_era5\n  length: 3\n  file_stride: 6\n  sample_stride: 1\n  years: &id001\n    train:\n    - '2024-01-01 00:00:00'\n    - '2024-01-02 18:00:00'\n    valid:\n    - '2024-01-02 00:00:00'\n    - '2024-01-02 18:00:00'\n    test:\n    - '2024-01-02 00:00:00'\n    - '2024-01-02 18:00:00'\n    all:\n    - '2024-01-01 00:00:00'\n    - '2024-01-02 18:00:00'\n  vnames: &id002\n    constants: []\n    single_level_vnames:\n    - u10\n    - v10\n    - t2m\n    - msl\n    multi_level_vnames:\n    - z\n    - q\n    - u\n    - v\n    - t\n    hight_level_list:\n    - 50\n    - 100\n    - 150\n    - 200\n    - 250\n    - 300\n    - 400\n    - 500\n    - 600\n    - 700\n    - 850\n    - 925\n    - 1000\n  process_num: 0\nmodel:\n  type: mts2d_model\n  params:\n    sub_model:\n      lgunet_all:\n        img_size:\n        - 721\n        - 1440\n        patch_size:\n        - 3\n        - 2\n        stride:\n        - 2\n        - 2\n        inchans_list:\n        - 4\n        - 13\n        - 13\n        - 13\n        - 13\n        - 13\n        - 4\n        - 13\n        - 13\n        - 13\n        - 13\n        - 13\n        outchans_list:\n        - 8\n        - 26\n        - 26\n        - 26\n        - 26\n        - 26\n        in_chans: 138\n        out_chans: 138\n        enc_dim: 96\n        embed_dim: 1152\n        window_size:\n        - 6\n        - 12\n        enc_depths:\n        - 2\n        - 2\n        - 2\n        enc_heads:\n        - 3\n        - 6\n        - 6\n        lg_depths:\n        - 4\n        - 4\n        - 4\n        lg_heads:\n        - 6\n        - 6\n        - 6\n        Weather_T: 1\n        drop_path: 0.0\n        use_checkpoint: true\n        inp_length: 2\n        use_mlp: false\n    use_ceph: false\n    save_best: Possloss\n    metrics_list:\n    - MAE\n    - MSE\n    use_fsdp: false\n    optimizer:\n      lgunet_all:\n        type: AdamW\n        params:\n          lr: 0.0005\n          betas:\n          - 0.9\n          - 0.9\n    lr_scheduler:\n      lgunet_all:\n        by_step: true\n        sched: cosine\n        epochs: 400\n        min_lr: 0.0\n        warmup_lr: 1.0e-08\n        warmup_epochs: 0\n        lr_noise: null\n        cooldown_epochs: 0\n    extra_params:\n      two_step_training: false\n      loss_type: Possloss\n      enabled_amp: false\n      use_noise: false\n      whether_save_checkpoint: true\n      save_best: true\n      save_last: false\n      checkpoint_path: ''\ndataset:\n  train:\n    type: era5_npy_f32\n    data_dir: ./fengwu_era5\n    length: 3\n    file_stride: 6\n    sample_stride: 1\n    years: *id001\n    vnames: *id002\n    process_num: 0\n  test:\n    type: era5_npy_f32\n    data_dir: ./fengwu_era5\n    length: 3\n    file_stride: 6\n    sample_stride: 1\n    years: *id001\n    vnames: *id002\n    process_num: 0\ndataloader:\n  num_workers: 0\n  pin_memory: false\n  persistent_workers: false\ntrainer:\n  batch_size: 1\n  test_batch_size: 1\n  max_epoch: 3\n",
+      "sha256": "76c0de9219a6075b06c0522b8f90d7eaf83114267f290bceaf3ae668b759a8ee"
+    },
+    "deploy/h100_launch.py": {
+      "text": "\"\"\"Personal H100 host entry for the unchanged unified model source package.\"\"\"\nimport time\nSTART_NS=time.time_ns()\nimport argparse,json,os,pathlib,shlex,subprocess,sys\nROOT=pathlib.Path(__file__).resolve().parents[1];RELEASE=ROOT/'fengwu';CONTAINER='yl-fengwu-h100-ai4s'\nsys.path.insert(0,str(RELEASE))\nfrom scripts.verify_release import verify\nfrom scripts.launch_defaults import apply_defaults\n\ndef main():\n parser=argparse.ArgumentParser(description=__doc__)\n parser.add_argument('site');parser.add_argument('card',type=int)\n args,extra=parser.parse_known_args();site=json.loads(pathlib.Path(args.site).read_text())\n assert args.card>=0\n integrity=verify();assert integrity['version']=='1.0.10'\n if os.environ.get('FENGWU_FLAGGEMS','off').lower() not in ('off','0','false','no'):raise RuntimeError('This H100 deployment requires FlagGems off')\n info=json.loads(subprocess.check_output(['docker','inspect',CONTAINER],text=True))[0]\n assert info['State']['Running'] and info['Config']['Labels'].get('fengwu.owner')=='yanglei'\n assert any(m['Source']==str(ROOT) and m['Destination']==str(ROOT) and m['Type']=='bind' for m in info['Mounts'])\n g=subprocess.check_output(['nvidia-smi',f'--id={args.card}','--query-gpu=index,uuid,name,memory.used,utilization.gpu','--format=csv,noheader,nounits'],text=True).strip().split(', ')\n assert len(g)==5 and 'H100' in g[2] and int(g[0])==args.card\n workload=site['workload'];workdir=RELEASE/('FengWu_train' if workload=='train' else 'FengWu/networks')\n env={k:v for k,v in os.environ.items() if k.startswith('FENGWU_') and k not in ('FENGWU_SOURCE_SHA256','FENGWU_SOURCE_FILES','FENGWU_PROFILE_STEP')}\n for k,v in site['defaults'].items():env.setdefault(k,str(v))\n env=apply_defaults('h100',workload,env,ROOT,ROOT)\n env.update(FENGWU_PLATFORM='nvidia',FENGWU_DEVICE='0',FENGWU_FLAGGEMS='off',CUDA_VISIBLE_DEVICES=g[1],CUDA_DEVICE_ORDER='PCI_BUS_ID',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4',OPENBLAS_NUM_THREADS='1',TORCHINDUCTOR_COMPILE_THREADS='2',MAX_JOBS='2',PYTHONPATH=str(ROOT/'deploy/python_deps'))\n if workload=='train':env['FENGWU_TRAIN_START_NS']=str(START_NS)\n tag=env['FENGWU_DESC' if workload=='train' else 'FENGWU_RUN_TAG']\n if workload=='train':env['FENGWU_OUTDIR']=str(ROOT/'results/train')\n else:env['FENGWU_OUTPUT_DIR']=str(ROOT/'results/infer'/tag)\n env['FENGWU_LOG']=str(ROOT/'logs'/(tag+'.log'));env['FENGWU_IDENTITY_FILE']=str(ROOT/'results/identities'/(tag+'.json'))\n inner=['bash','./run_train.sh',*extra] if workload=='train' else ['python3','-B','-u','run_fengwu.py',*extra]\n command=['docker','exec','-w',str(workdir),*[s for k,v in sorted(env.items()) for s in ('-e',f'{k}={v}')],CONTAINER,*inner]\n record=dict(tag=tag,workload=workload,site=site,command=command,manual_command=['./applepen.sh',str(args.card),*extra],host_log=env['FENGWU_LOG'],physical_device=args.card,uuid=g[1],visible_logical_device=0,controls=env,start_ns=START_NS,source_manifest_sha256='92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8')\n if env.get('FENGWU_DRY_RUN')=='1':\n  print(json.dumps(dict(tag=tag,physical_device=args.card,uuid=g[1],command=shlex.join(command),controls=env,dry_run=True,source_verified=integrity),ensure_ascii=False));return\n qualified=ROOT/'deploy/deployment_ready.json';assert qualified.is_file() and json.loads(qualified.read_text())['cpu_and_assets_ready'],'Complete CPU and asset preparation first'\n processes=subprocess.check_output(['nvidia-smi','--query-compute-apps=gpu_uuid,pid,process_name','--format=csv,noheader'],text=True).splitlines()\n occupied=[p for p in processes if p.split(',')[0].strip()==g[1]]\n if occupied or int(g[3])>512 or int(g[4])>0:raise RuntimeError(f'Selected H100 {args.card} is occupied: memory={g[3]}MiB utilization={g[4]}%; '+repr(occupied))\n intent=ROOT/'deploy/submissions'/tag;intent.mkdir(parents=True,exist_ok=False)\n (intent/'intent.json').write_text(json.dumps(record,indent=2)+'\\n')\n print('[Ai4sIntent] '+json.dumps(dict(tag=tag,physical_device=args.card,uuid=g[1],host_log=env['FENGWU_LOG'],intent=str(intent))),flush=True)\n if env.get('FENGWU_BACKGROUND','1')=='0':raise SystemExit(subprocess.call([sys.executable,'-B',str(ROOT/'deploy/run_driver.py'),str(intent/'intent.json')]))\n with pathlib.Path(env['FENGWU_LOG']).open('xb') as output:p=subprocess.Popen([sys.executable,'-B','-u',str(ROOT/'deploy/run_driver.py'),str(intent/'intent.json')],stdin=subprocess.DEVNULL,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)\n print(f'Started host PID={p.pid}; log={env[\"FENGWU_LOG\"]}',flush=True)\nif __name__=='__main__':main()\n",
+      "sha256": "06eb7ebfaa8dbae603fce7d402cb43138671f44152d159dd59141d0481252f91"
+    },
+    "deploy/run_driver.py": {
+      "text": "import datetime,json,pathlib,subprocess,sys,time\np=pathlib.Path(sys.argv[1]);record=json.loads(p.read_text());start=time.time_ns()\nq=subprocess.run(record['command'])\nout=dict(exit=q.returncode,tag=record['tag'],workload=record['workload'],host_driver_start_ns=start,finished_ns=time.time_ns(),finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())\n(p.parent/'completion.json').write_text(json.dumps(out,indent=2)+'\\n')\nraise SystemExit(q.returncode)\n",
+      "sha256": "a01bf42ce5d1b76e563bb672af921c4b91f2aed781f2d97fec712b43ccd94f59"
+    }
+  },
+  "submissions": []
+}

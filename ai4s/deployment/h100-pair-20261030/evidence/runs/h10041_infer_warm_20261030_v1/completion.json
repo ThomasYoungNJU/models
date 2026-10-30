@@ -1,0 +1,8 @@
+{
+  "exit": 0,
+  "tag": "h10041_infer_warm_20261030_v1",
+  "workload": "infer",
+  "host_driver_start_ns": 1793327642169699021,
+  "finished_ns": 1793327792672722727,
+  "finished_utc": "2026-10-30T02:36:32.672736+00:00"
+}

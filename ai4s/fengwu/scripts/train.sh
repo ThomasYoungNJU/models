@@ -9,7 +9,7 @@ source "${MODEL_ROOT}/scripts/runtime_env.sh"
 
 PLATFORM="${FENGWU_PLATFORM:-auto}"
 DEVICE="${FENGWU_DEVICE_SPEC:-0}"
-CONFIG="${FENGWU_CONFIG:-${TRAIN_ROOT}/config/fengwu_single_sample.yaml}"
+CONFIG="${FENGWU_CONFIG:-}"
 OUTDIR="${FENGWU_OUTDIR:-${TRAIN_ROOT}/debug_results}"
 DESC="${FENGWU_DESC:-fengwu_single_sample}"
 BACKGROUND="${FENGWU_BACKGROUND:-0}"
@@ -65,6 +65,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 configure_fengwu_runtime "${PLATFORM}" "${DEVICE}"
+CONFIG="${CONFIG:-${TRAIN_ROOT}/config/platforms/${FENGWU_SELECTED_PLATFORM}.yaml}"
+[[ -f "$CONFIG" ]] || CONFIG="${TRAIN_ROOT}/config/fengwu_single_sample.yaml"
 export FENGWU_FLAGGEMS="${FENGWU_FLAGGEMS:-auto}"
 export FENGWU_TIMING="${FENGWU_TIMING:-1}"
 export FENGWU_CONFIG="${CONFIG}"

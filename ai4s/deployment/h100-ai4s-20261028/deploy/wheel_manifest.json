@@ -1,0 +1,66 @@
+[
+  {
+    "name": "triton",
+    "version": "3.5.0",
+    "filename": "triton-3.5.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 170476535,
+    "sha256": "c9e71db82261c4ffa3921cd050cd5faa18322d2d405c30eb56084afaff3b0833",
+    "official_url": "https://files.pythonhosted.org/packages/f5/3a/e991574f3102147b642e49637e0281e9bb7c4ba254edb2bab78247c85e01/triton-3.5.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "name": "xarray",
+    "version": "2025.10.1",
+    "filename": "xarray-2025.10.1-py3-none-any.whl",
+    "size": 1365202,
+    "sha256": "a4e699433b87a7fac340951bc36648645eeef72bdd915ff055ac2fd99865a73d",
+    "official_url": "https://files.pythonhosted.org/packages/c3/78/4d6d68555a92cb97b4c192759c4ab585c5cb23490f64d4ddf12c66a3b051/xarray-2025.10.1-py3-none-any.whl"
+  },
+  {
+    "name": "netCDF4",
+    "version": "1.7.3",
+    "filename": "netcdf4-1.7.3-cp311-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 9453727,
+    "sha256": "0c764ba6f6a1421cab5496097e8a1c4d2e36be2a04880dfd288bb61b348c217e",
+    "official_url": "https://files.pythonhosted.org/packages/97/1a/78b19893197ed7525edfa7f124a461626541e82aec694a468ba97755c24e/netcdf4-1.7.3-cp311-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "name": "cftime",
+    "version": "1.6.5",
+    "filename": "cftime-1.6.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "size": 1642614,
+    "sha256": "85ba8e7356d239cfe56ef7707ac30feaf67964642ac760a82e507ee3c5db4ac4",
+    "official_url": "https://files.pythonhosted.org/packages/d1/fd/a7266970312df65e68b5641b86e0540a739182f5e9c62eec6dbd29f18055/cftime-1.6.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+    "name": "h5py",
+    "version": "3.15.1",
+    "filename": "h5py-3.15.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 5109965,
+    "sha256": "25c8843fec43b2cc368aa15afa1cdf83fc5e17b1c4e10cd3771ef6c39b72e5ce",
+    "official_url": "https://files.pythonhosted.org/packages/3a/30/d1c94066343a98bb2cea40120873193a4fed68c4ad7f8935c11caf74c681/h5py-3.15.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "name": "timm",
+    "version": "1.0.22",
+    "filename": "timm-1.0.22-py3-none-any.whl",
+    "size": 2530238,
+    "sha256": "888981753e65cbaacfc07494370138b1700a27b1f0af587f4f9b47bc024161d0",
+    "official_url": "https://files.pythonhosted.org/packages/d6/14/fc04d491527b774ec7479897f5861959209de1480e4c4cd32ed098ff8bea/timm-1.0.22-py3-none-any.whl"
+  },
+  {
+    "name": "huggingface-hub",
+    "version": "0.36.0",
+    "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+    "size": 566094,
+    "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+    "official_url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl"
+  },
+  {
+    "name": "safetensors",
+    "version": "0.6.2",
+    "filename": "safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 485835,
+    "sha256": "8045db2c872db8f4cbe3faa0495932d89c38c899c603f21e9b6486951a5ecb8f",
+    "official_url": "https://files.pythonhosted.org/packages/fe/5d/5a514d7b88e310c8b146e2404e0dc161282e78634d9358975fd56dfd14be/safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  }
+]

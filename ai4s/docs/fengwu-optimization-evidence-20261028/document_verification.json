@@ -1,0 +1,14 @@
+{
+  "baseline53_exact": true,
+  "release378_exact": true,
+  "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "deployment_paths_all_five_in_opening": true,
+  "numeric_tables_match_latest_evidence": true,
+  "all_MFU_recalculated": true,
+  "full_378_file_appendix": true,
+  "docx_sha256": "4f06252c3f5d3bd6d595ec9622222c817c61df59cff86b5aeebd76e22660c054",
+  "markdown_sha256": "f51a74ca55b67c6eae7504d795869561ad5c47243daee8ae0ba23723970650f7",
+  "head": "bc7059bc87a4b86ff10b7227244af4135f64952d",
+  "branch": "FengwuInit",
+  "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,98 @@
+{
+  "gpu_pure_compute": {
+    "state": "segmented_complete",
+    "gpu_pure_compute_s": 23.65095834350586,
+    "pure_compute_total_s": 23.65095834350586,
+    "CPU_math_s": 0.0,
+    "phases": {
+      "train": {
+        "seconds": 21.9558828125,
+        "steps": 17,
+        "first_step_s": 1.850933837890625,
+        "methods": {
+          "device_stream_event_segment": 18
+        },
+        "first_step_included": false
+      },
+      "validation": {
+        "seconds": 1.6950755310058594,
+        "steps": 5,
+        "first_step_s": 0.33956195068359374,
+        "methods": {
+          "device_stream_event_segment": 6
+        },
+        "first_step_included": false
+      }
+    },
+    "missing_segments": {},
+    "raw_phases": {
+      "train": {
+        "seconds": 23.806816650390626,
+        "steps": 18,
+        "first_step_s": 1.850933837890625,
+        "methods": {
+          "device_stream_event_segment": 18
+        }
+      },
+      "validation": {
+        "seconds": 2.0346374816894532,
+        "steps": 6,
+        "first_step_s": 0.33956195068359374,
+        "methods": {
+          "device_stream_event_segment": 6
+        }
+      }
+    },
+    "cold_excluded": {
+      "train": {
+        "seconds": 1.850933837890625,
+        "steps": 1
+      },
+      "validation": {
+        "seconds": 0.33956195068359374,
+        "steps": 1
+      }
+    },
+    "raw_compute_s": 25.84145413208008,
+    "training_scope": {
+      "run_kind": "short",
+      "executed_epochs": 3,
+      "cold_start_policy": "exclude_first_effective_batch_per_phase"
+    },
+    "effective_TFLOP": 1189.17,
+    "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+    "timing_contract": "user_compute_v3",
+    "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+  },
+  "timing_contract": "user_compute_v3",
+  "end_to_end_s": 58.330005458,
+  "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+  "CPU_compute_s": 0.0,
+  "trainer_call_s": 44.946488420479,
+  "end_to_end_clock_source": "host_launcher_to_completion",
+  "program_total_s": 57.5969754466787,
+  "workload": "train",
+  "completed": true,
+  "final_summary_lines": [
+    "==============================================================================",
+    "FengWu 训练结束：最终计时摘要 [完成]",
+    "【主指标】GPU上纯计算时间：23.650958 秒",
+    "  训练计算：21.955883 秒；17个统计batch；首有效batch 1.850934 秒（短测已剔除，计算量同步扣除）",
+    "  验证计算：1.695076 秒；5个统计batch；首有效batch 0.339562 秒（短测已剔除，计算量同步扣除）",
+    "  原始全部有效批次计算：25.841454 秒；仅统计剔除冷批，训练更新和loss记录不删减。",
+    "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+    "【次指标】端到端时间：58.330005 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+    "程序总墙钟（Python入口至最终计时点）：57.596975 秒",
+    "  trainer调用分项：44.946488 秒（不是训练端到端）",
+    "  计算MFU：10.167845%；固定计算量 1189.170000 TFLOP；峰值分母 494.500000 TFLOPS。",
+    "=============================================================================="
+  ],
+  "accounting": {
+    "platform": "nvidia",
+    "effective_TFLOP": 1189.17,
+    "peak_TFLOPS": 494.5,
+    "peak_source": "explicit_FENGWU_PEAK_TFLOPS",
+    "MFU_percent": 10.167844723211498,
+    "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+  }
+}

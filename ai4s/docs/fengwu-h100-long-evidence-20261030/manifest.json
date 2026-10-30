@@ -1,0 +1,23 @@
+{
+  "h10041_checkpoint_CPU_verified.json": "37e6cb6f3bf45e6c7a77a8f87dc190379a168728274cec9665cea145d8f96c9e",
+  "h10041_scheduler_verified.json": "28283984df5db934070fb7b52e92a18c59e16640ef3f6f9e7c89f2a369827dce",
+  "h10041_terminal_results_persisted.json": "e99a82f0a492fb30da3de34e955aee9791091c29c1e1fc1f9cd655cb026f41b2",
+  "loss_validation.json": "4a76bc7d93b90ada373682c0f944c2b707509fa96e39784e9800cd6e75a73bee",
+  "terminal.json": "498a79d77108c585211f72a0ad07fb33c5e6d60c8d37666fc6f5b53b877b9438",
+  "terminal_validation.json": "bfe8560127c9acc95796874ca564b23a6c58df2b246222e85cdbe52b3ff5e768",
+  "evidence/host.log": "90a241feeaefd7213d4b133f576fa8baddcea93817bf76762587fec66c4c410e",
+  "evidence/run/checkpoint_output_policy.json": "6b19e1251b437e7822db58a2842b1a6bf78d9aa3c5b9af8177eaf9fcdfc8ed91",
+  "evidence/run/iter.log": "319c42af248ed27ef1364007786a3ba38b576708a740d179fbd7a53750bbcbf4",
+  "evidence/run/project_flaggems_sources.json": "e28aeb6f24bf39b53cbe4697f5cbd768dd48d6c7b5154afdd40e0687042c6c0e",
+  "evidence/run/resident_data.json": "32e9c0ff731e2de786a3526f923ca3122bd8bed41dfe46368b0a6516f2c73b8f",
+  "evidence/run/timing.json": "92f06a6441ae4c7617e8dbbcc3b027e7bebe77739563bf8b6360be8c39b3b9a9",
+  "evidence/run/training_loss.jsonl": "5b33cfafb5d98793b0f61ef5fee69cdd462a21926e79b65d0b39281fd796ac54",
+  "evidence/run/training_options.yaml": "b4ec1c9bba9637d7bfd54bd3e90f344338cc6d067b883ff122eb4f7aad14050e",
+  "evidence/submission/completion.json": "ea55ce2450332e7b240d4bda23f1569b4b9d0b4039be84eee74eecb682716275",
+  "evidence/submission/intent.json": "cc517d79c21309b5cd84cb5b837495edd07d863cc2abc0077326bde590f0542c",
+  "evidence/submission/running_confirmation.json": "a5b0e457644be49d88c9ed3fb51522ff31f2998c79b95f2d9b44114dbe4ef12d",
+  "loss_diagnostics/train_loss/original_stdout.txt": "f4fb59656f22127624d07128c6299b4baa15a3d2cd126226724a81ba60457532",
+  "loss_diagnostics/train_loss/training_loss_diagnostic_20261030_135235.txt": "04022edcf4f75d67af3ee80c65999a41b6388beac47ad5d8398990fb0d7fd887",
+  "loss_diagnostics/val_loss/original_stdout.txt": "ad7ccf46b93b80a9ef7f2c45eef4c0bc970083b98d9a90f27b7f3a985db1a738",
+  "loss_diagnostics/val_loss/training_loss_diagnostic_20261030_135235.txt": "fe9a94534a5cbfae19c97ef3a45ddf30c0c4f67888a654a4cdc76a1b36c5eca0"
+}

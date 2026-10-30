@@ -84,10 +84,10 @@ def window_reverse(windows, window_size, T=1, H=1, W=1):
 class rope2(nn.Module):
     def __init__(self, shape, dim, origin_shape=[0,0]) -> None:
         super().__init__()
-
+        
         coords_0 = torch.arange(shape[0])
         coords_1 = torch.arange(shape[1])
-
+        
         if origin_shape[0] > 0:
             coords_0 = coords_0 / (shape[0] - 1) * (origin_shape[0] - 1)
             coords_1 = coords_1 / (shape[1] - 1) * (origin_shape[1] - 1)
@@ -101,8 +101,8 @@ class rope2(nn.Module):
         inv_freq1 = 10000 ** -freq_seq1
         inv_freq2 = 10000 ** -freq_seq2
 
-        sinusoid1 = coords[0].unsqueeze(-1) * inv_freq1
-        sinusoid2 = coords[1].unsqueeze(-1) * inv_freq2
+        sinusoid1 = coords[0].unsqueeze(-1) * inv_freq1    
+        sinusoid2 = coords[1].unsqueeze(-1) * inv_freq2     
 
         self.sin1 = torch.sin(sinusoid1).reshape(*shape, sinusoid1.shape[-1])
         self.cos1 = torch.cos(sinusoid1).reshape(*shape, sinusoid1.shape[-1])
@@ -119,7 +119,7 @@ class rope2(nn.Module):
 
         x11, x21, x12, x22 = x.split([self.dim1_size, self.dim2_size, \
                                         self.dim1_size, self.dim2_size], dim=-1)
-
+        
         res = torch.cat([x11 * self.cos1 - x12 * self.sin1, x21 * self.cos2 - x22 * self.sin2, \
                         x12 * self.cos1 + x11 * self.sin1, x22 * self.cos2 + x21 * self.sin2], dim=-1)
 
@@ -136,16 +136,16 @@ class SD_attn(nn.Module):
         self.num_heads = num_heads
         head_dim = dim // num_heads
         self.scale = torch.tensor(head_dim ** -0.5)
-
+        
         self.dilated_size = dilated_size[-len(window_size):]
         self.window_size = window_size
         self.shift_size = shift_size
         self.total_window_size = [window_size[i] * dilated_size[i] for i in range(len(window_size))]
-
+        
 
 
         self.rope_quad = rope2(self.window_size, head_dim)
-
+       
         self.qkv = nn.Linear(dim, dim * 3, bias=qkv_bias)
         self.attn_drop = nn.Dropout(attn_drop)
         self.proj = nn.Linear(dim, dim)
@@ -201,11 +201,11 @@ class SD_attn(nn.Module):
         mask_windows = mask_windows.reshape(-1, *self.total_window_size, 1)
         B_ = mask_windows.shape[0]
         if len(self.dilated_size) == 3:
-            mask_windows = window_partition(mask_windows, self.dilated_size).reshape(B_, -1,
+            mask_windows = window_partition(mask_windows, self.dilated_size).reshape(B_, -1, 
                                         self.dilated_size[0]*self.dilated_size[1]*self.dilated_size[2], 1).permute(
                                         0, 2, 1, 3).reshape(B_*self.dilated_size[0]*self.dilated_size[1]*self.dilated_size[2], -1)
         elif len(self.dilated_size) == 2:
-            mask_windows = window_partition(mask_windows, self.dilated_size).reshape(B_, -1,
+            mask_windows = window_partition(mask_windows, self.dilated_size).reshape(B_, -1, 
                                         self.dilated_size[0]*self.dilated_size[1], 1).permute(
                                         0, 2, 1, 3).reshape(B_*self.dilated_size[0]*self.dilated_size[1], -1)
 
@@ -215,13 +215,13 @@ class SD_attn(nn.Module):
         #     mask_windows = mask_windows.view(-1, self.window_size[0] * self.window_size[1] * self.window_size[2])  # [nW, Mh*Mw]
         # elif len(self.window_size) == 2:
         #     mask_windows = mask_windows.view(-1, self.window_size[0] * self.window_size[1])  # [nW, Mh*Mw]
-
+            
         attn_mask = mask_windows.unsqueeze(1) - mask_windows.unsqueeze(2)  # [nW, 1, Mh*Mw] - [nW, Mh*Mw, 1]
         # [nW, Mh*Mw, Mh*Mw]
         attn_mask = attn_mask.masked_fill(attn_mask != 0, -torch.inf).masked_fill(attn_mask == 0, float(0.0))
         return attn_mask
 
-
+    
     def forward(self, x):
         """
         Args:
@@ -258,11 +258,11 @@ class SD_attn(nn.Module):
         x_windows = x_windows.reshape(-1, *self.total_window_size, C)
         B = x_windows.shape[0]
         if len(self.dilated_size) == 3:
-            x_windows = window_partition(x_windows, self.dilated_size).reshape(B, -1,
+            x_windows = window_partition(x_windows, self.dilated_size).reshape(B, -1, 
                                         self.dilated_size[0]*self.dilated_size[1]*self.dilated_size[2], C).permute(
                                         0, 2, 1, 3).reshape(B*self.dilated_size[0]*self.dilated_size[1]*self.dilated_size[2], -1, C)
         elif len(self.dilated_size) == 2:
-            x_windows = window_partition(x_windows, self.dilated_size).reshape(B, -1,
+            x_windows = window_partition(x_windows, self.dilated_size).reshape(B, -1, 
                                         self.dilated_size[0]*self.dilated_size[1], C).permute(
                                         0, 2, 1, 3).reshape(B*self.dilated_size[0]*self.dilated_size[1], -1, C)
         B_, N, C = x_windows.shape
@@ -310,7 +310,7 @@ class SD_attn(nn.Module):
             attn_windows = attn_windows.reshape(B, -1, N, C).permute(0, 2, 1, 3).reshape(
                                             -1, self.dilated_size[0]*self.dilated_size[1], C)
             attn_windows = window_reverse(attn_windows, self.dilated_size, 1, *self.total_window_size)
-
+            
         shifted_x = window_reverse(attn_windows, self.total_window_size, T, H, W)
 
         if self.shift_size[0] > 0:
@@ -328,8 +328,8 @@ class SD_attn(nn.Module):
 
 
 class Windowattn_block(nn.Module):
-    def __init__(self, dim, window_size, num_heads=1, mlp_ratio=4.,
-                qkv_bias=True, drop=0., attn_drop=0., drop_path=0.,
+    def __init__(self, dim, window_size, num_heads=1, mlp_ratio=4., 
+                qkv_bias=True, drop=0., attn_drop=0., drop_path=0., 
                 act_layer=nn.GELU, norm_layer=nn.LayerNorm,
                 attn_type="windowattn", pre_norm=True, **kwargs):
         super().__init__()
@@ -363,9 +363,9 @@ class Windowattn_block(nn.Module):
         self.norm2 = norm_layer(dim)
         mlp_hidden_dim = int(dim * mlp_ratio)
         self.mlp = Mlp(in_features=dim, hidden_features=mlp_hidden_dim, act_layer=act_layer, drop=drop)
+    
 
-
-
+    
 
     def forward(self, x):
         shortcut = x
@@ -376,7 +376,7 @@ class Windowattn_block(nn.Module):
                 x, save_attn = self.attn(self.norm(x))
             else:
                 x = self.attn(self.norm(x))
-
+            
             x = shortcut + self.drop_path(x)
 
             # x = shortcut + self.drop_path(self.attn(self.norm(x)))
@@ -385,7 +385,7 @@ class Windowattn_block(nn.Module):
                 x, save_attn = self.attn(x)
             else:
                 x = self.attn(x)
-
+            
             x = self.norm(shortcut + self.drop_path(x))
 
             # x = self.norm(shortcut + self.drop_path(self.attn(x)))
@@ -396,7 +396,7 @@ class Windowattn_block(nn.Module):
             x = x + self.drop_path(self.mlp(self.norm2(x)))
         else:
             x = self.norm2(x + self.drop_path(self.mlp(x)))
-
+        
         if self.attn_type == "windowattn" and self.save_attn:
             return x, save_attn
         else:

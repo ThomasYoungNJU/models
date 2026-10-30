@@ -1,0 +1,26 @@
+{
+  "pages_inspected_at_original_resolution": 19,
+  "all_pages_clean": true,
+  "renderer": "Microsoft Word readonly export plus packaged Poppler rasterizer",
+  "page_SHA256": {
+    "page-1.png": "1d6f4a301e58f6c4faef852e80e73226012b41c45d2281aa5b0b83d3ddd599e6",
+    "page-2.png": "a02a2257b17d0d5164ea0f9db8577b3d545b10e4ef63e1f31c6b184a175c08d9",
+    "page-3.png": "65671d92c700e9703328b534460a5e550c36b52427cbbe86e96895c5633cc492",
+    "page-4.png": "72e8f9109cc641597524bc835c9a9dede43376f5c0b6cc6b61f7bb2fcfd9f316",
+    "page-5.png": "84f30b1cda70488c4dac3c119bffbf1860f8f212311a638d3584dc6072632dad",
+    "page-6.png": "55ea2da086c1e17a601d031a6d71a053e1b6ad98ab5667b0bee79af46f987f5d",
+    "page-7.png": "a75d5249af388ab00571adda532b1325c77cf3dafca208f9c37ba0ad2f091264",
+    "page-8.png": "fbfb6cf2455471ee70acdec38081eb80d3ae4aa09347ee2e23d73ad151289e89",
+    "page-9.png": "ee42f9348a1b0db76975107c1bf36491a3f27fdb3ba10608e1f8fa2c5f42ad67",
+    "page-10.png": "997332348f6e382a6a1de99455135a770cab5d8e8e18269935fd14e0ba42c8e6",
+    "page-11.png": "f33c91de42f753cc87c501e9d37ae9cc7951b17939c68120f9b60b27551761f2",
+    "page-12.png": "85e656196eb75e28c0ce242173f84b0404620cb08ebb2d34b43b11dad7bfc407",
+    "page-13.png": "78cc9ff40c300d1d0e0a0c74ad105da181daa150bce1fddd5b981e566d04618a",
+    "page-14.png": "a3670ae2784626b2870a5f4bcc89e079bd01b28ae05bfa133e31f3985a5be703",
+    "page-15.png": "d724ea556b234efc5d4c43d1011c3ab86a5be05100f0fbac5131fb9a63a85e39",
+    "page-16.png": "e8316ddebea0e1c0ae329c4f0bee099077b77da39db2e4e82e63d5b70f7f291f",
+    "page-17.png": "5764fe4246c9e45e4670d27b3c4abe9878bd2ea7a135b5e79e183b5c46a3a66b",
+    "page-18.png": "3fd425895bd95ac87dc9bd115027e67ff1595c13b4e12924cf142de7802e3d3a",
+    "page-19.png": "e7f471211df5423fe1fee411f6388065fb6a4551941ee942f583a400a3cba814"
+  }
+}

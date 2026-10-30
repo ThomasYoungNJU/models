@@ -1,0 +1,40 @@
+{
+  "tag": "h10041_short_20261030_v1",
+  "path": "/public-mixed/yanglei/Ai4s/results/train/h100_short3/world_size1-h10041_short_20261030_v1/checkpoint_latest.pth",
+  "size": 6850173899,
+  "sha256": "8d71b3a6ff57127c09be51a6c7aa481991e7bbd60cb4e4a9c76079d58b4d533a",
+  "epoch": 3,
+  "finite_tensors": 4708,
+  "optimizer_steps": [
+    18.0
+  ],
+  "only_final_checkpoint": true,
+  "lr_scheduler": {
+    "lgunet_all": {
+      "param_group_field": "lr",
+      "_initial_param_group_field": "initial_lr",
+      "base_values": [
+        0.0005
+      ],
+      "metric": null,
+      "t_in_epochs": true,
+      "noise_range_t": null,
+      "noise_pct": 0.67,
+      "noise_type": "normal",
+      "noise_std": 1.0,
+      "noise_seed": 42,
+      "t_initial": 2400,
+      "lr_min": 0.0,
+      "cycle_mul": 1.0,
+      "cycle_decay": 0.1,
+      "cycle_limit": 1,
+      "warmup_t": 0,
+      "warmup_lr_init": 1e-08,
+      "warmup_prefix": false,
+      "k_decay": 1.0,
+      "warmup_steps": [
+        1
+      ]
+    }
+  }
+}

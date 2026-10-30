@@ -1,0 +1,49 @@
+{
+  "state": "complete",
+  "hostname": "p-ef-ch-su02-gpu41-h1-aq-2f-2-cm-284-7-8u-1-41",
+  "cpu_and_assets_ready": true,
+  "gpu_qualified": true,
+  "source_verified_files": 378,
+  "asset_verified_files": 556,
+  "asset_verified_bytes": 4575753671,
+  "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "model_CPU_preflight": {
+    "exit": 0,
+    "log": "/public-mixed/yanglei/Ai4s/deploy/nodes/h10041/model_CPU.log",
+    "sha256": "ebea291b887188eb7c5337c1cd6fd736ce3b8191350332fff36a3de46567080c",
+    "text": "/public-mixed/yanglei/Ai4s/deploy/python_deps/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n{\"Torch\": \"2.10.0a0+b558c986e8.nv25.11\", \"Triton\": \"3.5.0\", \"timm\": \"1.0.22\", \"xarray\": \"2025.10.1\", \"strict_model_weight_load\": true, \"parameters\": 427437066, \"cuda_initialized\": false, \"FlagGems_imported\": false}\n"
+  },
+  "tests": {
+    "exit": 0,
+    "log": "/public-mixed/yanglei/Ai4s/deploy/nodes/h10041/cpu_tests.log",
+    "sha256": "f2cfb0d88b8e03fb50f15839574dd82e1e56e0529e566c792b152281970e6f20",
+    "text": "d_no_fake_training_optimizer) ... ok\ntest_host_adapter_passes_site_identity_without_vendor_logic (test_launch_defaults.LaunchDefaultsTests.test_host_adapter_passes_site_identity_without_vendor_logic) ... ok\ntest_inference_40_steps_and_independent_output (test_launch_defaults.LaunchDefaultsTests.test_inference_40_steps_and_independent_output) ... ok\ntest_original_native_precision_defaults_unchanged (test_launch_defaults.LaunchDefaultsTests.test_original_native_precision_defaults_unchanged) ... ok\ntest_unique_run_id_and_no_device_library_import (test_launch_defaults.LaunchDefaultsTests.test_unique_run_id_and_no_device_library_import) ... ok\ntest_unpromoted_host_retains_existing_fallback (test_launch_defaults.LaunchDefaultsTests.test_unpromoted_host_retains_existing_fallback) ... ok\ntest_no_global_tensor_mutation_or_parameter_replacement (test_mthreads_precision.MthreadsInferencePrecisionTests.test_no_global_tensor_mutation_or_parameter_replacement) ... ok\ntest_ordinary_forecast_keeps_original_timer_and_warmup (test_mthreads_precision.MthreadsInferencePrecisionTests.test_ordinary_forecast_keeps_original_timer_and_warmup) ... ok\ntest_packed_operands_do_not_enter_state_dict (test_mthreads_precision.MthreadsInferencePrecisionTests.test_packed_operands_do_not_enter_state_dict) ... ok\ntest_static_fused_kernels_are_fp32_not_fp16_or_bfloat16 (test_mthreads_precision.MthreadsInferencePrecisionTests.test_static_fused_kernels_are_fp32_not_fp16_or_bfloat16) ... ok\ntest_budget_failure_before_read (test_resident_data.Cache.test_budget_failure_before_read) ... ok\ntest_refresh_reloads_without_intermediate_h2d_and_keeps_shuffle (test_resident_data.Cache.test_refresh_reloads_without_intermediate_h2d_and_keeps_shuffle) ... ok\ntest_default_boundaries (test_resident_data.Schedule.test_default_boundaries) ... ok\ntest_invalid_interval (test_resident_data.Schedule.test_invalid_interval) ... ok\n\n----------------------------------------------------------------------\nRan 73 tests in 2.000s\n\nOK\n"
+  },
+  "training_import": {
+    "exit": 0,
+    "log": "/public-mixed/yanglei/Ai4s/deploy/nodes/h10041/training_import.log",
+    "sha256": "2cc2c4198fa240d8255dc85879716be4257b3a98f10d3ecfc3dd5b200ad9c1ee",
+    "text": "Training entry CPU import passed\n"
+  },
+  "container_id": "c9c420607093b039961b56ca44e64658c4b042534891a037773a2c199b9b7187",
+  "image_id": "sha256:71f70ba9183bccdd17d633ae494507d7656be2392d4c9c5185a0f6a9afcb507a",
+  "host_bind_verified": true,
+  "completed_utc": "2026-10-30T02:14:50.868090+00:00",
+  "elapsed_s": 58.0811310922727,
+  "container_before_GPU_runtime": "cf35c7c1407841ba597d711cb0e25876c3dee39bef0404555c57623ce37156ab",
+  "runtime": "nvidia",
+  "GPU_runtime_ready": true,
+  "CPU_tests_after_GPU_runtime_exit": 0,
+  "GPU_runtime_method": "Existing nvidia runtime + already-enabled NVIDIA device volume declaration; non-privileged",
+  "GPU_model_qualified": true,
+  "qualified_card": 1,
+  "qualified_GPU_uuid": "GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9",
+  "qualification_tags": [
+    "h10041_infer_cold_20261030_v2",
+    "h10041_infer_warm_20261030_v1",
+    "h10041_short_20261030_v1"
+  ],
+  "long_run_tag": "h10041_long_20261030_v1",
+  "long_run_state": "confirmed_running",
+  "qualification_utc": "2026-10-30T02:48:48.037527+00:00"
+}

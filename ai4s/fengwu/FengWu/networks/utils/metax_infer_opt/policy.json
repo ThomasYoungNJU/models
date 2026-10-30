@@ -1,0 +1,158 @@
+{
+  "schema": "metax-fengwu-infer-v1-20261016",
+  "torch": "2.8.0+metax3.3.0.2",
+  "triton": "3.1.0",
+  "qualified_unused": [
+    "addmm",
+    "cat"
+  ],
+  "softmax_warps": 4,
+  "weight_pack_policy": [
+    [
+      16200,
+      1152,
+      384
+    ],
+    [
+      64800,
+      576,
+      192
+    ],
+    [
+      259200,
+      288,
+      96
+    ]
+  ],
+  "linear_contracts": [
+    [
+      16200,
+      384,
+      384
+    ],
+    [
+      16200,
+      384,
+      768
+    ],
+    [
+      16200,
+      384,
+      1536
+    ],
+    [
+      16200,
+      1152,
+      384
+    ],
+    [
+      16200,
+      1152,
+      1152
+    ],
+    [
+      16200,
+      1152,
+      2304
+    ],
+    [
+      16200,
+      1152,
+      4608
+    ],
+    [
+      16200,
+      1536,
+      384
+    ],
+    [
+      16200,
+      2304,
+      1152
+    ],
+    [
+      16200,
+      3456,
+      1152
+    ],
+    [
+      16200,
+      4608,
+      1152
+    ],
+    [
+      64800,
+      192,
+      192
+    ],
+    [
+      64800,
+      192,
+      384
+    ],
+    [
+      64800,
+      192,
+      768
+    ],
+    [
+      64800,
+      576,
+      192
+    ],
+    [
+      64800,
+      768,
+      192
+    ],
+    [
+      259200,
+      96,
+      96
+    ],
+    [
+      259200,
+      96,
+      192
+    ],
+    [
+      259200,
+      96,
+      384
+    ],
+    [
+      259200,
+      288,
+      96
+    ],
+    [
+      259200,
+      384,
+      96
+    ]
+  ],
+  "model_sources": {
+    "LGUnet_all.py": "2918a2ad02006f7117b336444ec01c0d54f04d476808f52848b102e0aecd67c7",
+    "utils/Attention.py": "b5df946b903ba92889ee105389645154d0c39afd97d5903d28210c0ff90cc643",
+    "utils/Blocks.py": "d9c20c5595491b8d4c5a8a6a32b5757a72ba0e368754d7a6349cce2b402908b2",
+    "utils/positional_encodings.py": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
+    "utils/utils.py": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446"
+  },
+  "fg_sources": {
+    "__init__.py": "f2628f89ffeadc216ef47c706f108ea2137a1785f6600f0ec41b05e32f91aee7",
+    "ops/bmm.py": "e50e4463a28092cd18d5e15dc372068f6b484e7416268c2e0133dd4724cfbec7",
+    "ops/addmm.py": "155737347fcc9aeb46ab9b9184b561f0f9c7c4f16a9278fccf901910ffdc3dbd",
+    "ops/conv2d.py": "f5f598ad802f09011f139f5fb0f08a2ba7a74166a07b25b943268e560a882eed",
+    "ops/softmax.py": "cd8e2808ae544db2e6dcea365dc41d9b1f6c868a30380e6c8e701e32a6235b8a",
+    "ops/layernorm.py": "50a069f28e08cece9b7b8f6ac8c85dea7732c6d95802e653aa83508a702c294f",
+    "fengwu_dispatch.py": "11fe09386fb3605cc236290e7e7f7510ab5b2156c77ee98593d56799bd017511"
+  },
+  "reference": {
+    "full40_compute_seconds": 22.588104337453842,
+    "full40_loop_seconds": 28.721334725618362,
+    "peak_TFLOPS": 160.0,
+    "fixed_original_api_kinds": 20,
+    "actual_fg_api_kinds": 16,
+    "scope": "API-kind coverage only; native/Inductor/private kernels are not FG"
+  }
+}

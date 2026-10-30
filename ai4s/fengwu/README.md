@@ -1,261 +1,91 @@
-# FengWu: unified training and inference on six accelerator platforms
+# FengWu：同一版本、多平台训练与推理
 
-This directory packages FengWu training and 40-step autoregressive inference in
-one codebase. The adaptation has been exercised on NVIDIA H100, Huawei Ascend
-910C, Hygon BW1000, MetaX C550, Moore Threads MTT S5000 and T-Head
-PPU-ZW810E. The non-NVIDIA paths can use FlagGems with platform-specific
-operator exclusions; H100 remains the native-PyTorch numerical and performance
-baseline.
+统一源码版本 **1.0.10**，revision `unified-multiplatform-milestone-20261026`。
+以1.0.9为运行基线，整理模型、公共运行层、项目新增FlagGems代码与Git部署流程。
+本次不改模型数学实现、优化核或精度；补入原字节H100 Inductor适配器及NVIDIA专用入口控制，
+六项版本字段SHA随版本迁移，数学准入条件与容差保留。
+同一完整源码面向NVIDIA H100、华为910C、沐曦C550、摩尔S5000、平头哥PPU-ZW810E、海光BW1101/gfx938。
+**1.0.10当前仅完成本地源码/CPU检查，各平台重新部署的设备验收需后续执行。**
 
-FengWu predicts global atmospheric states on a 0.25-degree grid. The default
-inference performs 40 six-hour steps (10 days) and writes one NetCDF file per
-step. The default training configuration uses FP32, activation checkpointing,
-`save_best: true` and `save_last: false`.
+## 代码结构
 
-## About FengWu
+| 目录 | 内容 |
+|---|---|
+| `FengWu_train/` | 一份训练模型、损失、数据、trainer，平台配置与准入适配 |
+| `FengWu/networks/` | 一份预报模型、40步AR、NC输出，推理准入适配 |
+| `fengwu_runtime/` | 设备/精度、生命周期、计时、锁页D2H、末轮checkpoint、周期数据驻留 |
+| `fengwu_gems/backends/` | 五国产FG补充算子、dispatch、缺失算子及策略 |
+| `fengwu_gems/inference/hcu/`、`training/hcu/` | 新海光项目数学核 |
+| `scripts/` | 容器内可移植入口、个人容器宿主适配、发行打包和校验 |
+| `tests/` | CPU控制层、源指纹、计时及数据驻留检查 |
 
-"FengWu" is a global medium-range weather forecast AI large model, officially
-released in April 2023 by the Shanghai Artificial Intelligence Laboratory in
-collaboration with the University of Science and Technology of China, Shanghai
-Jiao Tong University, Nanjing University of Information Science and Technology,
-and the Institute of Atmospheric Physics of the Chinese Academy of Sciences. The
-model is built on multi-modal and multi-task deep learning methods, achieving
-for the first time effective forecasts of key atmospheric variables for more
-than 10 days at high resolution.
+训练均值/方差138通道与预报69通道AR保留各自模型及权重语义。
+平台实现惰性加载，同一完整源码包分发到各平台；节点路径、容器、设备绑定和资产留在站点层。
+唯一版本由`fengwu_version.py`提供，`release.json`记录整包SHA。
 
-In terms of performance, FengWu's 10-day forecast error is **10.87% lower** than
-DeepMind's GraphCast. Its effective forecast horizon reaches **10.75 days**,
-surpassing the 8.5-day upper limit of the traditional physics-based ECMWF HRES
-model. In March 2024, the upgraded **"FengWu-GHR"** increased the resolution to
-0.09°×0.09° (approximately 9 km × 9 km), a more than 7× improvement in
-granularity, further extending the effective forecast horizon to **11.25 days**
-— once again setting a new world record.
+项目FlagGems补充与模型共享版本，通过`catalog.json`校验厂商已有基础环境并在进程内加载，
+不改安装目录。“同一版本”不要求统一厂商Torch二进制，也不表示任意上游FG均可直接运行。
+见[新增FG代码说明](docs/flaggems-supplement.md)及[机器可读清单](docs/source-inventory.json)。
 
-With outstanding forecast accuracy and extremely low computational cost, FengWu
-provides critical support for meteorological services in agriculture, forestry,
-animal husbandry, fisheries, renewable energy, aviation, and maritime
-industries, marking the transition of AI weather forecasting from technical
-validation to operational application.
+## 启动
 
-For the model and scientific background, see the
-[FengWu paper](https://doi.org/10.1038/s43247-025-02502-y), the
-[official inference repository](https://github.com/OpenEarthLab/FengWu), and
-the [public training repository](https://github.com/yuchendoudou/FengWu).
-
-## Repository layout
-
-```text
-fengwu/
-├── README.md                  # this user guide
-├── requirements.txt           # portable Python dependencies
-├── scripts/
-│   ├── train.sh               # standard training entry point
-│   ├── infer.sh               # standard inference entry point
-│   └── runtime_env.sh         # platform/device selection shared by both
-├── docs/
-│   ├── platforms.md           # vendor environments and FlagGems policy
-│   ├── data-and-checkpoints.md
-│   └── validation.md          # six-platform acceptance evidence
-├── FengWu_train/              # training implementation and YAML
-└── FengWu/                    # inference implementation
-```
-
-Weights, ERA5 data, sample NPY input and generated files are intentionally not
-stored in Git. Prepare them as described in
-[docs/data-and-checkpoints.md](docs/data-and-checkpoints.md).
-
-Before testing FengWu on any supported platform, obtain the required data from
-the project H100 data host and transfer it to the target platform:
-
-- hostname: `p-jn-sz-cw-h1-su1-gpu02-402-12a-02u-208-118`;
-- internal IP address: `10.6.208.118`;
-- machine ID: `58f05dc7-4bb0-4e9f-8e7f-d8d57e2e0188`;
-- source directory: `/public/FengwuData`.
-
-## 1. Prepare a platform environment
-
-Use a clean environment or vendor container containing the accelerator driver
-toolkit and its matching PyTorch build. Do not install a generic PyPI PyTorch
-wheel over a vendor build.
-
-After the platform framework is installed, install the portable dependencies:
+在已准备好的厂商容器内，从本目录使用同一组入口。可移植参数见[平台说明](docs/platforms.md)。
 
 ```bash
-cd ai4s/fengwu
-python3 -m pip install -r requirements.txt
+# 国产示例，另四个后端为ascend、mthreads、thead、hcu。
+# --device必须符合容器创建时的可见设备绑定。
+FENGWU_DATA_REFRESH_EPOCHS=200 bash scripts/train.sh \
+  --platform metax --device 0 --desc unique_run_name
+bash scripts/infer.sh --platform metax --device 0 \
+  --model-dir /path/to/model --output-dir /path/to/new-output
+
+# H100同一源码，FG off，训练eager、推理Inductor。
+FENGWU_FLAGGEMS=off bash scripts/train.sh --platform nvidia --device 0
+FENGWU_FLAGGEMS=off FENGWU_TORCH_COMPILE=on bash scripts/infer.sh \
+  --platform nvidia --device 0 --model-dir /path/to/model --output-dir /path/to/new-output
 ```
 
-The environment must also provide a torchvision build matching its PyTorch.
-Huawei requires `torch_npu`; Moore Threads requires `torch_musa`. Install
-FlagGems from the image/vendor distribution when accelerated operators are
-required. Exact reference environments and setup caveats are listed in
-[docs/platforms.md](docs/platforms.md).
-
-## 2. Select a platform and device
-
-The standard launchers accept both a platform and a physical device index:
+已完成挂载和站点验收的五国产宿主仍使用原简单命令：
 
 ```bash
---platform nvidia|ascend|hcu|metax|mthreads|thead|cpu|auto
---device 0
+cd <宿主训练目录>
+./applepen.sh <绑定一致且空闲的物理号>
+cd <宿主推理目录>
+./applepen.sh <绑定一致且空闲的物理号>
 ```
 
-Backend-style values are also accepted:
+国产宿主默认后台、FG/合格项目优化on、训练400轮、推理40步，独立run和日志。
+训练每200轮刷新数据：第1、201轮读源NPY、CPU原处理、集中H2D，其余轮复用设备输入/标签。
+可修改`FENGWU_DATA_REFRESH_EPOCHS`，0恢复逐批路径。默认8 GiB缓存payload预算，当前小样本4.803740 GiB。
+磁盘checkpoint默认仅末轮完整输出，activation checkpoint重算不变。
+H100驻留默认0，若显式启用需要独立验证；不把国产成绩或H100估算当作其验收。
+可移植入口不自动套用宿主的全部默认项，复现方案时应显式给出数据刷新参数。
+
+## 从Git重新部署
+
+按[Git重部署流程](docs/deploy-from-git.md)核对环境、数据与源码，在隔离目录中验收后再切换入口。
 
 ```bash
---device cuda:2
---device npu:0
---device musa:7
+python -B scripts/verify_release.py
+python -B -m unittest discover -s tests -v
+python -B scripts/build_release.py --archive /path/out/fengwu-1.0.10.tar.gz
 ```
 
-The launcher sets the vendor visibility variable and passes logical device 0
-to the model. With `--platform auto`, the vendor is detected from the active
-PyTorch runtime before selecting its visibility variable. `cuda:N` describes an
-API, not necessarily NVIDIA hardware. A missing accelerator fails explicitly.
+无Torch环境可运行控制层检查，CPU tensor测试会明确跳过。打包不会更新数学准入。
+归档固定成员顺序、时间戳、权限及gzip头，同字节源码在相同打包工具环境中产生同字节归档。
+`.gitattributes`保留源码原字节；仓库提交钩子对本模型跳过自动改写，保留只读检查。
 
-## 3. Train
+计时沿用`user_compute_v3`：训练全部有效train+validation计算段，长测保留首批；
+完整端到端包含启动、刷新、CPU、传输、日志和末轮checkpoint。
+推理正式40步loop包含真实D2H，不含初始化、额外空跑及NC写盘；整程序墙钟单列。
+华为推理主计算指标包含CPU FP64反归一化，不称纯卡内忙碌时间。
 
-The checked-in smoke/baseline YAML expects a small ERA5 NPY directory at
-`FengWu_train/fengwu_era5`. After preparing that directory, run:
+- [本版变更和历史验收基线](docs/release-1.0.10.md)
+- [架构和平台差异](docs/unified-design.md)
+- [重新验证清单](docs/validation.md)
+- [计时及覆盖](docs/timing-and-coverage.md)
+- [周期数据驻留的模式和内存边界](docs/resident-training-data.md)
+- [外部数据与权重](docs/data-and-checkpoints.md)
+- [来源与授权](NOTICE.md)
 
-```bash
-bash scripts/train.sh --platform nvidia --device 0
-```
-
-Examples for the other backends:
-
-```bash
-bash scripts/train.sh --platform ascend --device npu:0
-bash scripts/train.sh --platform hcu --device 0
-bash scripts/train.sh --platform metax --device 0
-bash scripts/train.sh --platform mthreads --device musa:0
-bash scripts/train.sh --platform thead --device 0
-```
-
-Use another YAML or output directory without editing source code:
-
-```bash
-bash scripts/train.sh \
-  --platform nvidia --device 0 \
-  --config /path/to/train.yaml \
-  --outdir /path/to/results \
-  --desc my_run
-```
-
-Arguments after `--` are forwarded to `train.py`:
-
-```bash
-bash scripts/train.sh --platform nvidia --device 0 -- --seed 0
-```
-
-Background execution is supported explicitly:
-
-```bash
-bash scripts/train.sh --platform nvidia --device 0 --background
-tail -f logs/train_YYYYmmdd_HHMMSS.log
-```
-
-Training outputs include `iter.log`, `training_loss.jsonl`,
-`training_options.yaml` and, when the best validation loss improves,
-`checkpoint_best.pth`.
-
-## 4. Inference
-
-Place all four required inference assets in `FengWu/model` or another directory
-selected with `--model-dir`. Then run:
-
-```bash
-bash scripts/infer.sh \
-  --platform nvidia --device 0 \
-  --model-dir ./FengWu/model \
-  --output-dir ./FengWu/outputs \
-  --steps 40 \
-  --init-time 2023010200
-```
-
-The same command works on the other platforms by changing `--platform` and
-`--device`. For example:
-
-```bash
-bash scripts/infer.sh --platform ascend --device npu:0 --model-dir ./FengWu/model
-bash scripts/infer.sh --platform hcu --device 0 --model-dir ./FengWu/model
-bash scripts/infer.sh --platform mthreads --device musa:0 --model-dir ./FengWu/model
-```
-
-Run inference in the background with:
-
-```bash
-bash scripts/infer.sh --platform nvidia --device 0 \
-  --model-dir ./FengWu/model --background
-```
-
-For a 40-step run, the expected result is 40 NetCDF files under:
-
-```text
-<output-dir>/<YYYYMM>/<YYYYMMDDHH>/
-```
-
-## 5. FlagGems policy
-
-Domestic-platform launchers default to required FlagGems (`on`); NVIDIA stays
-native (`off` in public launchers, or `auto` when invoked directly).
-
-- Import failure, wrong vendor/device or incomplete registration stops the run.
-- MetaX defers registration until model/DataLoader construction finishes.
-- Platform-specific exclusions are checked against implementation names.
-
-Override the policy with either the launcher option or environment variable:
-
-```bash
-bash scripts/train.sh --platform hcu --device 0 --flaggems off
-FENGWU_FLAGGEMS=required bash scripts/infer.sh --platform ascend --device 0
-```
-
-`on` and `required` require verified registration. Domestic `auto` also refuses
-import failure rather than silently claiming a native run as an accelerated one. See
-[docs/platforms.md](docs/platforms.md) for the exclusion lists.
-
-## 6. Docker convenience launchers
-
-The `applepen.sh` scripts under `FengWu_train/` and `FengWu/networks/` are
-host-side convenience wrappers developed for container deployments. They
-default to background mode and accept a physical card number. Because container
-names and bind mounts are site-specific, set `FENGWU_CONTAINER` and, when mount
-inspection cannot resolve the code path, `FENGWU_CONTAINER_WORKDIR`.
-
-The portable `scripts/train.sh` and `scripts/infer.sh` are the primary public
-entry points and should be run inside the prepared environment/container.
-
-## 7. Reproducibility and validation
-
-The six-platform checks use FP32 (`enabled_amp: false`). H100 permits TF32 in
-its platform runtime but AMP remains disabled. The first-epoch train/validation
-loss is approximately `0.99403 / 0.31469` for the checked-in baseline dataset,
-as historical observations, not a guarantee after environment/policy changes. Detailed recorded
-results are in [docs/validation.md](docs/validation.md).
-
-Validate command resolution without running a model:
-
-```bash
-bash scripts/train.sh --platform ascend --device 0 --dry-run
-bash scripts/infer.sh --platform ascend --device 0 --dry-run
-```
-
-## Known boundaries
-
-- The checked-in YAML is a reproducibility/smoke configuration, not a bundled
-  full ERA5 training corpus.
-- The public upstream ONNX checkpoint cannot be substituted directly for the
-  adapted PyTorch `fengwu_v1_converted.pth` file.
-- Multi-device distributed execution has not completed the same six-platform
-  acceptance matrix as single-device execution.
-- Moore Threads device visibility is commonly fixed when a Docker container is
-  created; changing `MUSA_VISIBLE_DEVICES` with `docker exec` may not rebind the
-  physical card.
-- Vendor framework, driver and FlagGems versions must be mutually compatible.
-
-## License and attribution
-
-See the repository-level `LICENSE` and [NOTICE.md](NOTICE.md). Model weights,
-datasets and vendor SDKs are not included and retain their providers' terms.
-
+源码不包含数据、权重、NC、驱动、SDK或历史运行大日志。

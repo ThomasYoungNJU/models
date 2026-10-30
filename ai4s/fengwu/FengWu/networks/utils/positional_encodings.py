@@ -7,10 +7,10 @@ import torch.nn as nn
 class rope2(nn.Module):
     def __init__(self, shape, dim, origin_shape=[0,0]) -> None:
         super().__init__()
-
+        
         coords_0 = torch.arange(shape[0])
         coords_1 = torch.arange(shape[1])
-
+        
         if origin_shape[0] > 0:
             coords_0 = coords_0 / (shape[0] - 1) * (origin_shape[0] - 1)
             coords_1 = coords_1 / (shape[1] - 1) * (origin_shape[1] - 1)
@@ -24,8 +24,8 @@ class rope2(nn.Module):
         inv_freq1 = 10000 ** -freq_seq1
         inv_freq2 = 10000 ** -freq_seq2
 
-        sinusoid1 = coords[0].unsqueeze(-1) * inv_freq1
-        sinusoid2 = coords[1].unsqueeze(-1) * inv_freq2
+        sinusoid1 = coords[0].unsqueeze(-1) * inv_freq1    
+        sinusoid2 = coords[1].unsqueeze(-1) * inv_freq2     
 
         self.sin1 = torch.sin(sinusoid1).reshape(*shape, sinusoid1.shape[-1])
         self.cos1 = torch.cos(sinusoid1).reshape(*shape, sinusoid1.shape[-1])
@@ -42,7 +42,7 @@ class rope2(nn.Module):
 
         x11, x21, x12, x22 = x.split([self.dim1_size, self.dim2_size, \
                                         self.dim1_size, self.dim2_size], dim=-1)
-
+        
         res = torch.cat([x11 * self.cos1 - x12 * self.sin1, x21 * self.cos2 - x22 * self.sin2, \
                         x12 * self.cos1 + x11 * self.sin1, x22 * self.cos2 + x21 * self.sin2], dim=-1)
 

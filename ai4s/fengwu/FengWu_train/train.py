@@ -1,8 +1,16 @@
 import time
 _PROGRAM_START = time.perf_counter()
+_PROGRAM_START_WALL_NS = time.time_ns()
 
 import argparse
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+os.environ['FENGWU_WORKLOAD'] = 'train'
+from scripts.verify_release import verify as verify_release
+verify_release()
 import torch
 from utils.accelerator import get_accelerator, configure_fp32_acceleration, format_fp32_acceleration_status
 from utils.flaggems_runtime import configure_flag_gems, format_flag_gems_status
@@ -19,6 +27,7 @@ from utils.logger import get_logger
 
 _TIMING_ENABLED = os.environ.get("FENGWU_TIMING", "0").lower() not in {"0", "false", "off", "no"}
 _RUN_TIMING_SUMMARY = {}
+_FINAL_TIMING = {}
 
 
 def _elapsed_host(start):
@@ -50,6 +59,14 @@ def subprocess_fn(args):
         utils.setup_deterministic()
 
     logger = get_logger("train", args.run_dir, utils.get_rank(), filename='iter.log', resume=args.resume)
+    _FINAL_TIMING.update(emit=logger.info,output=Path(args.run_dir)/'timing.json')
+    from fengwu_runtime.loss_log_path import expose_training_loss
+    expose_training_loss(Path(args.outdir).parent, args.run_dir, logger, utils.get_rank())
+    if _ACCELERATOR.platform == 'thead':
+        # Preserve the original deployment's early hardware identity marker,
+        # before expensive model construction or any useful training update.
+        from utils.thead_train_opt import record_process
+        record_process(args, _ACCELERATOR)
     seed_elapsed = _elapsed_host(phase_start)
     startup_components["seed_deterministic_logger"] = seed_elapsed
     logger.info("[Runtime] {}".format(_ACCELERATOR.summary()))
@@ -144,7 +161,14 @@ def subprocess_fn(args):
 
     fp32_current = configure_fp32_acceleration(_ACCELERATOR)
     logger.info("[FP32Accel] training stage: {}".format(format_fp32_acceleration_status(fp32_current)))
-    logger.info("[TimingScope] host-call spans; device Events include stream idle/launch gaps, not pure kernel time")
+    logger.info("[TimingScope] GPU纯计算：训练+验证卡内计算，剔除IO/独立CPU/H2D/D2H；保留重算和优化器。训练端到端为从启动到结束。")
+
+    from fengwu_runtime.optimization import training
+    optimization = training(model, _ACCELERATOR, _FLAGGEMS_STATUS, args, logger)
+    from fengwu_runtime.resident_data import configure as configure_resident_data
+    loaders = configure_resident_data(dict(train=train_dataloader, test=test_dataloader),
+                                      _ACCELERATOR, model, args, logger)
+    train_dataloader, test_dataloader = loaders['train'], loaders['test']
 
     startup_to_training = _elapsed_host(_PROGRAM_START)
     logger.info("[Timing][startup host] program_start_to_training: {:.6f}s".format(
@@ -152,11 +176,20 @@ def subprocess_fn(args):
     logger.info('begin training ...')
 
     phase_start = time.perf_counter()
-    trainer_summary = model.trainer(
-        train_dataloader, test_dataloader, builder.get_max_epoch(),
-        checkpoint_savedir=args.run_dir, resume=args.resume)
+    try:
+        trainer_summary = model.trainer(
+            train_dataloader, test_dataloader, builder.get_max_epoch(),
+            checkpoint_savedir=args.run_dir, resume=args.resume)
+    finally:
+        optimization.close()
     trainer_call_total = _elapsed_host(phase_start)
     logger.info("[Timing][host] trainer_call_total: {:.6f}s".format(trainer_call_total))
+    from fengwu_runtime.timing import report
+    _FINAL_TIMING['result'] = report(trainer_call_total, logger.info, workload='train',
+                                    compute_timing=trainer_summary['compute_timing'])
+    from fengwu_gems.loader import provenance
+    import json
+    (Path(args.run_dir)/'project_flaggems_sources.json').write_text(json.dumps(provenance(),indent=2)+'\n',encoding='utf8')
 
     if _TIMING_ENABLED:
         for name, start_event, end_event in (
@@ -283,16 +316,21 @@ if __name__ == "__main__":
     parser.add_argument('--per_cpus',                       type = int,     default = 1,                                            help = 'Number of perCPUs to use')
     parser.add_argument('--init_method',                    type = str,     default='tcp://127.0.0.1:23456',                        help = 'multi process init method')
     parser.add_argument('--outdir',                         type = str,     default='./IF_WKP',  help = 'Where to save the results')
-    parser.add_argument('--cfg', '-c',                      type = str,     default = os.path.join('configs', 'default.yaml'),      help = 'path to the configuration file')
+    from fengwu_runtime.configuration import training_reference
+    parser.add_argument('--cfg', '-c', type=str, default=str(training_reference(_ACCELERATOR.platform)), help='Training YAML; qualified backend DataLoader settings by default')
     parser.add_argument('--desc',                           type=str,       default='STR',                                          help = 'String to include in result dir name')
     parser.add_argument('--deterministic',                  action = "store_true",                                                  help = 'enable deterministic runtime settings where possible')
     parser.add_argument('--init_only',                      action = "store_true",                                                  help = 'initialize model, save checkpoint_latest.pth, and exit')
 
 
+    parser.add_argument('--data-refresh-epochs', type=int, default=int(os.environ.get('FENGWU_DATA_REFRESH_EPOCHS', '0')), help='CPU data reload/preprocessing and H2D interval; 0 keeps original path')
+    parser.add_argument('--data-cache-max-gib', type=float, default=float(os.environ.get('FENGWU_DATA_CACHE_MAX_GIB', '8')), help='Maximum resident input/target payload GiB; exceeds budget fail before data loading')
     args = parser.parse_args()
 
+    _run_completed = False
     try:
         main(args)
+        _run_completed = True
     finally:
         # No timing-only accelerator synchronization here.  Successful training has
         # already reached its original loss.item()/checkpoint completion points.
@@ -311,3 +349,11 @@ if __name__ == "__main__":
                     _RUN_TIMING_SUMMARY["trainer_call"],
                     after_summary),
                 flush=True)
+        from fengwu_runtime.timing import final_summary
+        from fengwu_runtime.run_clock import training_elapsed
+        launch_elapsed,clock_source=training_elapsed(program_total,_PROGRAM_START_WALL_NS)
+        final_summary(_FINAL_TIMING.get('result'),program_total,
+                      _FINAL_TIMING.get('emit',print),workload='train',
+                      completed=_run_completed and 'result' in _FINAL_TIMING,
+                      output=_FINAL_TIMING.get('output'),launch_elapsed_s=launch_elapsed,
+                      launch_clock_source=clock_source)

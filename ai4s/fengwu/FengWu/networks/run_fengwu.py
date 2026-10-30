@@ -1,6 +1,12 @@
 import os
 import sys
 import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+os.environ['FENGWU_WORKLOAD'] = 'infer'
+from scripts.verify_release import verify as verify_release
+verify_release()
 
 
 _T_START = time.perf_counter()
@@ -34,6 +40,41 @@ class Timer:
     def __exit__(self, *args):
         self.elapsed = time.perf_counter() - self.t
         print(f"[Timer] {self.name}: {self.elapsed:.2f}s")
+
+
+def prepare_inference(model, initial_input, means, stds, runtime, optimization, *, iterations=1, output_transfer=None):
+    """Complete one disposable iteration before timing the forecast loop.
+
+    Keep the real autoregressive input and output list untouched. Retain lazy
+    runtime/position-encoding caches, but restore RNG states after preparation.
+    """
+    if model.training:
+        raise RuntimeError("Inference preparation requires model.eval()")
+    cpu_rng = torch.get_rng_state()
+    device_rng = None
+    if runtime.available:
+        device_rng = runtime.module.get_rng_state(initial_input.device)
+    try:
+        with torch.inference_mode():
+            temporary_input = initial_input.clone(memory_format=torch.preserve_format)
+            for _ in range(iterations):
+                output = model(temporary_input)
+                temporary_input = torch.cat(
+                    (temporary_input[:, 69:], output[:, :69]), dim=1
+                )
+                prediction = optimization.device_denormalize(output[:, :69], stds, means)
+                if output_transfer is not None:
+                    output_transfer.prepare(prediction)
+                runtime.synchronize()
+                prediction_cpu = optimization.host_denormalize(prediction.cpu().numpy())
+                del prediction_cpu, prediction, output
+            del temporary_input
+    finally:
+        runtime.synchronize()
+        torch.set_rng_state(cpu_rng)
+        if device_rng is not None:
+            runtime.module.set_rng_state(device_rng, initial_input.device)
+        runtime.synchronize()
 
 
 def get_inference_output_nc(
@@ -252,6 +293,8 @@ print(f"[FP32Accel] {format_fp32_acceleration_status(fp32_accel_status)}")
 with Timer("1. Device setup"):
     runtime.set_device(device_index)
     device = runtime.device(device_index)
+    from fengwu_runtime.identity import record
+    record(runtime)
     if runtime.platform == "nvidia":
         torch.backends.cudnn.benchmark = True
     print(f"Device: {device}; {runtime.summary()}")
@@ -305,6 +348,20 @@ if flag_gems_status["state"] == "pending_late_enable":
     flag_gems_status = configure_flag_gems(runtime, stage="late")
     print(f"[FlagGems] {format_flag_gems_status(flag_gems_status)}")
 
+fp32_accel_status = configure_fp32_acceleration(runtime)
+print(f"[FP32Accel] inference stage: {format_fp32_acceleration_status(fp32_accel_status)}")
+
+
+# H100 retains the exact historically qualified Inductor adapter; domestic
+# model/FlagGems paths keep their existing lifecycle and precision policies.
+h100_opt = None
+if runtime.platform == "nvidia":
+    from utils.h100_infer_opt import configure as configure_h100
+    fengwu_model, h100_opt = configure_h100(fengwu_model, runtime, flag_gems_status)
+    import json
+    print("[H100Inductor] " + json.dumps(h100_opt.status), flush=True)
+h100_compiled = h100_opt is not None and h100_opt.enabled
+
 
 with Timer("3a. Host load means/stds + enqueue upload (completion included in 3c)"):
     means = np.load(global_means_path)[
@@ -324,9 +381,33 @@ with Timer("3c. np->torch + input to accelerator"):
     synchronize()
 
 
+# Finish lazy kernel/library setup in the initialization section. The actual
+# forecast still starts from the original input and produces predict_step files.
+with Timer("3d. Inference preparation"):
+    from fengwu_runtime.optimization import inference
+    optimization = inference(fengwu_model, fengwu_input, means, stds,
+                             means_device, stds_device, runtime, flag_gems_status)
+    prepare_inference(fengwu_model, fengwu_input, means_device, stds_device, runtime, optimization,
+                      iterations=max(optimization.preparation_iterations, 3 if h100_compiled else 1))
+    optimization.ready()
+    if h100_compiled:
+        h100_opt.prime(fengwu_model, fengwu_input, runtime)
+        h100_opt.ready()
+
+# A complete extra step on disposable input, outside the formal forty-step loop.
+with Timer("3e. Untimed warmup step before formal inference"):
+    from fengwu_runtime.output_transfer import PreparedD2H
+    output_transfer = PreparedD2H(runtime, predict_step, host_denormalization=optimization.host_denormalization)
+    prepare_inference(fengwu_model, fengwu_input, means_device, stds_device, runtime, optimization,
+                      output_transfer=output_transfer)
+
+
 inference_result = []
 t_accelerator_total = 0.0
 t_io_total = 0.0
+t_cpu_denorm_total = 0.0
+from fengwu_runtime.timing import report, final_summary
+from fengwu_runtime.compute_time import inference_compute
 
 print(f"\nInference loop ({predict_step} steps):")
 
@@ -338,16 +419,20 @@ with torch.inference_mode():
         fengwu_input = torch.cat(
             (fengwu_input[:, 69:], output[:, :69]), dim=1
         )
-        pred_device = output[:, :69] * stds_device + means_device
+        pred_device = optimization.device_denormalize(output[:, :69], stds_device, means_device)
         synchronize()
         t1 = time.perf_counter()
 
-        pred_input_cpu = pred_device.cpu().numpy()
+        pred_input_cpu = output_transfer.copy(pred_device, step)
+        t_transfer_end = time.perf_counter()
+        pred_input_cpu = optimization.host_denormalize(pred_input_cpu)
         inference_result.append(pred_input_cpu)
         t2 = time.perf_counter()
 
         t_accelerator = t1 - t0
-        t_io = t2 - t1
+        t_io = t_transfer_end - t1
+        if optimization.host_denormalization:
+            t_cpu_denorm_total += t2 - t_transfer_end
         t_accelerator_total += t_accelerator
         t_io_total += t_io
         print(
@@ -364,10 +449,26 @@ t_loop_total = time.perf_counter() - t_loop_start
 
 print(f"\n[Timer] 4. Inference loop total: {t_loop_total:.2f}s")
 print(
-    "  -- accelerator host span (model + cat + denorm + enqueue/wait): "
+    "  -- accelerator compute (model + cat + device denorm): "
     f"{t_accelerator_total:.2f}s"
 )
 print(f"  -- IO (accelerator->CPU transfer): {t_io_total:.2f}s")
+print(f"  -- CPU denormalization (included, not hidden): {t_cpu_denorm_total:.6f}s")
+timing_result = report(t_loop_total, print, cpu_compute_s=t_cpu_denorm_total,
+       compute_timing=inference_compute(t_accelerator_total,t_cpu_denorm_total,predict_step,
+                                        include_cpu_math=optimization.host_denormalization),
+       e2e_scope='autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC',
+       output=Path(os.environ.get('FENGWU_METRICS_DIR', output_root))/'timing.json')
+timing_result['output_transfer'] = output_transfer.metadata()
+print('[OutputTransfer] ' + str(output_transfer.metadata()), flush=True)
+print('[Optimization] ' + str(optimization.finish()), flush=True)
+if h100_compiled:
+    import json
+    print("[H100Inductor summary] " + json.dumps(h100_opt.finish()), flush=True)
+from fengwu_gems.loader import provenance
+_source_file = Path(os.environ.get('FENGWU_METRICS_DIR', output_root))/'project_flaggems_sources.json'
+import json
+_source_file.write_text(json.dumps(provenance(),indent=2)+'\n',encoding='utf8')
 
 with Timer("4e. np.concatenate"):
     result = np.concatenate(inference_result, axis=0)
@@ -389,3 +490,5 @@ print(
     f"{_T_END - _T_START:.2f}s"
 )
 print(f"{'=' * 50}")
+final_summary(timing_result,_T_END-_T_START,print,workload='infer',
+              output=Path(os.environ.get('FENGWU_METRICS_DIR', output_root))/'timing.json')

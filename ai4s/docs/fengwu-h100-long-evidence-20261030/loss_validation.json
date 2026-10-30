@@ -1,0 +1,50 @@
+{
+  "tag": "h10041_long_20261030_v1",
+  "rows": 400,
+  "reference": "D:\\CodeXworkspace\\Download\\FengWu_inference_last_20261014\\training_loss.jsonl",
+  "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb",
+  "candidate_sha256": "5b33cfafb5d98793b0f61ef5fee69cdd462a21926e79b65d0b39281fd796ac54",
+  "original_script": "D:\\CodeXworkspace\\Tools\\fengwu_training_compare\\diagnose_training_loss.py",
+  "original_script_sha256": "de80ff218bdd916463a417b23c3fa2bc7ed578407d015d6b11e1c5485a7882a9",
+  "threshold_percent": 5.0,
+  "formula": "100 * sum(abs(candidate-reference)) / sum(abs(reference))",
+  "scope": "All400 matched epochs; train and validation separately; individual excursions reported separately",
+  "metrics": {
+    "train_loss": {
+      "mean_relative_loss_percent": 0.7529246012260925,
+      "MAE": 0.030965232499999985,
+      "RMSE": 0.042415902824677665,
+      "maximum_step_relative_percent": 4.490426694980677,
+      "maximum_step": 79,
+      "over5_steps": [],
+      "over5_count": 0,
+      "epoch400_candidate": -5.176869,
+      "epoch400_reference": -5.158677,
+      "original_script_exit": 0,
+      "passed": true
+    },
+    "val_loss": {
+      "mean_relative_loss_percent": 0.9910782615977234,
+      "MAE": 0.04093461249999998,
+      "RMSE": 0.061086551792415796,
+      "maximum_step_relative_percent": 9.83161744676434,
+      "maximum_step": 120,
+      "over5_steps": [
+        37,
+        49,
+        62,
+        82,
+        120,
+        122,
+        141,
+        157
+      ],
+      "over5_count": 8,
+      "epoch400_candidate": -5.18886,
+      "epoch400_reference": -5.170882,
+      "original_script_exit": 0,
+      "passed": true
+    }
+  },
+  "passed": true
+}

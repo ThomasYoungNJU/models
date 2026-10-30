@@ -1,0 +1,12 @@
+{
+  "path": "D:\\CodeXworkspace\\TempFile\\fengwu_h100_secondary_deploy_20261030_v1\\manual_nc\\h10041_Fengwu_V1_GLB_0P25_HOUR_2023010200_240.nc",
+  "remote": "/public-mixed/yanglei/Ai4s/results/infer/h10041_infer_warm_20261030_v1/202301/2023010200/Fengwu_V1_GLB_0P25_HOUR_2023010200_240.nc",
+  "node": "h10041",
+  "asset_uuid": "fd6fb2f2-1ea7-4d26-921a-87a5c74411af",
+  "size": 282453468,
+  "sha256": "9161a414d4888d8269cf406edac3c5bbf756e02dd70f4364032d9e0d50f7677b",
+  "md5": "19c7da50a50a51fbf8e1e42a3270b22b",
+  "per_chunk_SHA_verified": true,
+  "full_SHA_verified": true,
+  "source_stat_unchanged": true
+}

@@ -1,0 +1,10 @@
+{
+  "state": "complete",
+  "verified_files": 556,
+  "verified_bytes": 4575753671,
+  "all_full_SHA256_verified": true,
+  "source_manifest_sha256": "3b639c08c61cb9bc0cbc479ba2eb52f16877b99a89785974bbbefec93d6b693f",
+  "archive_sha256": "963a8f83a5fb7d0fc91bbef729900bf3bc1c28b3ec05f12cbdbf9304624eb3a6",
+  "archive_bytes": 3308547950,
+  "independently_rechecked": true
+}

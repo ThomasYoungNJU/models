@@ -1,0 +1,12 @@
+{
+  "hostname": "p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152",
+  "dry_runs_passed": [
+    "infer",
+    "train",
+    "tests/train-short"
+  ],
+  "container_id": "9b1896cd6c3864f5ae44bd7f5acd340d8fa2251a60c4d15716c90c241a687886",
+  "nvidia_devices": [],
+  "GPU_runtime_ready": false,
+  "GPU_model_qualified": false
+}

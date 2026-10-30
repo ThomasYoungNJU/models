@@ -1,0 +1,11 @@
+{
+  "policy": "last",
+  "expected_final_epoch": 400,
+  "written_epochs": [
+    400
+  ],
+  "activation_checkpoint_unchanged": true,
+  "payload": "original full model/optimizer/lr_scheduler/epoch/metric_best",
+  "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_latest.pth",
+  "checkpoint_writing_enabled": true
+}

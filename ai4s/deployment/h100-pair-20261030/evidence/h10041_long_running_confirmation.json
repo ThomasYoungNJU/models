@@ -1,0 +1,74 @@
+{
+  "tag": "h10041_long_20261030_v1",
+  "node": "h10041",
+  "checked_utc": "2026-10-30T02:44:06.205881+00:00",
+  "state": "confirmed_running",
+  "host_log": "/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+  "run_dir": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1",
+  "loss_path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/training_loss.jsonl",
+  "completed_epochs_observed": 4,
+  "loss": [
+    {
+      "step": 1,
+      "train_loss": 0.994042,
+      "val_loss": 0.31469
+    },
+    {
+      "step": 2,
+      "train_loss": 0.186197,
+      "val_loss": 0.026448
+    },
+    {
+      "step": 3,
+      "train_loss": -0.06861,
+      "val_loss": -0.209199
+    },
+    {
+      "step": 4,
+      "train_loss": -0.310307,
+      "val_loss": -0.457969
+    }
+  ],
+  "physical_card": 1,
+  "GPU_uuid": "GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9",
+  "compute_PID": 3982856,
+  "process_command": "python3 -u train.py --world_size 1 --per_cpus 4 --tensor_model_parallel_size 1 --pipeline_model_parallel_size 1 --outdir /public-mixed/yanglei/Ai4s/results/train --desc h10041_long_20261030_v1 -c /public-mixed/yanglei/Ai4s/configs/h100.yaml ",
+  "container_processes": "PID                 PPID                ELAPSED             COMMAND\n3931652             3931308             21:34               sleep infinity\n3982856             3931308             00:58               python3 -u train.py --world_size 1 --per_cpus 4 --tensor_model_parallel_size 1 --pipeline_model_parallel_size 1 --outdir /public-mixed/yanglei/Ai4s/results/train --desc h10041_long_20261030_v1 -c /public-mixed/yanglei/Ai4s/configs/h100.yaml\n",
+  "gpus": [
+    "0, GPU-b08a392f-17ac-3875-007e-962bb654f696, 3459, 0",
+    "1, GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9, 49633, 98",
+    "2, GPU-b3f6dd97-cfd1-3c3f-0f05-8c2c677929ce, 0, 0",
+    "3, GPU-699b75d1-756c-22ed-c563-8b7cf7925ba5, 0, 0",
+    "4, GPU-9467a28c-8b9c-ecb0-f7a1-3e219f168004, 0, 0",
+    "5, GPU-5bbf578e-d49b-67d4-e3cb-68f18f3ce728, 0, 0",
+    "6, GPU-69955f8f-ba19-f873-cf76-deb4e5fdab65, 0, 0",
+    "7, GPU-2462a456-e097-b456-4380-b35916fa1ba7, 0, 0"
+  ],
+  "compute_apps": [
+    "GPU-b08a392f-17ac-3875-007e-962bb654f696, 2494747, VLLM::EngineCore, 3450",
+    "GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9, 3982856, python3, 49624"
+  ],
+  "refresh_events": [
+    {
+      "cpu_pack_s": 0.4095709202811122,
+      "device_bytes_uploaded": 5157976320,
+      "epoch": 1,
+      "h2d_completed_s": 0.6258203918114305,
+      "max_memory_allocated_bytes": 7470223360,
+      "memory_reserved_bytes": 7501512704,
+      "read_normalize_s": 1.7362024765461683,
+      "total_s": 2.771593788638711,
+      "unique_frames": 8
+    }
+  ],
+  "configured_epochs": 400,
+  "scheduler_epochs": 400,
+  "data_refresh_epochs": 200,
+  "checkpoint_policy": "last",
+  "pre_final_checkpoint_count": 0,
+  "model_files_verified": 378,
+  "source_manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "final_time_s": null,
+  "final_MFU_percent": null,
+  "full400_result": null
+}

@@ -1,0 +1,35 @@
+{
+  "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_latest.pth",
+  "sha256": "1464a82367c987c13a1bff30331a969c834445abc70e9506aaa60dbcb064c3db",
+  "size": 6850173899,
+  "epoch": 400,
+  "keys": [
+    "epoch",
+    "lr_scheduler",
+    "metric_best",
+    "model",
+    "optimizer"
+  ],
+  "all_tensors_cpu": true,
+  "all_floating_tensors_finite": true,
+  "tensors_by_group": {
+    "model": 1177,
+    "optimizer": 3531
+  },
+  "elements_by_group": {
+    "model": 570714186,
+    "optimizer": 1141429549
+  },
+  "dtypes": {
+    "torch.float32": 4708
+  },
+  "optimizer_step_values": [
+    2400.0
+  ],
+  "metric_best": -5.188859939575195,
+  "host_available_bytes_before": 1676206714880,
+  "elapsed_s": 12.305864110589027,
+  "source_file_unchanged": true,
+  "cpu_restore": "native map_location=cpu",
+  "method": "map_location=cpu,mmap=True on own trusted final output; bounded CPU finite scan; no model execution"
+}

@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-10-28T15:29:53.558868+00:00",
+  "manual_command": "cd /public-mixed/yanglei/Ai4s/infer && ./applepen.sh 0",
+  "expected_busy_refusal": true,
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/public-mixed/yanglei/Ai4s/deploy/h100_launch.py\", line 47, in <module>\n    if __name__=='__main__':main()\n  File \"/public-mixed/yanglei/Ai4s/deploy/h100_launch.py\", line 40, in main\n    if occupied or int(g[3])>512 or int(g[4])>0:raise RuntimeError(f'Selected H100 {args.card} is occupied: memory={g[3]}MiB utilization={g[4]}%; '+repr(occupied))\nRuntimeError: Selected H100 0 is occupied: memory=73951MiB utilization=0%; ['GPU-d35bb352-f051-3251-1c23-ee84cdcbff0b, 2827004, VLLM::Worker_TP8_EP8']\n",
+  "new_submission": false,
+  "GPU_job_started": false
+}

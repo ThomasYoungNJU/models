@@ -1,0 +1,1898 @@
+--- UniCodeVersion1.0/FengWu/networks/__init__.py
++++ 1.0.10/FengWu/networks/__init__.py
+@@ -0,0 +1 @@
++
+--- UniCodeVersion1.0/FengWu/networks/applepen.sh
++++ 1.0.10/FengWu/networks/applepen.sh
+@@ -1,156 +1,4 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-
+-NETWORKS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+-PHYSICAL_DEVICE="${1:-${FENGWU_PHYSICAL_DEVICE:-0}}"
+-
+-export FENGWU_PLATFORM="${FENGWU_PLATFORM:-auto}"
+-export FENGWU_FLAGGEMS="${FENGWU_FLAGGEMS:-auto}"
+-export FENGWU_PREDICT_STEPS="${FENGWU_PREDICT_STEPS:-40}"
+-export FENGWU_OUTPUT_DIR="${FENGWU_OUTPUT_DIR:-./}"
+-
+-# The same script may also be run directly inside a vendor container.
+-if [[ -f /.dockerenv || "${FENGWU_INSIDE_CONTAINER:-0}" == "1" ]]; then
+-  PYTHON_BIN="${FENGWU_PYTHON:-python3}"
+-  if [[ -d /opt/maca && -x /opt/conda/bin/python3 &&
+-        "${FENGWU_PYTHON:-}" == "" ]]; then
+-    PYTHON_BIN="/opt/conda/bin/python3"
+-  fi
+-  if [[ -n "${ASCEND_RT_VISIBLE_DEVICES:-}" || -d /usr/local/Ascend ]]; then
+-    export PYTORCH_NPU_ALLOC_CONF="${PYTORCH_NPU_ALLOC_CONF:-expandable_segments:True}"
+-  fi
+-  cd "${NETWORKS_DIR}"
+-  if [[ -f /opt/dtk-26.04-DCC2602-0317/env.sh ]]; then
+-    # shellcheck disable=SC1091
+-    source /opt/dtk-26.04-DCC2602-0317/env.sh 2>/dev/null
+-  fi
+-  exec "${PYTHON_BIN}" -u run_fengwu.py
+-fi
+-
+-if ! command -v docker >/dev/null 2>&1; then
+-  echo "docker is unavailable; run this script inside the FengWu container" >&2
+-  exit 1
+-fi
+-
+-CONTAINER="${FENGWU_CONTAINER:-}"
+-if [[ -z "${CONTAINER}" ]]; then
+-  for candidate in \
+-    yl-fengwu-910c \
+-    yl-fengwu-h100 \
+-    yl-fengwu-pingtou \
+-    yl-fengwu-bw1000 \
+-    yl-fengwu-metax \
+-    yl-fengwu-moore-data-musa7; do
+-    if [[ "$(docker inspect -f '{{.State.Running}}' "${candidate}" 2>/dev/null || true)" == "true" ]]; then
+-      CONTAINER="${candidate}"
+-      break
+-    fi
+-  done
+-fi
+-if [[ -z "${CONTAINER}" ]]; then
+-  echo "No supported FengWu container is running; set FENGWU_CONTAINER explicitly" >&2
+-  exit 1
+-fi
+-
+-DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-PLATFORM_HINT="nvidia"
+-PYTHON_BIN="python3"
+-CONTAINER_NETWORKS_DIR="${NETWORKS_DIR}"
+-case "${CONTAINER}" in
+-  *910c*|*ascend*|*npu*)
+-    DEVICE_ENV="ASCEND_RT_VISIBLE_DEVICES"
+-    PLATFORM_HINT="ascend"
+-    ;;
+-  *h100*|*nvidia*)
+-    DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-    PLATFORM_HINT="nvidia"
+-    CONTAINER_NETWORKS_DIR="/workspace/FengWu/networks"
+-    ;;
+-  *pingtou*|*thead*|*ppu*)
+-    DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-    PLATFORM_HINT="thead"
+-    CONTAINER_NETWORKS_DIR="/root/yanglei/FengWu/networks"
+-    ;;
+-  *bw1000*|*haiguang*|*hcu*)
+-    DEVICE_ENV="HIP_VISIBLE_DEVICES"
+-    PLATFORM_HINT="hcu"
+-    CONTAINER_NETWORKS_DIR="/root/yanglei/FengWu/networks"
+-    ;;
+-  *metax*)
+-    DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-    PLATFORM_HINT="metax"
+-    PYTHON_BIN="/opt/conda/bin/python3"
+-    CONTAINER_NETWORKS_DIR="/root/yanglei/FengWu/networks"
+-    ;;
+-  *moore*|*mthreads*|*musa*)
+-    # The physical MUSA card is fixed when the container is created.
+-    DEVICE_ENV=""
+-    PLATFORM_HINT="mthreads"
+-    CONTAINER_NETWORKS_DIR="/root/yanglei/FengWu/networks"
+-    ;;
+-esac
+-
+-if [[ -n "${FENGWU_CONTAINER_WORKDIR:-}" ]]; then
+-  CONTAINER_NETWORKS_DIR="${FENGWU_CONTAINER_WORKDIR}"
+-else
+-  while read -r mount_source mount_destination; do
+-    if [[ -n "${mount_source}" && -n "${mount_destination}" &&
+-          ( "${NETWORKS_DIR}" == "${mount_source}" ||
+-            "${NETWORKS_DIR}" == "${mount_source}/"* ) ]]; then
+-      CONTAINER_NETWORKS_DIR="${mount_destination}${NETWORKS_DIR#${mount_source}}"
+-      break
+-    fi
+-  done < <(
+-    docker inspect -f \
+-      '{{range .Mounts}}{{println .Source .Destination}}{{end}}' \
+-      "${CONTAINER}"
+-  )
+-fi
+-
+-LOG="${FENGWU_LOG:-${NETWORKS_DIR}/fengwu_runlog.txt}"
+-mkdir -p "$(dirname "${LOG}")"
+-
+-DOCKER_ARGS=(docker exec)
+-if [[ -n "${DEVICE_ENV}" ]]; then
+-  DOCKER_ARGS+=(-e "${DEVICE_ENV}=${PHYSICAL_DEVICE}")
+-fi
+-DOCKER_ARGS+=(
+-  -e FENGWU_DEVICE=0
+-  -e "FENGWU_PLATFORM=${FENGWU_PLATFORM}"
+-  -e "FENGWU_FLAGGEMS=${FENGWU_FLAGGEMS}"
+-  -e "FENGWU_FLAGGEMS_UNUSED=${FENGWU_FLAGGEMS_UNUSED:-}"
+-  -e "FENGWU_PREDICT_STEPS=${FENGWU_PREDICT_STEPS}"
+-  -e "FENGWU_INIT_TIME=${FENGWU_INIT_TIME:-2023010200}"
+-  -e "FENGWU_OUTPUT_DIR=${FENGWU_OUTPUT_DIR}"
+-  -w "${CONTAINER_NETWORKS_DIR}"
+-)
+-if [[ "${PLATFORM_HINT}" == "ascend" ]]; then
+-  DOCKER_ARGS+=(
+-    -e "PYTORCH_NPU_ALLOC_CONF=${PYTORCH_NPU_ALLOC_CONF:-expandable_segments:True}"
+-  )
+-fi
+-
+-if [[ "${PLATFORM_HINT}" == "hcu" ]]; then
+-  DOCKER_ARGS+=(
+-    "${CONTAINER}"
+-    bash -c
+-    "source /opt/dtk-26.04-DCC2602-0317/env.sh 2>/dev/null && exec ${PYTHON_BIN} -u run_fengwu.py"
+-  )
+-else
+-  DOCKER_ARGS+=("${CONTAINER}" "${PYTHON_BIN}" -u run_fengwu.py)
+-fi
+-
+-if [[ "${FENGWU_DRY_RUN:-0}" == "1" ]]; then
+-  printf 'Resolved command:'
+-  printf ' %q' "${DOCKER_ARGS[@]}"
+-  printf '\n'
+-  exit 0
+-fi
+-
+-if [[ "${FENGWU_BACKGROUND:-1}" == "0" ]]; then
+-  exec "${DOCKER_ARGS[@]}"
+-fi
+-
+-nohup "${DOCKER_ARGS[@]}" > "${LOG}" 2>&1 < /dev/null &
+-PID=$!
+-echo "Started PID=${PID}, container=${CONTAINER}, platform=${PLATFORM_HINT}, physical_device=${PHYSICAL_DEVICE}, log=${LOG}"
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../scripts" && pwd)"
++exec python3 "$ROOT/site_launch.py" infer "$@"
+--- UniCodeVersion1.0/FengWu/networks/run_fengwu.py
++++ 1.0.10/FengWu/networks/run_fengwu.py
+@@ -1,6 +1,12 @@
+ import os
+ import sys
+ import time
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++os.environ['FENGWU_WORKLOAD'] = 'infer'
++from scripts.verify_release import verify as verify_release
++verify_release()
+ 
+ 
+ _T_START = time.perf_counter()
+@@ -15,7 +21,7 @@
+ from tqdm import tqdm
+ import xarray as xr
+ 
+-from utils.accelerator import get_accelerator
++from utils.accelerator import get_accelerator, configure_fp32_acceleration, format_fp32_acceleration_status
+ from utils.flaggems_runtime import (
+     configure_flag_gems,
+     format_flag_gems_status,
+@@ -34,6 +40,41 @@
+     def __exit__(self, *args):
+         self.elapsed = time.perf_counter() - self.t
+         print(f"[Timer] {self.name}: {self.elapsed:.2f}s")
++
++
++def prepare_inference(model, initial_input, means, stds, runtime, optimization, *, iterations=1, output_transfer=None):
++    """Complete one disposable iteration before timing the forecast loop.
++
++    Keep the real autoregressive input and output list untouched. Retain lazy
++    runtime/position-encoding caches, but restore RNG states after preparation.
++    """
++    if model.training:
++        raise RuntimeError("Inference preparation requires model.eval()")
++    cpu_rng = torch.get_rng_state()
++    device_rng = None
++    if runtime.available:
++        device_rng = runtime.module.get_rng_state(initial_input.device)
++    try:
++        with torch.inference_mode():
++            temporary_input = initial_input.clone(memory_format=torch.preserve_format)
++            for _ in range(iterations):
++                output = model(temporary_input)
++                temporary_input = torch.cat(
++                    (temporary_input[:, 69:], output[:, :69]), dim=1
++                )
++                prediction = optimization.device_denormalize(output[:, :69], stds, means)
++                if output_transfer is not None:
++                    output_transfer.prepare(prediction)
++                runtime.synchronize()
++                prediction_cpu = optimization.host_denormalize(prediction.cpu().numpy())
++                del prediction_cpu, prediction, output
++            del temporary_input
++    finally:
++        runtime.synchronize()
++        torch.set_rng_state(cpu_rng)
++        if device_rng is not None:
++            runtime.module.set_rng_state(device_rng, initial_input.device)
++        runtime.synchronize()
+ 
+ 
+ def get_inference_output_nc(
+@@ -246,10 +287,14 @@
+ 
+ device_index = int(os.environ.get("FENGWU_DEVICE", "0"))
+ runtime = get_accelerator()
++fp32_accel_status = configure_fp32_acceleration(runtime)
++print(f"[FP32Accel] {format_fp32_acceleration_status(fp32_accel_status)}")
+ 
+ with Timer("1. Device setup"):
+     runtime.set_device(device_index)
+     device = runtime.device(device_index)
++    from fengwu_runtime.identity import record
++    record(runtime)
+     if runtime.platform == "nvidia":
+         torch.backends.cudnn.benchmark = True
+     print(f"Device: {device}; {runtime.summary()}")
+@@ -303,8 +348,22 @@
+     flag_gems_status = configure_flag_gems(runtime, stage="late")
+     print(f"[FlagGems] {format_flag_gems_status(flag_gems_status)}")
+ 
+-
+-with Timer("3a. Load means.npy + stds.npy (+ to accelerator)"):
++fp32_accel_status = configure_fp32_acceleration(runtime)
++print(f"[FP32Accel] inference stage: {format_fp32_acceleration_status(fp32_accel_status)}")
++
++
++# H100 retains the exact historically qualified Inductor adapter; domestic
++# model/FlagGems paths keep their existing lifecycle and precision policies.
++h100_opt = None
++if runtime.platform == "nvidia":
++    from utils.h100_infer_opt import configure as configure_h100
++    fengwu_model, h100_opt = configure_h100(fengwu_model, runtime, flag_gems_status)
++    import json
++    print("[H100Inductor] " + json.dumps(h100_opt.status), flush=True)
++h100_compiled = h100_opt is not None and h100_opt.enabled
++
++
++with Timer("3a. Host load means/stds + enqueue upload (completion included in 3c)"):
+     means = np.load(global_means_path)[
+         np.newaxis, :, np.newaxis, np.newaxis
+     ]
+@@ -322,9 +381,33 @@
+     synchronize()
+ 
+ 
++# Finish lazy kernel/library setup in the initialization section. The actual
++# forecast still starts from the original input and produces predict_step files.
++with Timer("3d. Inference preparation"):
++    from fengwu_runtime.optimization import inference
++    optimization = inference(fengwu_model, fengwu_input, means, stds,
++                             means_device, stds_device, runtime, flag_gems_status)
++    prepare_inference(fengwu_model, fengwu_input, means_device, stds_device, runtime, optimization,
++                      iterations=max(optimization.preparation_iterations, 3 if h100_compiled else 1))
++    optimization.ready()
++    if h100_compiled:
++        h100_opt.prime(fengwu_model, fengwu_input, runtime)
++        h100_opt.ready()
++
++# A complete extra step on disposable input, outside the formal forty-step loop.
++with Timer("3e. Untimed warmup step before formal inference"):
++    from fengwu_runtime.output_transfer import PreparedD2H
++    output_transfer = PreparedD2H(runtime, predict_step, host_denormalization=optimization.host_denormalization)
++    prepare_inference(fengwu_model, fengwu_input, means_device, stds_device, runtime, optimization,
++                      output_transfer=output_transfer)
++
++
+ inference_result = []
+ t_accelerator_total = 0.0
+ t_io_total = 0.0
++t_cpu_denorm_total = 0.0
++from fengwu_runtime.timing import report, final_summary
++from fengwu_runtime.compute_time import inference_compute
+ 
+ print(f"\nInference loop ({predict_step} steps):")
+ 
+@@ -336,16 +419,20 @@
+         fengwu_input = torch.cat(
+             (fengwu_input[:, 69:], output[:, :69]), dim=1
+         )
+-        pred_device = output[:, :69] * stds_device + means_device
++        pred_device = optimization.device_denormalize(output[:, :69], stds_device, means_device)
+         synchronize()
+         t1 = time.perf_counter()
+ 
+-        pred_input_cpu = pred_device.cpu().numpy()
++        pred_input_cpu = output_transfer.copy(pred_device, step)
++        t_transfer_end = time.perf_counter()
++        pred_input_cpu = optimization.host_denormalize(pred_input_cpu)
+         inference_result.append(pred_input_cpu)
+         t2 = time.perf_counter()
+ 
+         t_accelerator = t1 - t0
+-        t_io = t2 - t1
++        t_io = t_transfer_end - t1
++        if optimization.host_denormalization:
++            t_cpu_denorm_total += t2 - t_transfer_end
+         t_accelerator_total += t_accelerator
+         t_io_total += t_io
+         print(
+@@ -362,10 +449,26 @@
+ 
+ print(f"\n[Timer] 4. Inference loop total: {t_loop_total:.2f}s")
+ print(
+-    "  -- accelerator compute (model + cat + denorm): "
++    "  -- accelerator compute (model + cat + device denorm): "
+     f"{t_accelerator_total:.2f}s"
+ )
+ print(f"  -- IO (accelerator->CPU transfer): {t_io_total:.2f}s")
++print(f"  -- CPU denormalization (included, not hidden): {t_cpu_denorm_total:.6f}s")
++timing_result = report(t_loop_total, print, cpu_compute_s=t_cpu_denorm_total,
++       compute_timing=inference_compute(t_accelerator_total,t_cpu_denorm_total,predict_step,
++                                        include_cpu_math=optimization.host_denormalization),
++       e2e_scope='autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC',
++       output=Path(os.environ.get('FENGWU_METRICS_DIR', output_root))/'timing.json')
++timing_result['output_transfer'] = output_transfer.metadata()
++print('[OutputTransfer] ' + str(output_transfer.metadata()), flush=True)
++print('[Optimization] ' + str(optimization.finish()), flush=True)
++if h100_compiled:
++    import json
++    print("[H100Inductor summary] " + json.dumps(h100_opt.finish()), flush=True)
++from fengwu_gems.loader import provenance
++_source_file = Path(os.environ.get('FENGWU_METRICS_DIR', output_root))/'project_flaggems_sources.json'
++import json
++_source_file.write_text(json.dumps(provenance(),indent=2)+'\n',encoding='utf8')
+ 
+ with Timer("4e. np.concatenate"):
+     result = np.concatenate(inference_result, axis=0)
+@@ -383,7 +486,9 @@
+ _T_END = time.perf_counter()
+ print(f"\n{'=' * 50}")
+ print(
+-    f"[Timer] TOTAL (program start to exit): "
++    f"[Timer] TOTAL (Python entry to final timing point): "
+     f"{_T_END - _T_START:.2f}s"
+ )
+ print(f"{'=' * 50}")
++final_summary(timing_result,_T_END-_T_START,print,workload='infer',
++              output=Path(os.environ.get('FENGWU_METRICS_DIR', output_root))/'timing.json')
+--- UniCodeVersion1.0/FengWu/networks/utils/accelerator.py
++++ 1.0.10/FengWu/networks/utils/accelerator.py
+@@ -1,170 +1,3 @@
+-"""Accelerator detection shared by unified FengWu inference.
+-
+-The vendor PyTorch distributions expose one of three device APIs:
+-
+-* ``torch.cuda``: NVIDIA and CUDA-compatible HCU/MetaX/T-Head bridges
+-* ``torch.npu``: Huawei Ascend
+-* ``torch.musa``: Moore Threads
+-"""
+-
+-from __future__ import annotations
+-
+-import importlib
+-import importlib.util
+-import os
+-from dataclasses import dataclass
+-from typing import Any, Optional
+-
+-import torch
+-
+-
+-_PLATFORM_ALIASES = {
+-    "auto": "auto",
+-    "cuda": "generic_cuda",
+-    "generic_cuda": "generic_cuda",
+-    "nvidia": "nvidia",
+-    "hcu": "hcu",
+-    "haiguang": "hcu",
+-    "hygon": "hcu",
+-    "metax": "metax",
+-    "mx": "metax",
+-    "musa": "mthreads",
+-    "moore": "mthreads",
+-    "mthreads": "mthreads",
+-    "npu": "ascend",
+-    "ascend": "ascend",
+-    "huawei": "ascend",
+-    "ptg": "thead",
+-    "pingtouge": "thead",
+-    "thead": "thead",
+-    "cpu": "cpu",
+-}
+-
+-
+-def _normalize_platform(value: str) -> str:
+-    normalized = value.strip().lower().replace("-", "_")
+-    if normalized not in _PLATFORM_ALIASES:
+-        supported = ", ".join(sorted(_PLATFORM_ALIASES))
+-        raise ValueError(
+-            f"Unsupported FENGWU_PLATFORM={value!r}. Supported values: {supported}"
+-        )
+-    return _PLATFORM_ALIASES[normalized]
+-
+-
+-def _optional_import(module_name: str) -> Optional[Any]:
+-    try:
+-        if importlib.util.find_spec(module_name) is not None:
+-            return importlib.import_module(module_name)
+-    except Exception:
+-        pass
+-    return None
+-
+-
+-def _module_available(module: Any) -> bool:
+-    if module is None:
+-        return False
+-    try:
+-        return bool(module.is_available())
+-    except Exception:
+-        return False
+-
+-
+-def _cuda_platform_hint() -> str:
+-    tokens = [str(getattr(torch, "__version__", ""))]
+-    try:
+-        tokens.append(str(torch.cuda.get_device_name(0)))
+-    except Exception:
+-        pass
+-    text = " ".join(tokens).lower()
+-
+-    if any(token in text for token in ("metax", "mxgpu", "c550")):
+-        return "metax"
+-    if any(
+-        token in text
+-        for token in ("hygon", "haiguang", "bw1000", "dtk", "das.")
+-    ):
+-        return "hcu"
+-    if any(token in text for token in ("thead", "hggc", "ppu", "zw810e")):
+-        return "thead"
+-    if "nvidia" in text:
+-        return "nvidia"
+-    if getattr(torch.version, "hip", None):
+-        return "hcu"
+-    return "generic_cuda"
+-
+-
+-@dataclass(frozen=True)
+-class AcceleratorRuntime:
+-    platform: str
+-    device_type: str
+-    module: Any
+-    vendor_extension: Optional[Any] = None
+-
+-    @property
+-    def available(self) -> bool:
+-        return self.device_type != "cpu" and _module_available(self.module)
+-
+-    def device(self, index: int = 0) -> torch.device:
+-        if not self.available:
+-            return torch.device("cpu")
+-        return torch.device(f"{self.device_type}:{index}")
+-
+-    def set_device(self, index: int) -> None:
+-        if self.available and hasattr(self.module, "set_device"):
+-            self.module.set_device(index)
+-
+-    def synchronize(self) -> None:
+-        if self.available and hasattr(self.module, "synchronize"):
+-            self.module.synchronize()
+-
+-    def extension_version(self) -> str:
+-        if self.vendor_extension is None:
+-            return "not-installed"
+-        return str(getattr(self.vendor_extension, "__version__", "unknown"))
+-
+-    def summary(self) -> str:
+-        return (
+-            f"platform={self.platform}, device_type={self.device_type}, "
+-            f"available={self.available}"
+-        )
+-
+-
+-def _detect_runtime() -> AcceleratorRuntime:
+-    override = _normalize_platform(os.environ.get("FENGWU_PLATFORM", "auto"))
+-    torch_npu = None
+-    torch_musa = None
+-
+-    if override in {"ascend", "auto"}:
+-        torch_npu = _optional_import("torch_npu")
+-    if override in {"mthreads", "auto"}:
+-        torch_musa = _optional_import("torch_musa")
+-
+-    npu = getattr(torch, "npu", None)
+-    musa = getattr(torch, "musa", None)
+-
+-    if override == "ascend":
+-        return AcceleratorRuntime("ascend", "npu", npu, torch_npu)
+-    if override == "mthreads":
+-        return AcceleratorRuntime("mthreads", "musa", musa, torch_musa)
+-    if override == "cpu":
+-        return AcceleratorRuntime("cpu", "cpu", None)
+-    if override != "auto":
+-        return AcceleratorRuntime(override, "cuda", torch.cuda)
+-
+-    if _module_available(npu):
+-        return AcceleratorRuntime("ascend", "npu", npu, torch_npu)
+-    if _module_available(musa):
+-        return AcceleratorRuntime("mthreads", "musa", musa, torch_musa)
+-    if _module_available(torch.cuda):
+-        return AcceleratorRuntime(_cuda_platform_hint(), "cuda", torch.cuda)
+-    return AcceleratorRuntime("cpu", "cpu", None)
+-
+-
+-_RUNTIME: Optional[AcceleratorRuntime] = None
+-
+-
+-def get_accelerator() -> AcceleratorRuntime:
+-    global _RUNTIME
+-    if _RUNTIME is None:
+-        _RUNTIME = _detect_runtime()
+-    return _RUNTIME
++"""Compatibility import; implementation is shared by train and forecast."""
++from fengwu_runtime.accelerator import *
++from fengwu_runtime.accelerator import _detect_runtime, _cuda_platform_hint, _normalize_platform
+--- UniCodeVersion1.0/FengWu/networks/utils/flaggems_runtime.py
++++ 1.0.10/FengWu/networks/utils/flaggems_runtime.py
+@@ -1,143 +1,9 @@
+-"""Platform-specific FlagGems policy for unified FengWu inference."""
++"""Compatibility import; implementation is shared by train and forecast."""
++from fengwu_runtime.flaggems import *
+ 
+-from __future__ import annotations
+-
+-import importlib
+-import os
+-from typing import Dict, Iterable, List
+-
+-from utils.accelerator import AcceleratorRuntime
++from fengwu_runtime import flaggems as _implementation
+ 
+ 
+-_BASE_UNUSED = ["conv2d", "mul", "add"]
+-
+-_EXTRA_UNUSED = {
+-    "hcu": ["cat", "stack"],
+-    "thead": ["cat", "stack"],
+-    "metax": ["cat", "stack", "true_divide_"],
+-    "mthreads": ["cat", "stack", "addmm", "mm"],
+-    "ascend": [],
+-}
+-
+-_ENABLED = False
+-_STATUS: Dict[str, object] = {
+-    "state": "not_configured",
+-    "platform": None,
+-    "vendor": None,
+-    "unused": [],
+-}
+-
+-
+-def _mode() -> str:
+-    value = os.environ.get("FENGWU_FLAGGEMS", "auto").strip().lower()
+-    if value in {"0", "false", "off", "no", "disabled"}:
+-        return "off"
+-    if value in {"1", "true", "on", "yes", "required"}:
+-        return "on"
+-    if value == "auto":
+-        return "auto"
+-    raise ValueError(
+-        "FENGWU_FLAGGEMS must be one of: auto, 0/off, 1/on/required"
+-    )
+-
+-
+-def _unique(items: Iterable[str]) -> List[str]:
+-    return list(dict.fromkeys(item for item in items if item))
+-
+-
+-def _extra_unused_from_env() -> List[str]:
+-    value = os.environ.get("FENGWU_FLAGGEMS_UNUSED", "")
+-    return [item.strip() for item in value.split(",") if item.strip()]
+-
+-
+-def configure_flag_gems(
+-    runtime: AcceleratorRuntime, stage: str = "early"
+-) -> Dict[str, object]:
+-    """Enable FlagGems at the safe point for the detected platform.
+-
+-    MetaX delays enablement until model construction and device transfer have
+-    completed because its CPU dispatch bridge may otherwise intercept
+-    import-time CPU tensor creation.
+-    """
+-
+-    global _ENABLED, _STATUS
+-
+-    if _ENABLED:
+-        return dict(_STATUS)
+-
+-    mode = _mode()
+-    if mode == "off":
+-        _STATUS = {
+-            "state": "disabled",
+-            "platform": runtime.platform,
+-            "vendor": None,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    if mode == "auto" and runtime.platform in {
+-        "nvidia",
+-        "generic_cuda",
+-        "cpu",
+-    }:
+-        _STATUS = {
+-            "state": "disabled_auto",
+-            "platform": runtime.platform,
+-            "vendor": None,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    if runtime.platform == "hcu" and os.path.isdir("/opt/dtk"):
+-        os.environ["ROCM_PATH"] = "/opt/dtk"
+-
+-    try:
+-        flag_gems = importlib.import_module("flag_gems")
+-    except Exception as exc:
+-        if mode == "on":
+-            raise RuntimeError(
+-                "FENGWU_FLAGGEMS=1 but flag_gems cannot be imported"
+-            ) from exc
+-        _STATUS = {
+-            "state": "unavailable",
+-            "platform": runtime.platform,
+-            "vendor": None,
+-            "unused": [],
+-            "detail": str(exc),
+-        }
+-        return dict(_STATUS)
+-
+-    vendor = str(getattr(flag_gems, "vendor_name", "") or "")
+-    if runtime.platform == "metax" and stage == "early":
+-        _STATUS = {
+-            "state": "pending_late_enable",
+-            "platform": runtime.platform,
+-            "vendor": vendor,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    unused = _unique(
+-        _BASE_UNUSED
+-        + _EXTRA_UNUSED.get(runtime.platform, [])
+-        + _extra_unused_from_env()
+-    )
+-    flag_gems.enable(unused=unused)
+-    _ENABLED = True
+-    _STATUS = {
+-        "state": "enabled",
+-        "platform": runtime.platform,
+-        "vendor": vendor,
+-        "unused": unused,
+-    }
+-    return dict(_STATUS)
+-
+-
+-def format_flag_gems_status(status: Dict[str, object]) -> str:
+-    unused = ",".join(status.get("unused", [])) or "-"
+-    text = (
+-        f"state={status.get('state')}, platform={status.get('platform')}, "
+-        f"vendor={status.get('vendor') or '-'}, unused={unused}"
+-    )
+-    detail = status.get("detail")
+-    return f"{text}, detail={detail}" if detail else text
++def __getattr__(name):
++    """Forward live private state as well as public functions; do not snapshot it."""
++    return getattr(_implementation,name)
+--- UniCodeVersion1.0/FengWu_train/README.md
++++ 1.0.10/FengWu_train/README.md
+@@ -1,93 +1,18 @@
+-# FengWu: The operational medium-range deterministic weather forecasting can be extended beyond a 10-day lead time
++# FengWu training implementation
+ 
+-This repository presents the training code of FengWu, a deep learning-based weather forecasting model that pushes the skillful global weather forecasts beyond 10 days lead. 
++This directory contains the training implementation used by the unified FengWu
++package. Start with the model-level [User Guide](../README.md) and use the public
++entry point from the model root:
+ 
+-## Requirements
+-
+-```
+-pip install -r requirements.txt
++```bash
++bash scripts/train.sh --platform nvidia --device 0
+ ```
+ 
+-## Train
++`run_train.sh` remains the low-level entry point for an already prepared
++environment. It does not install a vendor framework or prepare ERA5 data.
+ 
+-Run inside the prepared platform environment or container:
++The baseline configuration is `config/fengwu_single_sample.yaml`. Dataset
++preparation is documented in
++[docs/data-and-checkpoints.md](../docs/data-and-checkpoints.md), and accelerator
++details are documented in [docs/platforms.md](../docs/platforms.md).
+ 
+-```bash
+-bash run_train.sh
+-```
+-
+-The launcher does not select a physical device or enter a Docker container.
+-Set the vendor visibility environment before launching when needed. Runtime
+-detection, FlagGems policy, timing controls and known validation boundaries are
+-documented in [PLATFORM_RUNTIME.md](PLATFORM_RUNTIME.md).
+-
+-## Files
+-
+-```plain
+-├── config
+-│   ├── fengwu.yaml
+-│   ├── fengwu_finetune.yaml
+-├── datasets
+-│   ├── __init__.py
+-│   ├── era5_npy_f32.py
+-│   ├── era5_finetune_f32.py
+-│   ├── mean_std.json
+-│   ├── mean_std_single.json
+-├── models
+-│   ├── __init__.py
+-│   ├── model.py
+-│   ├── MTS2d_model.py
+-│   ├── MTS2D_finetune.py
+-├── networks
+-│   ├── __init__.py
+-│   ├── LGUnet_all.py
+-│   ├── utils
+-│   │   ├── Attention.py
+-│   │   ├── Blocks.py
+-│   │   ├── positional_encodings.py
+-│   │   ├── utils.py
+-├── replay
+-│   ├── replay_buff.py
+-├── utils
+-│   ├── __init__.py
+-│   ├── builder.py
+-│   ├── distributedsample.py
+-│   ├── logger.py
+-│   ├── misc.py
+-├── requirements.txt
+-├── train_script.sh
+-├── train.py
+-```
+-
+-## Data Format
+-
+-```plain
+-├── data
+-│   ├── single
+-│   │   ├── 1979
+-│   │   │   ├── 1979-01-01
+-│   │   │   │   ├─ 00:00:00-msl.npy
+-│   │   │   │   ├─ 00:00:00-t2m.npy
+-│   │   │   │   ├─ 00:00:00-u10.npy
+-│   │   │   │   ├─ 00:00:00-v10.npy
+-│   │   │   │   ├─ ...
+-│   │   │   │   ├─ 23:00:00-msl.npy
+-│   │   ├── 1980
+-│   │   ├── ...
+-│   │   ├── 2018
+-│   ├── 1979
+-│   │   ├── 1979-01-01
+-│   │   │   ├─ 00:00:00-q-50.0.npy
+-│   │   │   ├─ ...
+-│   │   │   ├─ 00:00:00-q-1000.0.npy
+-│   │   │   ├─ 00:00:00-r-50.0.npy
+-│   │   │   ├─ ...
+-│   │   │   ├─ 23:00:00-z-1000.0.npy
+-│   │   ├── 1979-01-02
+-│   │   ├── ...
+-│   │   ├── 1979-12-31
+-│   ├── 1980
+-│   ├── ...
+-│   ├── 2018
+-```
+-
+--- UniCodeVersion1.0/FengWu_train/applepen.sh
++++ 1.0.10/FengWu_train/applepen.sh
+@@ -1,254 +1,4 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-
+-# Unified host-side launcher for the FengWu training container.
+-# Usage:
+-#   ./applepen.sh [physical_device] [arguments passed to train.py]
+-# Examples:
+-#   ./applepen.sh 0
+-#   FENGWU_BACKGROUND=0 ./applepen.sh 0
+-#   ./applepen.sh 0 --seed 0
+-#   FENGWU_DRY_RUN=1 ./applepen.sh 0
+-
+-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+-
+-usage() {
+-  cat <<'EOF'
+-Usage: ./applepen.sh [physical_device] [train.py arguments...]
+-
+-By default the job runs in the background and writes a timestamped log under
+-./logs.  The first positional argument, when it does not begin with '-', is the
+-physical accelerator number.  Remaining arguments are passed to run_train.sh.
+-
+-Common environment variables:
+-  FENGWU_BACKGROUND=0          Run in the foreground (default: 1)
+-  FENGWU_LOG=/path/to/log      Override the background log path
+-  FENGWU_DRY_RUN=1             Print the docker command without executing it
+-  FENGWU_CONTAINER=name        Override automatic personal-container selection
+-  FENGWU_CONTAINER_WORKDIR=dir Override the code directory inside the container
+-  FENGWU_START_CONTAINER=0     Do not automatically start a stopped container
+-  FENGWU_PLATFORM=auto         Platform hint passed to run_train.sh
+-  FENGWU_FLAGGEMS=auto         FlagGems switch passed to run_train.sh
+-  FENGWU_TIMING=1              Timing switch passed to run_train.sh
+-
+-On the current Moore Threads deployment, physical card 7 is fixed when the
+-container is created.  docker exec cannot change that binding; specify 7 or
+-omit the device argument there.
+-EOF
+-}
+-
+-if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+-  usage
+-  exit 0
+-fi
+-
+-DEVICE_EXPLICIT=0
+-if [[ $# -gt 0 && "${1}" != -* ]]; then
+-  PHYSICAL_DEVICE="$1"
+-  DEVICE_EXPLICIT=1
+-  shift
+-else
+-  PHYSICAL_DEVICE="${FENGWU_DEVICE:-}"
+-fi
+-TRAIN_ARGS=("$@")
+-
+-if ! command -v docker >/dev/null 2>&1; then
+-  echo "ERROR: docker is not available on this host." >&2
+-  exit 1
+-fi
+-
+-container_exists() {
+-  docker inspect "$1" >/dev/null 2>&1
+-}
+-
+-container_running() {
+-  [[ "$(docker inspect -f '{{.State.Running}}' "$1" 2>/dev/null || true)" == "true" ]]
+-}
+-
+-if [[ -n "${FENGWU_CONTAINER:-}" ]]; then
+-  CONTAINER="${FENGWU_CONTAINER}"
+-  if ! container_exists "${CONTAINER}"; then
+-    echo "ERROR: container '${CONTAINER}' does not exist." >&2
+-    exit 1
+-  fi
+-else
+-  CONTAINER=""
+-  CANDIDATES=(
+-    yl-fengwu-910c
+-    yl-fengwu-h100
+-    yl-fengwu-pingtou
+-    yl-fengwu-bw1000
+-    yl-fengwu-metax
+-    yl-fengwu-moore-data-musa7
+-  )
+-  for candidate in "${CANDIDATES[@]}"; do
+-    if container_exists "${candidate}"; then
+-      CONTAINER="${candidate}"
+-      break
+-    fi
+-  done
+-  if [[ -z "${CONTAINER}" ]]; then
+-    echo "ERROR: no supported personal FengWu container was found." >&2
+-    echo "Set FENGWU_CONTAINER explicitly if the container has been renamed." >&2
+-    exit 1
+-  fi
+-fi
+-
+-case "${CONTAINER}" in
+-  *910c*)
+-    PLATFORM_HINT="ascend"
+-    DEVICE_ENV="ASCEND_RT_VISIBLE_DEVICES"
+-    DEFAULT_WORKDIR="${ROOT_DIR}"
+-    ;;
+-  *h100*)
+-    PLATFORM_HINT="nvidia"
+-    DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-    DEFAULT_WORKDIR="/workspace/FengWu_train"
+-    ;;
+-  *pingtou*)
+-    PLATFORM_HINT="thead"
+-    DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-    DEFAULT_WORKDIR="/root/yanglei/FengWu_train"
+-    ;;
+-  *bw1000*|*hcu*)
+-    PLATFORM_HINT="hcu"
+-    DEVICE_ENV="HIP_VISIBLE_DEVICES"
+-    DEFAULT_WORKDIR="/workspace"
+-    ;;
+-  *metax*)
+-    PLATFORM_HINT="metax"
+-    DEVICE_ENV="CUDA_VISIBLE_DEVICES"
+-    DEFAULT_WORKDIR="/workspace"
+-    ;;
+-  *moore*|*musa*)
+-    PLATFORM_HINT="mthreads"
+-    DEVICE_ENV=""
+-    DEFAULT_WORKDIR="/workspace"
+-    ;;
+-  *)
+-    echo "ERROR: cannot infer the platform from container '${CONTAINER}'." >&2
+-    echo "Use a supported container name or extend this launcher first." >&2
+-    exit 1
+-    ;;
+-esac
+-
+-# Prefer the destination of the bind mount that contains this launcher.  This
+-# keeps the wrapper valid if a personal host directory is moved again.
+-CONTAINER_WORKDIR="${FENGWU_CONTAINER_WORKDIR:-}"
+-if [[ -z "${CONTAINER_WORKDIR}" ]]; then
+-  while IFS='|' read -r source destination; do
+-    [[ -n "${source}" && -n "${destination}" ]] || continue
+-    if [[ "${ROOT_DIR}" == "${source}" ]]; then
+-      CONTAINER_WORKDIR="${destination}"
+-      break
+-    fi
+-    if [[ "${ROOT_DIR}" == "${source}/"* ]]; then
+-      suffix="${ROOT_DIR#"${source}"}"
+-      CONTAINER_WORKDIR="${destination}${suffix}"
+-      break
+-    fi
+-  done < <(docker inspect -f '{{range .Mounts}}{{printf "%s|%s\n" .Source .Destination}}{{end}}' "${CONTAINER}" 2>/dev/null || true)
+-fi
+-CONTAINER_WORKDIR="${CONTAINER_WORKDIR:-${DEFAULT_WORKDIR}}"
+-
+-if [[ "${PLATFORM_HINT}" == "mthreads" ]]; then
+-  BOUND_DEVICE="$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "${CONTAINER}" 2>/dev/null | sed -n 's/^MUSA_VISIBLE_DEVICES=//p' | head -n 1)"
+-  if [[ -z "${BOUND_DEVICE}" && "${CONTAINER}" == *musa7* ]]; then
+-    BOUND_DEVICE="7"
+-  fi
+-  PHYSICAL_DEVICE="${PHYSICAL_DEVICE:-${BOUND_DEVICE:-7}}"
+-  if [[ ${DEVICE_EXPLICIT} -eq 1 && -n "${BOUND_DEVICE}" && "${PHYSICAL_DEVICE}" != "${BOUND_DEVICE}" ]]; then
+-    echo "ERROR: ${CONTAINER} is bound to physical MUSA device ${BOUND_DEVICE};" >&2
+-    echo "       docker exec cannot rebind it to device ${PHYSICAL_DEVICE}." >&2
+-    exit 1
+-  fi
+-else
+-  PHYSICAL_DEVICE="${PHYSICAL_DEVICE:-0}"
+-fi
+-
+-if ! container_running "${CONTAINER}"; then
+-  if [[ "${FENGWU_DRY_RUN:-0}" == "1" ]]; then
+-    echo "NOTE: container '${CONTAINER}' is currently stopped; a real run would start it."
+-  elif [[ "${FENGWU_START_CONTAINER:-1}" == "1" ]]; then
+-    echo "Starting personal container '${CONTAINER}' ..."
+-    docker start "${CONTAINER}" >/dev/null
+-  else
+-    echo "ERROR: container '${CONTAINER}' is stopped." >&2
+-    exit 1
+-  fi
+-fi
+-
+-DOCKER_ARGS=(exec -w "${CONTAINER_WORKDIR}")
+-if [[ -n "${DEVICE_ENV}" ]]; then
+-  DOCKER_ARGS+=(-e "${DEVICE_ENV}=${PHYSICAL_DEVICE}")
+-fi
+-DOCKER_ARGS+=(
+-  -e "FENGWU_PLATFORM=${FENGWU_PLATFORM:-auto}"
+-  -e "FENGWU_FLAGGEMS=${FENGWU_FLAGGEMS:-auto}"
+-  -e "FENGWU_FLAGGEMS_UNUSED=${FENGWU_FLAGGEMS_UNUSED:-}"
+-  -e "FENGWU_TIMING=${FENGWU_TIMING:-1}"
+-)
+-
+-if [[ "${PLATFORM_HINT}" == "ascend" ]]; then
+-  DOCKER_ARGS+=(-e "PYTORCH_NPU_ALLOC_CONF=${PYTORCH_NPU_ALLOC_CONF:-expandable_segments:True}")
+-fi
+-
+-OPTIONAL_ENV_VARS=(
+-  FENGWU_CONFIG
+-  FENGWU_OUTDIR
+-  FENGWU_DESC
+-  FENGWU_PER_CPUS
+-  WORLD_SIZE
+-  TENSOR_MODEL_PARALLEL_SIZE
+-  PIPELINE_MODEL_PARALLEL_SIZE
+-)
+-for name in "${OPTIONAL_ENV_VARS[@]}"; do
+-  if [[ -n "${!name:-}" ]]; then
+-    DOCKER_ARGS+=(-e "${name}=${!name}")
+-  fi
+-done
+-DOCKER_ARGS+=("${CONTAINER}")
+-
+-case "${PLATFORM_HINT}" in
+-  hcu)
+-    INNER_COMMAND=(bash -lc 'source /opt/dtk-26.04-DCC2602-0317/env.sh 2>/dev/null && exec bash ./run_train.sh "$@"' bash "${TRAIN_ARGS[@]}")
+-    ;;
+-  metax)
+-    INNER_COMMAND=(bash -lc 'export PATH=/opt/conda/bin:$PATH; exec bash ./run_train.sh "$@"' bash "${TRAIN_ARGS[@]}")
+-    ;;
+-  *)
+-    INNER_COMMAND=(bash ./run_train.sh "${TRAIN_ARGS[@]}")
+-    ;;
+-esac
+-
+-COMMAND=(docker "${DOCKER_ARGS[@]}" "${INNER_COMMAND[@]}")
+-
+-print_command() {
+-  printf '%q ' "${COMMAND[@]}"
+-  printf '\n'
+-}
+-
+-echo "Container : ${CONTAINER}"
+-echo "Platform  : ${PLATFORM_HINT}"
+-echo "Device    : ${PHYSICAL_DEVICE}${DEVICE_ENV:+ (${DEVICE_ENV})}"
+-echo "Workdir   : ${CONTAINER_WORKDIR}"
+-
+-if [[ "${FENGWU_DRY_RUN:-0}" == "1" ]]; then
+-  echo "Command   :"
+-  print_command
+-  exit 0
+-fi
+-
+-if [[ "${FENGWU_BACKGROUND:-1}" == "1" ]]; then
+-  mkdir -p "${ROOT_DIR}/logs"
+-  LOG_FILE="${FENGWU_LOG:-${ROOT_DIR}/logs/applepen_$(date +%Y%m%d_%H%M%S).log}"
+-  mkdir -p "$(dirname "${LOG_FILE}")"
+-  nohup "${COMMAND[@]}" >"${LOG_FILE}" 2>&1 < /dev/null &
+-  JOB_PID=$!
+-  echo "Started   : background host PID ${JOB_PID}"
+-  echo "Log       : ${LOG_FILE}"
+-  echo "Follow    : tail -f '${LOG_FILE}'"
+-else
+-  echo "Started   : foreground"
+-  exec "${COMMAND[@]}"
+-fi
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../scripts" && pwd)"
++exec python3 "$ROOT/site_launch.py" train "$@"
+--- UniCodeVersion1.0/FengWu_train/models/MTS2d_model.py
++++ 1.0.10/FengWu_train/models/MTS2d_model.py
+@@ -3,6 +3,7 @@
+ import torch
+ from models.model import basemodel
+ from utils.accelerator import get_accelerator
++from utils.compute_time import ComputeWindow
+ 
+ 
+ _ACCELERATOR = get_accelerator()
+@@ -13,6 +14,9 @@
+         super().__init__(logger, **params)
+ 
+     def data_preprocess(self, data):
++        from fengwu_runtime.resident_data import PreparedBatch
++        if isinstance(data, PreparedBatch):
++            return data.inp, data.target
+         # print(len(data))
+         # begin_time = time.time()
+         if isinstance(data[0], list):
+@@ -31,15 +35,17 @@
+     def train_one_step(self, batch_data, step):
+         timing_enabled = getattr(self, "timing_enabled", False)
+ 
+-        # Exact original fast path: no accelerator events, timing calls, or timing logs.
++        # Disabling verbose timing still preserves the mandatory final compute total.
+         if not timing_enabled:
+             inp, tar_step1 = self.data_preprocess(batch_data)
++            compute = ComputeWindow(_ACCELERATOR)
+             optimizer = self.optimizer[list(self.model.keys())[0]]
+             optimizer.zero_grad()
+             predict = self.model[list(self.model.keys())[0]](inp)
+             step_one_loss = self.loss(predict, tar_step1)
+             step_one_loss.backward()
+             optimizer.step()
++            self.last_compute_timing = compute.finish()
+             self.last_step_timing = None
+             return {self.loss_type: step_one_loss.item()}
+ 
+@@ -57,6 +63,7 @@
+         inp, tar_step1 = self.data_preprocess(batch_data)
+         timing["preprocess_h2d_host_enqueue"] = time.perf_counter() - phase_start
+         cuda_events.append(record_event())
++        compute = ComputeWindow(_ACCELERATOR)
+ 
+         optimizer = self.optimizer[list(self.model.keys())[0]]
+         phase_start = time.perf_counter()
+@@ -84,8 +91,9 @@
+         timing["optimizer_host_enqueue"] = time.perf_counter() - phase_start
+         cuda_events.append(record_event())
+ 
+-        # This synchronization already existed in the original training path.
+-        # It completes the queued default-stream work without adding a new sync.
++        # Resolve the compute endpoint before the existing scalar D2H. This adds
++        # one boundary wait, not per-operator synchronization or device math.
++        self.last_compute_timing = compute.finish()
+         phase_start = time.perf_counter()
+         loss_value = step_one_loss.item()
+ 
+@@ -111,11 +119,13 @@
+ 
+     def test_one_step(self, batch_data):
+         inp, tar_step1,  = self.data_preprocess(batch_data)
++        compute = ComputeWindow(_ACCELERATOR)
+ 
+         predict = self.model[list(self.model.keys())[0]](inp)
+ 
+         step_one_loss = self.loss(predict, tar_step1)
+ 
+         loss = step_one_loss
++        self.last_validation_compute_timing = compute.finish()
+         return {self.loss_type: loss.item()}
+ 
+--- UniCodeVersion1.0/FengWu_train/models/model.py
++++ 1.0.10/FengWu_train/models/model.py
+@@ -16,6 +16,7 @@
+ import math
+ import statistics
+ from utils.accelerator import get_accelerator
++from utils.compute_time import ComputeTotals
+ 
+ 
+ _ACCELERATOR = get_accelerator()
+@@ -57,6 +58,7 @@
+         self.params = params
+         self.logger = logger
+         self.timing_enabled = os.environ.get("FENGWU_TIMING", "0").lower() not in {"0", "false", "off", "no"}
++        self._compute_totals = ComputeTotals()
+         self.save_best_param = self.params.get("save_best", "MSE")
+         self.metric_best = None
+         self.constants_len = self.params.get("constants_len", 0)
+@@ -276,6 +278,7 @@
+             data_time.update(data_elapsed)
+ 
+             loss = self.train_one_step(batch, step)
++            self._compute_totals.add(getattr(self, 'last_compute_timing', None), 'train')
+ 
+             metric_logger.update(**loss)
+             step_total = time.perf_counter() - end_time
+@@ -303,7 +306,7 @@
+                         timing.get("compute_host_total", 0.0), step_total,
+                         timing.get("cuda_events_ready", False)))
+                 self.logger.info(
+-                    "[Timing][train step {}/{}][cuda event] preprocess_h2d={:.6f}s "
++                    "[Timing][train step {}/{}][accelerator event] preprocess_h2d={:.6f}s "
+                     "zero_grad={:.6f}s forward={:.6f}s loss={:.6f}s backward={:.6f}s "
+                     "optimizer={:.6f}s mode={}".format(
+                         step + 1, max_step,
+@@ -502,10 +505,15 @@
+         checkpoint_total = 0.0
+         cleanup_total = 0.0
+         self._train_step_timing_records = []
++        self._compute_totals = ComputeTotals()
+         for epoch in range(self.begin_epoch, max_epoches):
+             if train_data_loader is not None:
+                 train_data_loader.sampler.set_epoch(epoch)
+ 
++
++            cache = getattr(train_data_loader, 'resident_cache', None)
++            if cache is not None:
++                cache.refresh(epoch)
+ 
+             phase_start = time.perf_counter()
+             train_metric_logger = self.train_one_epoch(train_data_loader, epoch, max_epoches)
+@@ -537,11 +545,8 @@
+             loss_log_total += loss_log_elapsed
+ 
+             phase_start = time.perf_counter()
+-            if self.whether_save_checkpoint:
+-                if self.save_best and self.whether_save_best(metric_logger):
+-                    self.save_checkpoint(epoch, checkpoint_savedir, save_type='save_best')
+-                if self.save_last and (epoch + 1) % 1 == 0:
+-                    self.save_checkpoint(epoch, checkpoint_savedir, save_type='save_latest')
++            from fengwu_runtime.checkpoint_output import write_epoch_checkpoint
++            write_epoch_checkpoint(self, epoch, max_epoches, checkpoint_savedir, metric_logger)
+             checkpoint_elapsed = time.perf_counter() - phase_start
+             checkpoint_total += checkpoint_elapsed
+ 
+@@ -567,7 +572,7 @@
+         trainer_elapsed = time.perf_counter() - trainer_start
+         self.logger.info("Structured loss log saved to: {}".format(loss_log_path))
+         self.logger.info(
+-            "[Timing][trainer summary] train_compute={:.6f}s post_training={:.6f}s "
++            "[Timing][trainer summary][wall, not GPU compute] train_epoch_wall={:.6f}s post_training={:.6f}s "
+             "loss_log_close={:.6f}s trainer_total={:.6f}s".format(
+                 train_compute_total, post_training_total, loss_log_close_elapsed, trainer_elapsed))
+ 
+@@ -641,7 +646,8 @@
+             "loss_log_close": loss_log_close_elapsed,
+             "other": trainer_other,
+             "trainer_total": trainer_elapsed,
+-            "train_step_count": len(self._train_step_timing_records),
++            "train_step_count": self._compute_totals.phases.get('train', {}).get('steps', 0),
++            "compute_timing": self._compute_totals.result(),
+         }
+ 
+     @torch.no_grad()
+@@ -666,6 +672,7 @@
+                 batch = None
+ 
+             loss = self.test_one_step(batch)
++            self._compute_totals.add(getattr(self, 'last_validation_compute_timing', None), 'validation')
+             metric_logger.update(**loss)
+         
+         self.logger.info('  '.join(
+--- UniCodeVersion1.0/FengWu_train/requirements.txt
++++ 1.0.10/FengWu_train/requirements.txt
+@@ -1,26 +1,3 @@
+-Cartopy==0.21.1
+-climetlab==0.15.0
+-copernicus_marine_client==0.10.7
+-einops==0.8.0
+-fairscale==0.4.13
+-torch==1.11.0
+-torch_harmonics==0.6.5
+-torchvision==0.12.0
+-fvcore==0.1.5.post20220512
+-matplotlib==3.7.5
+-MultiScaleDeformableAttention==1.0
+-numpy==1.24.3
+-opencv_python==4.6.0.66
+-pandas==2.2.2
+-Pillow==10.0.1
+-Pillow==10.4.0
+-psutil==5.9.0
+-pytorch_lamb==1.0.0
+-PyYAML==6.0.1
+-PyYAML==6.0.2
+-scipy==1.9.3
+-setuptools==68.2.2
+-timm==0.6.11
+-tqdm==4.66.1
+-xarray==2023.9.0
+-zhdate==0.1
++# Kept for compatibility with users entering FengWu_train directly.
++-r ../requirements.txt
++
+--- UniCodeVersion1.0/FengWu_train/run_train.sh
++++ 1.0.10/FengWu_train/run_train.sh
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
++export FENGWU_TRAIN_START_NS="${FENGWU_TRAIN_START_NS:-$(date +%s%N)}"
+ 
+ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ cd "${ROOT_DIR}"
+--- UniCodeVersion1.0/FengWu_train/scripts/convert_71chn_h5_to_fengwu_npy.py
++++ 1.0.10/FengWu_train/scripts/convert_71chn_h5_to_fengwu_npy.py
+@@ -172,13 +172,13 @@
+     parser.add_argument(
+         "--src-dir",
+         type=Path,
+-        default=Path("/home/export/base/ycsc_gjqxxxzx/jinghao/online1/zgqxj_era5/71chn/24only"),
++        required=True,
+         help="Directory containing yearly .h5 files.",
+     )
+     parser.add_argument(
+         "--dst-dir",
+         type=Path,
+-        default=Path("/home/export/base/ycsc_gjqxxxzx/jinghao/online1/fengwu_code/fengwu_era5"),
++        required=True,
+         help="Output directory in FengWu npy layout.",
+     )
+     parser.add_argument(
+--- UniCodeVersion1.0/FengWu_train/train.py
++++ 1.0.10/FengWu_train/train.py
+@@ -1,13 +1,22 @@
+ import time
+ _PROGRAM_START = time.perf_counter()
++_PROGRAM_START_WALL_NS = time.time_ns()
+ 
+ import argparse
+ import os
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++os.environ['FENGWU_WORKLOAD'] = 'train'
++from scripts.verify_release import verify as verify_release
++verify_release()
+ import torch
+-from utils.accelerator import get_accelerator
++from utils.accelerator import get_accelerator, configure_fp32_acceleration, format_fp32_acceleration_status
+ from utils.flaggems_runtime import configure_flag_gems, format_flag_gems_status
+ 
+ _ACCELERATOR = get_accelerator()
++_FP32_ACCEL_STATUS = configure_fp32_acceleration(_ACCELERATOR)
+ _FLAGGEMS_STATUS = configure_flag_gems(_ACCELERATOR, stage="early")
+ 
+ from utils.builder import ConfigBuilder
+@@ -18,6 +27,7 @@
+ 
+ _TIMING_ENABLED = os.environ.get("FENGWU_TIMING", "0").lower() not in {"0", "false", "off", "no"}
+ _RUN_TIMING_SUMMARY = {}
++_FINAL_TIMING = {}
+ 
+ 
+ def _elapsed_host(start):
+@@ -49,9 +59,18 @@
+         utils.setup_deterministic()
+ 
+     logger = get_logger("train", args.run_dir, utils.get_rank(), filename='iter.log', resume=args.resume)
++    _FINAL_TIMING.update(emit=logger.info,output=Path(args.run_dir)/'timing.json')
++    from fengwu_runtime.loss_log_path import expose_training_loss
++    expose_training_loss(Path(args.outdir).parent, args.run_dir, logger, utils.get_rank())
++    if _ACCELERATOR.platform == 'thead':
++        # Preserve the original deployment's early hardware identity marker,
++        # before expensive model construction or any useful training update.
++        from utils.thead_train_opt import record_process
++        record_process(args, _ACCELERATOR)
+     seed_elapsed = _elapsed_host(phase_start)
+     startup_components["seed_deterministic_logger"] = seed_elapsed
+     logger.info("[Runtime] {}".format(_ACCELERATOR.summary()))
++    logger.info("[FP32Accel] {}".format(format_fp32_acceleration_status(_FP32_ACCEL_STATUS)))
+     logger.info("[FlagGems] {}".format(format_flag_gems_status(_FLAGGEMS_STATUS)))
+     logger.info("[Timing][startup host] seed_deterministic_logger: {:.6f}s".format(seed_elapsed))
+ 
+@@ -100,7 +119,7 @@
+                     for key1 in lr_scheduler_params[key]:
+                         if "epochs" in key1:
+                             lr_scheduler_params[key][key1] *= steps_per_epoch
+-    
++
+     # Host timings below end at Python call return.  Accelerator events
+     # are resolved later, after the existing training loss.item() synchronization.
+     logger.info('Building models ...')
+@@ -140,17 +159,37 @@
+     logger.info("[FlagGems] training stage: {}".format(
+         format_flag_gems_status(_FLAGGEMS_STATUS)))
+ 
++    fp32_current = configure_fp32_acceleration(_ACCELERATOR)
++    logger.info("[FP32Accel] training stage: {}".format(format_fp32_acceleration_status(fp32_current)))
++    logger.info("[TimingScope] GPU纯计算：训练+验证卡内计算，剔除IO/独立CPU/H2D/D2H；保留重算和优化器。训练端到端为从启动到结束。")
++
++    from fengwu_runtime.optimization import training
++    optimization = training(model, _ACCELERATOR, _FLAGGEMS_STATUS, args, logger)
++    from fengwu_runtime.resident_data import configure as configure_resident_data
++    loaders = configure_resident_data(dict(train=train_dataloader, test=test_dataloader),
++                                      _ACCELERATOR, model, args, logger)
++    train_dataloader, test_dataloader = loaders['train'], loaders['test']
++
+     startup_to_training = _elapsed_host(_PROGRAM_START)
+     logger.info("[Timing][startup host] program_start_to_training: {:.6f}s".format(
+         startup_to_training))
+     logger.info('begin training ...')
+ 
+     phase_start = time.perf_counter()
+-    trainer_summary = model.trainer(
+-        train_dataloader, test_dataloader, builder.get_max_epoch(),
+-        checkpoint_savedir=args.run_dir, resume=args.resume)
++    try:
++        trainer_summary = model.trainer(
++            train_dataloader, test_dataloader, builder.get_max_epoch(),
++            checkpoint_savedir=args.run_dir, resume=args.resume)
++    finally:
++        optimization.close()
+     trainer_call_total = _elapsed_host(phase_start)
+     logger.info("[Timing][host] trainer_call_total: {:.6f}s".format(trainer_call_total))
++    from fengwu_runtime.timing import report
++    _FINAL_TIMING['result'] = report(trainer_call_total, logger.info, workload='train',
++                                    compute_timing=trainer_summary['compute_timing'])
++    from fengwu_gems.loader import provenance
++    import json
++    (Path(args.run_dir)/'project_flaggems_sources.json').write_text(json.dumps(provenance(),indent=2)+'\n',encoding='utf8')
+ 
+     if _TIMING_ENABLED:
+         for name, start_event, end_event in (
+@@ -201,7 +240,7 @@
+             "program_to_summary": program_to_summary,
+         })
+ 
+-    
++
+ def main(args):
+     print(args.desc)
+     if args.world_size > 1:
+@@ -232,7 +271,7 @@
+         with open(args.cfg, 'r') as cfg_file:
+             cfg_params = yaml.load(cfg_file, Loader = yaml.FullLoader)
+ 
+-        
++
+     else:
+         print("load yaml from resume")
+         with open(train_config_file, 'r') as cfg_file:
+@@ -243,7 +282,7 @@
+                 del_keys.append(key)
+         for key in del_keys:
+             del cfg_params[key]
+-    
++
+     # cfg_params['dataloader']['num_workers'] = args.per_cpus
+     dataset_vnames = cfg_params['dataset']['train'].get("vnames", None)
+     if dataset_vnames is not None:
+@@ -264,7 +303,7 @@
+     subprocess_fn(args)
+     print('Done!')
+ 
+-    
++
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--tensor_model_parallel_size',     type = int,     default = 1,                                            help = 'tensor_model_parallel_size')
+@@ -277,21 +316,26 @@
+     parser.add_argument('--per_cpus',                       type = int,     default = 1,                                            help = 'Number of perCPUs to use')
+     parser.add_argument('--init_method',                    type = str,     default='tcp://127.0.0.1:23456',                        help = 'multi process init method')
+     parser.add_argument('--outdir',                         type = str,     default='./IF_WKP',  help = 'Where to save the results')
+-    parser.add_argument('--cfg', '-c',                      type = str,     default = os.path.join('configs', 'default.yaml'),      help = 'path to the configuration file')
++    from fengwu_runtime.configuration import training_reference
++    parser.add_argument('--cfg', '-c', type=str, default=str(training_reference(_ACCELERATOR.platform)), help='Training YAML; qualified backend DataLoader settings by default')
+     parser.add_argument('--desc',                           type=str,       default='STR',                                          help = 'String to include in result dir name')
+     parser.add_argument('--deterministic',                  action = "store_true",                                                  help = 'enable deterministic runtime settings where possible')
+     parser.add_argument('--init_only',                      action = "store_true",                                                  help = 'initialize model, save checkpoint_latest.pth, and exit')
+ 
+ 
++    parser.add_argument('--data-refresh-epochs', type=int, default=int(os.environ.get('FENGWU_DATA_REFRESH_EPOCHS', '0')), help='CPU data reload/preprocessing and H2D interval; 0 keeps original path')
++    parser.add_argument('--data-cache-max-gib', type=float, default=float(os.environ.get('FENGWU_DATA_CACHE_MAX_GIB', '8')), help='Maximum resident input/target payload GiB; exceeds budget fail before data loading')
+     args = parser.parse_args()
+ 
++    _run_completed = False
+     try:
+         main(args)
++        _run_completed = True
+     finally:
+         # No timing-only accelerator synchronization here.  Successful training has
+         # already reached its original loss.item()/checkpoint completion points.
+         program_total = time.perf_counter() - _PROGRAM_START
+-        print("[Timing][host] TOTAL (program start to completion): {:.6f}s".format(
++        print("[Timing][host] TOTAL (Python entry to final timing point): {:.6f}s".format(
+             program_total), flush=True)
+         if _TIMING_ENABLED and _RUN_TIMING_SUMMARY:
+             after_summary = max(
+@@ -305,3 +349,11 @@
+                     _RUN_TIMING_SUMMARY["trainer_call"],
+                     after_summary),
+                 flush=True)
++        from fengwu_runtime.timing import final_summary
++        from fengwu_runtime.run_clock import training_elapsed
++        launch_elapsed,clock_source=training_elapsed(program_total,_PROGRAM_START_WALL_NS)
++        final_summary(_FINAL_TIMING.get('result'),program_total,
++                      _FINAL_TIMING.get('emit',print),workload='train',
++                      completed=_run_completed and 'result' in _FINAL_TIMING,
++                      output=_FINAL_TIMING.get('output'),launch_elapsed_s=launch_elapsed,
++                      launch_clock_source=clock_source)
+--- UniCodeVersion1.0/FengWu_train/utils/accelerator.py
++++ 1.0.10/FengWu_train/utils/accelerator.py
+@@ -1,233 +1,3 @@
+-"""Small runtime abstraction for the accelerator backends used by FengWu.
+-
+-The vendor PyTorch distributions used by this project expose one of three
+-device APIs:
+-
+-* ``torch.cuda``: NVIDIA and CUDA-compatible HCU/MetaX/T-Head bridges
+-* ``torch.npu``: Huawei Ascend
+-* ``torch.musa``: Moore Threads
+-
+-No synchronization is performed by this module.  In particular, event timing
+-only queries already-completed events so that enabling timing does not change
+-the original CPU/accelerator overlap.
+-"""
+-
+-from __future__ import annotations
+-
+-import importlib
+-import importlib.util
+-import os
+-from dataclasses import dataclass
+-from typing import Any, Optional
+-
+-import torch
+-
+-
+-_PLATFORM_ALIASES = {
+-    "auto": "auto",
+-    "cuda": "generic_cuda",
+-    "generic_cuda": "generic_cuda",
+-    "nvidia": "nvidia",
+-    "hcu": "hcu",
+-    "haiguang": "hcu",
+-    "hygon": "hcu",
+-    "metax": "metax",
+-    "mx": "metax",
+-    "musa": "mthreads",
+-    "moore": "mthreads",
+-    "mthreads": "mthreads",
+-    "npu": "ascend",
+-    "ascend": "ascend",
+-    "huawei": "ascend",
+-    "ptg": "thead",
+-    "pingtouge": "thead",
+-    "thead": "thead",
+-    "cpu": "cpu",
+-}
+-
+-
+-def _normalize_platform(value: str) -> str:
+-    normalized = value.strip().lower().replace("-", "_")
+-    if normalized not in _PLATFORM_ALIASES:
+-        supported = ", ".join(sorted(_PLATFORM_ALIASES))
+-        raise ValueError(
+-            f"Unsupported FENGWU_PLATFORM={value!r}. Supported values: {supported}"
+-        )
+-    return _PLATFORM_ALIASES[normalized]
+-
+-
+-def _optional_import(module_name: str) -> None:
+-    """Import a vendor extension when it is installed.
+-
+-    Vendor extensions normally attach ``npu`` or ``musa`` to the torch module.
+-    Import failures are ignored during auto detection and surfaced later if the
+-    corresponding backend is explicitly selected but unavailable.
+-    """
+-
+-    try:
+-        if importlib.util.find_spec(module_name) is not None:
+-            importlib.import_module(module_name)
+-    except Exception:
+-        pass
+-
+-
+-def _module_available(module: Any) -> bool:
+-    if module is None:
+-        return False
+-    try:
+-        return bool(module.is_available())
+-    except Exception:
+-        return False
+-
+-
+-def _cuda_platform_hint() -> str:
+-    tokens = [str(getattr(torch, "__version__", ""))]
+-    try:
+-        tokens.append(str(torch.cuda.get_device_name(0)))
+-    except Exception:
+-        pass
+-    text = " ".join(tokens).lower()
+-
+-    if any(token in text for token in ("metax", "mxgpu", "c550")):
+-        return "metax"
+-    if any(token in text for token in ("hygon", "haiguang", "bw1000", "dtk", "das.")):
+-        return "hcu"
+-    if any(token in text for token in ("thead", "hggc", "ppu")):
+-        return "thead"
+-    if "nvidia" in text:
+-        return "nvidia"
+-    if getattr(torch.version, "hip", None):
+-        return "hcu"
+-    return "generic_cuda"
+-
+-
+-@dataclass(frozen=True)
+-class AcceleratorRuntime:
+-    platform: str
+-    device_type: str
+-    module: Any
+-
+-    @property
+-    def available(self) -> bool:
+-        return self.device_type != "cpu" and _module_available(self.module)
+-
+-    @property
+-    def distributed_backend(self) -> str:
+-        if self.device_type == "npu":
+-            return "hccl"
+-        if self.device_type == "musa":
+-            return "mccl"
+-        return "nccl"
+-
+-    def device(self, index: int = 0) -> torch.device:
+-        if not self.available:
+-            return torch.device("cpu")
+-        return torch.device(f"{self.device_type}:{index}")
+-
+-    def set_device(self, index: int) -> None:
+-        if self.available and hasattr(self.module, "set_device"):
+-            self.module.set_device(index)
+-
+-    def manual_seed_all(self, seed: int) -> None:
+-        if self.available and hasattr(self.module, "manual_seed_all"):
+-            self.module.manual_seed_all(seed)
+-
+-    def memory_reserved(self) -> int:
+-        if not self.available or not hasattr(self.module, "memory_reserved"):
+-            return 0
+-        try:
+-            return int(self.module.memory_reserved())
+-        except Exception:
+-            return 0
+-
+-    def max_memory_allocated(self) -> int:
+-        if not self.available or not hasattr(self.module, "max_memory_allocated"):
+-            return 0
+-        try:
+-            return int(self.module.max_memory_allocated())
+-        except Exception:
+-            return 0
+-
+-    def empty_cache(self) -> None:
+-        if self.available and hasattr(self.module, "empty_cache"):
+-            self.module.empty_cache()
+-
+-    def record_event(self) -> Optional[Any]:
+-        """Record a non-blocking event on the current default stream."""
+-
+-        if not self.available or not hasattr(self.module, "Event"):
+-            return None
+-        try:
+-            event = self.module.Event(enable_timing=True)
+-            event.record()
+-            return event
+-        except Exception:
+-            return None
+-
+-    @staticmethod
+-    def event_ready(event: Optional[Any]) -> bool:
+-        if event is None:
+-            return False
+-        try:
+-            return bool(event.query())
+-        except Exception:
+-            return False
+-
+-    @classmethod
+-    def event_elapsed_seconds(
+-        cls, start_event: Optional[Any], end_event: Optional[Any]
+-    ) -> Optional[float]:
+-        if start_event is None or not cls.event_ready(end_event):
+-            return None
+-        try:
+-            return float(start_event.elapsed_time(end_event)) / 1000.0
+-        except Exception:
+-            return None
+-
+-    def ddp_device_ids(self, local_rank: int):
+-        return [local_rank] if self.available else None
+-
+-    def summary(self) -> str:
+-        return (
+-            f"platform={self.platform}, device_type={self.device_type}, "
+-            f"available={self.available}"
+-        )
+-
+-
+-def _detect_runtime() -> AcceleratorRuntime:
+-    override = _normalize_platform(os.environ.get("FENGWU_PLATFORM", "auto"))
+-
+-    if override in {"ascend", "auto"}:
+-        _optional_import("torch_npu")
+-    if override in {"mthreads", "auto"}:
+-        _optional_import("torch_musa")
+-
+-    npu = getattr(torch, "npu", None)
+-    musa = getattr(torch, "musa", None)
+-
+-    if override == "ascend":
+-        return AcceleratorRuntime("ascend", "npu", npu)
+-    if override == "mthreads":
+-        return AcceleratorRuntime("mthreads", "musa", musa)
+-    if override == "cpu":
+-        return AcceleratorRuntime("cpu", "cpu", None)
+-    if override != "auto":
+-        return AcceleratorRuntime(override, "cuda", torch.cuda)
+-
+-    if _module_available(npu):
+-        return AcceleratorRuntime("ascend", "npu", npu)
+-    if _module_available(musa):
+-        return AcceleratorRuntime("mthreads", "musa", musa)
+-    if _module_available(torch.cuda):
+-        return AcceleratorRuntime(_cuda_platform_hint(), "cuda", torch.cuda)
+-    return AcceleratorRuntime("cpu", "cpu", None)
+-
+-
+-_RUNTIME: Optional[AcceleratorRuntime] = None
+-
+-
+-def get_accelerator() -> AcceleratorRuntime:
+-    global _RUNTIME
+-    if _RUNTIME is None:
+-        _RUNTIME = _detect_runtime()
+-    return _RUNTIME
++"""Compatibility import; implementation is shared by train and forecast."""
++from fengwu_runtime.accelerator import *
++from fengwu_runtime.accelerator import _detect_runtime, _cuda_platform_hint, _normalize_platform
+--- UniCodeVersion1.0/FengWu_train/utils/flaggems_runtime.py
++++ 1.0.10/FengWu_train/utils/flaggems_runtime.py
+@@ -1,183 +1,9 @@
+-"""Platform-specific FlagGems policy for the unified FengWu training code."""
++"""Compatibility import; implementation is shared by train and forecast."""
++from fengwu_runtime.flaggems import *
+ 
+-from __future__ import annotations
+-
+-import importlib
+-import os
+-from typing import Dict, Iterable, List
+-
+-from utils.accelerator import AcceleratorRuntime
++from fengwu_runtime import flaggems as _implementation
+ 
+ 
+-_BASE_UNUSED = [
+-    "conv2d",
+-    "mean",
+-    "mean_dim",
+-    "layer_norm",
+-    "layer_norm_backward",
+-    "add_",
+-    "slice_backward",
+-]
+-
+-_EXTRA_UNUSED = {
+-    "hcu": ["cat", "stack"],
+-    "thead": ["cat", "stack"],
+-    "metax": ["cat", "stack", "true_divide_"],
+-    "mthreads": ["cat", "stack", "addmm", "mm"],
+-    "ascend": [],
+-}
+-
+-_VENDOR_TO_PLATFORM = {
+-    "ascend": "ascend",
+-    "huawei": "ascend",
+-    "mthreads": "mthreads",
+-    "musa": "mthreads",
+-    "metax": "metax",
+-    "hygon": "hcu",
+-    "haiguang": "hcu",
+-    "hcu": "hcu",
+-    "thead": "thead",
+-    "pingtouge": "thead",
+-    "nvidia": "nvidia",
+-}
+-
+-_ENABLED = False
+-_STATUS: Dict[str, object] = {
+-    "state": "not_configured",
+-    "platform": None,
+-    "vendor": None,
+-    "unused": [],
+-}
+-
+-
+-def _mode() -> str:
+-    value = os.environ.get("FENGWU_FLAGGEMS", "auto").strip().lower()
+-    if value in {"0", "false", "off", "no"}:
+-        return "off"
+-    if value in {"1", "true", "on", "yes"}:
+-        return "on"
+-    if value == "auto":
+-        return "auto"
+-    raise ValueError("FENGWU_FLAGGEMS must be one of: auto, 0/off, 1/on")
+-
+-
+-def _unique(items: Iterable[str]) -> List[str]:
+-    return list(dict.fromkeys(item for item in items if item))
+-
+-
+-def _platform_from_vendor(vendor: str, fallback: str) -> str:
+-    text = vendor.strip().lower()
+-    for token, platform in _VENDOR_TO_PLATFORM.items():
+-        if token in text:
+-            return platform
+-    return fallback
+-
+-
+-def _extra_unused_from_env() -> List[str]:
+-    value = os.environ.get("FENGWU_FLAGGEMS_UNUSED", "")
+-    return [item.strip() for item in value.split(",") if item.strip()]
+-
+-
+-def configure_flag_gems(
+-    runtime: AcceleratorRuntime, stage: str = "early"
+-) -> Dict[str, object]:
+-    """Enable FlagGems at the safe point for the detected platform.
+-
+-    MetaX must delay ``enable`` until model/DataLoader construction has
+-    completed because its CPU dispatch bridge can otherwise intercept import-
+-    time CPU tensor creation.  Other supported platforms retain their original
+-    early-enable behavior.
+-    """
+-
+-    global _ENABLED, _STATUS
+-
+-    if _ENABLED:
+-        return dict(_STATUS)
+-
+-    mode = _mode()
+-    if mode == "off":
+-        _STATUS = {
+-            "state": "disabled",
+-            "platform": runtime.platform,
+-            "vendor": None,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    if mode == "auto" and runtime.platform in {"nvidia", "cpu"}:
+-        _STATUS = {
+-            "state": "disabled_auto",
+-            "platform": runtime.platform,
+-            "vendor": None,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    # DTK initialization may set ROCM_PATH to a versioned directory, but the
+-    # FlagGems HCU backend selects aillvm/clang only for the canonical
+-    # /opt/dtk path.  Force that verified path before importing FlagGems.
+-    if (
+-        runtime.platform == "hcu"
+-        and os.path.isdir("/opt/dtk")
+-    ):
+-        os.environ["ROCM_PATH"] = "/opt/dtk"
+-
+-    try:
+-        flag_gems = importlib.import_module("flag_gems")
+-    except Exception as exc:
+-        if mode == "on":
+-            raise RuntimeError("FENGWU_FLAGGEMS=1 but flag_gems cannot be imported") from exc
+-        _STATUS = {
+-            "state": "unavailable",
+-            "platform": runtime.platform,
+-            "vendor": None,
+-            "unused": [],
+-            "detail": str(exc),
+-        }
+-        return dict(_STATUS)
+-
+-    vendor = str(getattr(flag_gems, "vendor_name", "") or "")
+-    platform = _platform_from_vendor(vendor, runtime.platform)
+-
+-    if mode == "auto" and platform in {"nvidia", "generic_cuda", "cpu"}:
+-        _STATUS = {
+-            "state": "disabled_auto",
+-            "platform": platform,
+-            "vendor": vendor,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    if platform == "metax" and stage == "early":
+-        _STATUS = {
+-            "state": "pending_late_enable",
+-            "platform": platform,
+-            "vendor": vendor,
+-            "unused": [],
+-        }
+-        return dict(_STATUS)
+-
+-    unused = _unique(
+-        _BASE_UNUSED
+-        + _EXTRA_UNUSED.get(platform, [])
+-        + _extra_unused_from_env()
+-    )
+-    flag_gems.enable(unused=unused)
+-    _ENABLED = True
+-    _STATUS = {
+-        "state": "enabled",
+-        "platform": platform,
+-        "vendor": vendor,
+-        "unused": unused,
+-    }
+-    return dict(_STATUS)
+-
+-
+-def format_flag_gems_status(status: Dict[str, object]) -> str:
+-    unused = ",".join(status.get("unused", [])) or "-"
+-    text = (
+-        f"state={status.get('state')}, platform={status.get('platform')}, "
+-        f"vendor={status.get('vendor') or '-'}, unused={unused}"
+-    )
+-    detail = status.get("detail")
+-    return f"{text}, detail={detail}" if detail else text
++def __getattr__(name):
++    """Forward live private state as well as public functions; do not snapshot it."""
++    return getattr(_implementation,name)

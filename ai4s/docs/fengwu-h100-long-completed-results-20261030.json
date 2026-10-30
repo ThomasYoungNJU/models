@@ -1,0 +1,587 @@
+{
+  "collected_at": "2026-10-30T05:52:26.298097+00:00",
+  "tag": "h10041_long_20261030_v1",
+  "node": "h10041",
+  "hostname": "p-ef-ch-su02-gpu41-h1-aq-2f-2-cm-284-7-8u-1-41",
+  "status": "completed_passed",
+  "model_version": "1.0.10",
+  "source_files": 378,
+  "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "physical_card": 1,
+  "GPU_uuid": "GPU-69614c40-f531-8a7b-14b4-10b93a78a0c9",
+  "container_id": "c9c420607093b039961b56ca44e64658c4b042534891a037773a2c199b9b7187",
+  "FlagGems": "off",
+  "completion": {
+    "exit": 0,
+    "tag": "h10041_long_20261030_v1",
+    "workload": "train",
+    "host_driver_start_ns": 1793328188127307929,
+    "finished_ns": 1793331643442761992,
+    "finished_utc": "2026-10-30T03:40:43.442772+00:00"
+  },
+  "epochs": 400,
+  "training_batches": 2400,
+  "validation_batches": 800,
+  "training_measurement": {
+    "compute_s": 3379.034780059813,
+    "end_to_end_s": 3454.920678721,
+    "program_total_s": 3454.2632680935785,
+    "effective_TFLOP": 169416.0,
+    "peak_TFLOPS": 494.5,
+    "compute_MFU_percent": 10.139008000010673,
+    "end_to_end_MFU_percent": 9.916308897726621
+  },
+  "timing": {
+    "gpu_pure_compute": {
+      "state": "segmented_complete",
+      "gpu_pure_compute_s": 3379.034780059813,
+      "pure_compute_total_s": 3379.034780059813,
+      "CPU_math_s": 0.0,
+      "phases": {
+        "train": {
+          "seconds": 3103.8755480957016,
+          "steps": 2400,
+          "first_step_s": 1.8729189453125,
+          "methods": {
+            "device_stream_event_segment": 2400
+          },
+          "first_step_included": true
+        },
+        "validation": {
+          "seconds": 275.15923196411137,
+          "steps": 800,
+          "first_step_s": 0.3380292053222656,
+          "methods": {
+            "device_stream_event_segment": 800
+          },
+          "first_step_included": true
+        }
+      },
+      "missing_segments": {},
+      "raw_phases": {
+        "train": {
+          "seconds": 3103.8755480957016,
+          "steps": 2400,
+          "first_step_s": 1.8729189453125,
+          "methods": {
+            "device_stream_event_segment": 2400
+          }
+        },
+        "validation": {
+          "seconds": 275.15923196411137,
+          "steps": 800,
+          "first_step_s": 0.3380292053222656,
+          "methods": {
+            "device_stream_event_segment": 800
+          }
+        }
+      },
+      "cold_excluded": {},
+      "raw_compute_s": 3379.034780059813,
+      "training_scope": {
+        "run_kind": "long",
+        "executed_epochs": 400,
+        "cold_start_policy": "include_first_effective_batches"
+      },
+      "effective_TFLOP": 169416.0,
+      "scope": "all useful training AND validation batches in this invocation; model/loss/backward/checkpoint recomputation/optimizer; excludes loader, preprocessing, H2D, scalar D2H, logging and disk checkpoint",
+      "timing_contract": "user_compute_v3",
+      "note": "Short runs exclude the first effective batch of each phase from BOTH compute seconds and fixed FLOPs; full long runs retain it. Raw counters are preserved."
+    },
+    "timing_contract": "user_compute_v3",
+    "end_to_end_s": 3454.920678721,
+    "end_to_end_scope": "training launch through final completion point, including startup, CPU, IO, H2D/D2H, validation and checkpoint writing",
+    "CPU_compute_s": 0.0,
+    "trainer_call_s": 3440.578370570205,
+    "end_to_end_clock_source": "host_launcher_to_completion",
+    "program_total_s": 3454.2632680935785,
+    "workload": "train",
+    "completed": true,
+    "final_summary_lines": [
+      "==============================================================================",
+      "FengWu 训练结束：最终计时摘要 [完成]",
+      "【主指标】GPU上纯计算时间：3379.034780 秒",
+      "  训练计算：3103.875548 秒；2400个统计batch；首有效batch 1.872919 秒（长测已计入）",
+      "  验证计算：275.159232 秒；800个统计batch；首有效batch 0.338029 秒（长测已计入）",
+      "  口径：剔除IO、独立CPU处理和H2D/D2H；保留卡内计算、重算、优化器、D2D和清零。",
+      "【次指标】端到端时间：3454.920679 秒；训练从启动到结束，含初始化/取数/训练/验证/传输/日志/checkpoint写盘",
+      "程序总墙钟（Python入口至最终计时点）：3454.263268 秒",
+      "  trainer调用分项：3440.578371 秒（不是训练端到端）",
+      "  计算MFU：10.139008%；固定计算量 169416.000000 TFLOP；峰值分母 494.500000 TFLOPS。",
+      "=============================================================================="
+    ],
+    "accounting": {
+      "platform": "nvidia",
+      "effective_TFLOP": 169416.0,
+      "peak_TFLOPS": 494.5,
+      "peak_source": "explicit_FENGWU_PEAK_TFLOPS",
+      "MFU_percent": 10.139008000010673,
+      "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+    }
+  },
+  "training_correctness": {
+    "tag": "h10041_long_20261030_v1",
+    "rows": 400,
+    "reference": "D:\\CodeXworkspace\\Download\\FengWu_inference_last_20261014\\training_loss.jsonl",
+    "reference_sha256": "9b19afb9d98212cf0231c356827228403b4ac99b50110b0681bc6017403bfdcb",
+    "candidate_sha256": "5b33cfafb5d98793b0f61ef5fee69cdd462a21926e79b65d0b39281fd796ac54",
+    "original_script": "D:\\CodeXworkspace\\Tools\\fengwu_training_compare\\diagnose_training_loss.py",
+    "original_script_sha256": "de80ff218bdd916463a417b23c3fa2bc7ed578407d015d6b11e1c5485a7882a9",
+    "threshold_percent": 5.0,
+    "formula": "100 * sum(abs(candidate-reference)) / sum(abs(reference))",
+    "scope": "All400 matched epochs; train and validation separately; individual excursions reported separately",
+    "metrics": {
+      "train_loss": {
+        "mean_relative_loss_percent": 0.7529246012260925,
+        "MAE": 0.030965232499999985,
+        "RMSE": 0.042415902824677665,
+        "maximum_step_relative_percent": 4.490426694980677,
+        "maximum_step": 79,
+        "over5_steps": [],
+        "over5_count": 0,
+        "epoch400_candidate": -5.176869,
+        "epoch400_reference": -5.158677,
+        "original_script_exit": 0,
+        "passed": true
+      },
+      "val_loss": {
+        "mean_relative_loss_percent": 0.9910782615977234,
+        "MAE": 0.04093461249999998,
+        "RMSE": 0.061086551792415796,
+        "maximum_step_relative_percent": 9.83161744676434,
+        "maximum_step": 120,
+        "over5_steps": [
+          37,
+          49,
+          62,
+          82,
+          120,
+          122,
+          141,
+          157
+        ],
+        "over5_count": 8,
+        "epoch400_candidate": -5.18886,
+        "epoch400_reference": -5.170882,
+        "original_script_exit": 0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "final_checkpoint": {
+    "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_latest.pth",
+    "sha256": "1464a82367c987c13a1bff30331a969c834445abc70e9506aaa60dbcb064c3db",
+    "size": 6850173899,
+    "epoch": 400,
+    "keys": [
+      "epoch",
+      "lr_scheduler",
+      "metric_best",
+      "model",
+      "optimizer"
+    ],
+    "all_tensors_cpu": true,
+    "all_floating_tensors_finite": true,
+    "tensors_by_group": {
+      "model": 1177,
+      "optimizer": 3531
+    },
+    "elements_by_group": {
+      "model": 570714186,
+      "optimizer": 1141429549
+    },
+    "dtypes": {
+      "torch.float32": 4708
+    },
+    "optimizer_step_values": [
+      2400.0
+    ],
+    "metric_best": -5.188859939575195,
+    "host_available_bytes_before": 1676206714880,
+    "elapsed_s": 12.305864110589027,
+    "source_file_unchanged": true,
+    "cpu_restore": "native map_location=cpu",
+    "method": "map_location=cpu,mmap=True on own trusted final output; bounded CPU finite scan; no model execution"
+  },
+  "scheduler_validation": {
+    "configured_epochs": 400,
+    "scheduler_epochs": 400,
+    "scheduler_t_initial": 2400,
+    "scheduler_state": {
+      "lgunet_all": {
+        "param_group_field": "lr",
+        "_initial_param_group_field": "initial_lr",
+        "base_values": [
+          0.0005
+        ],
+        "metric": null,
+        "t_in_epochs": true,
+        "noise_range_t": null,
+        "noise_pct": 0.67,
+        "noise_type": "normal",
+        "noise_std": 1.0,
+        "noise_seed": 42,
+        "t_initial": 2400,
+        "lr_min": 0.0,
+        "cycle_mul": 1.0,
+        "cycle_decay": 0.1,
+        "cycle_limit": 1,
+        "warmup_t": 0,
+        "warmup_lr_init": 1e-08,
+        "warmup_prefix": false,
+        "k_decay": 1.0,
+        "warmup_steps": [
+          1
+        ]
+      }
+    },
+    "metric_best": -5.188859939575195,
+    "minimum_recorded_val_loss": -5.18886,
+    "metric_best_matches_loss": true,
+    "AMP": false,
+    "resume": false,
+    "data_refresh_epochs": 200
+  },
+  "resident_data": {
+    "mode": "periodic_device_resident",
+    "refresh_epochs": 200,
+    "configured_device_budget_gib": 8.0,
+    "expected_device_bytes": 5157976320,
+    "unique_frames": 8,
+    "unique_pairs": 6,
+    "samples": {
+      "train": 6,
+      "test": 2
+    },
+    "refresh_events": [
+      {
+        "epoch": 1,
+        "unique_frames": 8,
+        "device_bytes_uploaded": 5157976320,
+        "read_normalize_s": 1.7362024765461683,
+        "cpu_pack_s": 0.4095709202811122,
+        "h2d_completed_s": 0.6258203918114305,
+        "total_s": 2.771593788638711,
+        "memory_reserved_bytes": 7501512704,
+        "max_memory_allocated_bytes": 7470223360
+      },
+      {
+        "epoch": 201,
+        "unique_frames": 8,
+        "device_bytes_uploaded": 5157976320,
+        "read_normalize_s": 1.7442806009203196,
+        "cpu_pack_s": 0.41197921987622976,
+        "h2d_completed_s": 0.6203569872304797,
+        "total_s": 2.776616808027029,
+        "memory_reserved_bytes": 51237617664,
+        "max_memory_allocated_bytes": 45845080064
+      }
+    ],
+    "cpu_preprocessing": "original Dataset.get_data then CPU torch.cat/float",
+    "shuffle": "original sampler and batch_sampler; per-iterator CPU base seed preserved",
+    "timing": "refresh included in full E2E; outside pure compute windows"
+  },
+  "checkpoint_policy": {
+    "policy": "last",
+    "expected_final_epoch": 400,
+    "written_epochs": [
+      400
+    ],
+    "activation_checkpoint_unchanged": true,
+    "payload": "original full model/optimizer/lr_scheduler/epoch/metric_best",
+    "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_latest.pth",
+    "checkpoint_writing_enabled": true
+  },
+  "checkpoint_final_epoch_s": 14.151289,
+  "refresh_total_s": 5.54821059666574,
+  "own_tag_processes": [],
+  "source_files_exact": true,
+  "files": {
+    "host.log": {
+      "path": "/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+      "size": 1548830,
+      "inode": 4917639938,
+      "mtime_ns": 1793331643000000000,
+      "stable": true,
+      "sha256": "90a241feeaefd7213d4b133f576fa8baddcea93817bf76762587fec66c4c410e"
+    },
+    "submission/running_confirmation.json": {
+      "path": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/running_confirmation.json",
+      "size": 3085,
+      "inode": 5128764206,
+      "mtime_ns": 1793328246000000000,
+      "stable": true,
+      "sha256": "a5b0e457644be49d88c9ed3fb51522ff31f2998c79b95f2d9b44114dbe4ef12d"
+    },
+    "submission/completion.json": {
+      "path": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/completion.json",
+      "size": 214,
+      "inode": 5129129518,
+      "mtime_ns": 1793331643000000000,
+      "stable": true,
+      "sha256": "ea55ce2450332e7b240d4bda23f1569b4b9d0b4039be84eee74eecb682716275"
+    },
+    "submission/intent.json": {
+      "path": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/intent.json",
+      "size": 5326,
+      "inode": 6464989519,
+      "mtime_ns": 1793328188000000000,
+      "stable": true,
+      "sha256": "cc517d79c21309b5cd84cb5b837495edd07d863cc2abc0077326bde590f0542c"
+    },
+    "run/training_options.yaml": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/training_options.yaml",
+      "size": 3374,
+      "inode": 4768429652,
+      "mtime_ns": 1793328191000000000,
+      "stable": true,
+      "sha256": "b4ec1c9bba9637d7bfd54bd3e90f344338cc6d067b883ff122eb4f7aad14050e"
+    },
+    "run/iter.log": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/iter.log",
+      "size": 1547192,
+      "inode": 4768429908,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "319c42af248ed27ef1364007786a3ba38b576708a740d179fbd7a53750bbcbf4"
+    },
+    "run/resident_data.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/resident_data.json",
+      "size": 1222,
+      "inode": 4769640276,
+      "mtime_ns": 1793329918000000000,
+      "stable": true,
+      "sha256": "32e9c0ff731e2de786a3526f923ca3122bd8bed41dfe46368b0a6516f2c73b8f"
+    },
+    "run/checkpoint_output_policy.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/checkpoint_output_policy.json",
+      "size": 364,
+      "inode": 4770835028,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "6b19e1251b437e7822db58a2842b1a6bf78d9aa3c5b9af8177eaf9fcdfc8ed91"
+    },
+    "run/timing.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/timing.json",
+      "size": 3632,
+      "inode": 4770835284,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "92f06a6441ae4c7617e8dbbcc3b027e7bebe77739563bf8b6360be8c39b3b9a9"
+    },
+    "run/training_loss.jsonl": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/training_loss.jsonl",
+      "size": 24589,
+      "inode": 4859578165,
+      "mtime_ns": 1793331633000000000,
+      "stable": true,
+      "sha256": "5b33cfafb5d98793b0f61ef5fee69cdd462a21926e79b65d0b39281fd796ac54"
+    },
+    "run/project_flaggems_sources.json": {
+      "path": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1/project_flaggems_sources.json",
+      "size": 57,
+      "inode": 4862142517,
+      "mtime_ns": 1793331642000000000,
+      "stable": true,
+      "sha256": "e28aeb6f24bf39b53cbe4697f5cbd768dd48d6c7b5154afdd40e0687042c6c0e"
+    }
+  },
+  "run_dir": "/public-mixed/yanglei/Ai4s/results/train/h100/world_size1-h10041_long_20261030_v1",
+  "host_log": "/public-mixed/yanglei/Ai4s/logs/h10041_long_20261030_v1.log",
+  "comparisons": {
+    "inference": {
+      "h100": {
+        "compute_s": 7.477353800088167,
+        "end_to_end_s": 8.003136704675853,
+        "effective_TFLOP": 651.5999999999999,
+        "peak_TFLOPS": 494.5,
+        "compute_MFU_percent": 17.622472819676258,
+        "end_to_end_MFU_percent": 16.46472738972084,
+        "label": "H100从41",
+        "tag": "h10041_infer_warm_20261030_v1",
+        "node": "h10041",
+        "measurement_date": "2026-10-30",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 100.0,
+        "relative_H100_E2E_MFU_percent": 100.0
+      },
+      "ascend": {
+        "compute_s": 21.65220017079264,
+        "end_to_end_s": 21.936996259726584,
+        "effective_TFLOP": 651.6,
+        "peak_TFLOPS": 188,
+        "compute_MFU_percent": 16.007414578975922,
+        "end_to_end_MFU_percent": 15.799599023370165,
+        "label": "华为910C",
+        "tag": "ascend_infer_bm-jn-zs-zone1-910C-64G-10-110_20261026_173355_843030_4137784_60456405",
+        "node": "ascend110",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 90.83523488884572,
+        "relative_H100_E2E_MFU_percent": 95.9602831519341
+      },
+      "metax": {
+        "compute_s": 22.53765639476478,
+        "end_to_end_s": 23.24492834880948,
+        "effective_TFLOP": 651.6,
+        "peak_TFLOPS": 160,
+        "compute_MFU_percent": 18.069758135748277,
+        "end_to_end_MFU_percent": 17.51995075609075,
+        "label": "沐曦C550",
+        "tag": "metax_infer_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_173255_681876_959625_0028f573",
+        "node": "metax122",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 102.5381529632584,
+        "relative_H100_E2E_MFU_percent": 106.40899385330061
+      },
+      "mthreads": {
+        "compute_s": 19.93945997208357,
+        "end_to_end_s": 20.365116333588958,
+        "effective_TFLOP": 651.6,
+        "peak_TFLOPS": 215,
+        "compute_MFU_percent": 15.199497271549792,
+        "end_to_end_MFU_percent": 14.881808798803473,
+        "label": "摩尔线程S5000",
+        "tag": "mthreads_infer_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_173220_156884_3169175_6c2ea6ea",
+        "node": "mthreads16",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 86.25064953755464,
+        "relative_H100_E2E_MFU_percent": 90.38600182408362
+      },
+      "thead": {
+        "compute_s": 20.694749631453305,
+        "end_to_end_s": 21.498859712854028,
+        "effective_TFLOP": 651.6,
+        "peak_TFLOPS": 65,
+        "compute_MFU_percent": 48.44038011157808,
+        "end_to_end_MFU_percent": 46.62859109044622,
+        "label": "平头哥PPU",
+        "tag": "thead_infer_dsw-766246-9578bd86-vmm4s_20261026_102631_088153_527780_5f675206",
+        "node": "thead229",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 274.87844984781185,
+        "relative_H100_E2E_MFU_percent": 283.20293428943813
+      },
+      "hcu": {
+        "compute_s": 25.421597559121437,
+        "end_to_end_s": 26.02532243600581,
+        "effective_TFLOP": 651.6,
+        "peak_TFLOPS": 170,
+        "compute_MFU_percent": 15.077499230945474,
+        "end_to_end_MFU_percent": 14.727737517548475,
+        "label": "海光BW1101",
+        "tag": "hcu_infer_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_173544_924797_1079629_85df612f",
+        "node": "hygon1_2",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 85.55836280882663,
+        "relative_H100_E2E_MFU_percent": 89.45023606490568
+      }
+    },
+    "training": {
+      "h100": {
+        "compute_s": 3379.034780059813,
+        "end_to_end_s": 3454.920678721,
+        "effective_TFLOP": 169416.0,
+        "peak_TFLOPS": 494.5,
+        "compute_MFU_percent": 10.139008000010673,
+        "end_to_end_MFU_percent": 9.916308897726621,
+        "label": "H100从41",
+        "tag": "h10041_long_20261030_v1",
+        "node": "h10041",
+        "measurement_date": "2026-10-30",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 100.0,
+        "relative_H100_E2E_MFU_percent": 100.0
+      },
+      "ascend": {
+        "compute_s": 10875.88530035402,
+        "end_to_end_s": 11086.64062432,
+        "effective_TFLOP": 169416,
+        "peak_TFLOPS": 188,
+        "compute_MFU_percent": 8.28575248160147,
+        "end_to_end_MFU_percent": 8.128241608133527,
+        "label": "华为910C",
+        "tag": "ascend_train_bm-jn-zs-zone1-910C-64G-10-110_20261026_175601_520220_609434_992e6381",
+        "node": "ascend110",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 81.72153016934939,
+        "relative_H100_E2E_MFU_percent": 81.96841881354644
+      },
+      "metax": {
+        "compute_s": 10825.372648803734,
+        "end_to_end_s": 10946.67509197,
+        "effective_TFLOP": 169416,
+        "peak_TFLOPS": 160,
+        "compute_MFU_percent": 9.781187533687435,
+        "end_to_end_MFU_percent": 9.67280010691763,
+        "label": "沐曦C550",
+        "tag": "metax_train_bm-zksg-wx-zone1-d-mc550-64g-2-122_20261026_175416_468884_985307_8d74d7ba",
+        "node": "metax122",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 96.47085329922946,
+        "relative_H100_E2E_MFU_percent": 97.5443605748827
+      },
+      "mthreads": {
+        "compute_s": 7164.43300549315,
+        "end_to_end_s": 7298.883779893,
+        "effective_TFLOP": 169416,
+        "peak_TFLOPS": 215,
+        "compute_MFU_percent": 10.998517185444713,
+        "end_to_end_MFU_percent": 10.795916459439622,
+        "label": "摩尔线程S5000",
+        "tag": "mthreads_train_bm-mthreads-bjsjq-zone1-moer-s5000-80g-38-16_20261026_174811_044151_3224967_12bb8eaf",
+        "node": "mthreads16",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 108.47725127974192,
+        "relative_H100_E2E_MFU_percent": 108.87031223800075
+      },
+      "thead": {
+        "compute_s": 5814.577760437012,
+        "end_to_end_s": 5937.998404446,
+        "effective_TFLOP": 169416,
+        "peak_TFLOPS": 65,
+        "compute_MFU_percent": 44.825266896148754,
+        "end_to_end_MFU_percent": 43.893578651831426,
+        "label": "平头哥PPU",
+        "tag": "thead_train_dsw-766246-9578bd86-vmm4s_20261026_103607_095390_541692_5fe2e90b",
+        "node": "thead229",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 442.10702759186665,
+        "relative_H100_E2E_MFU_percent": 442.64029191239
+      },
+      "hcu": {
+        "compute_s": 10613.726794921882,
+        "end_to_end_s": 10759.158414688,
+        "effective_TFLOP": 169416,
+        "peak_TFLOPS": 170,
+        "compute_MFU_percent": 9.389394744541168,
+        "end_to_end_MFU_percent": 9.262478229913226,
+        "label": "海光BW1101",
+        "tag": "hcu_train_bm-srwl-sh-zone9-d-bw1100-144g-1-2_20261026_175422_564528_1133124_c53e54ef",
+        "node": "hygon1_2",
+        "measurement_date": "2026-10-26",
+        "measurement": "actual",
+        "relative_H100_compute_MFU_percent": 92.60664104941316,
+        "relative_H100_E2E_MFU_percent": 93.40651169142895
+      }
+    }
+  },
+  "comparison_provenance": {
+    "H100_inference": "Actual warm40-step measurement on2026-10-30, previously collected; not rerun in this request",
+    "H100_training": "Actual completed400-epoch measurement collected in this request",
+    "domestic": "Actual1.0.10 measurements from2026-10-26, terminal checks completed2026-10-28; not rerun in this request",
+    "domestic_source_sha256": "b24bdc020c58204af4d727366ecfb5f3b9b83aa5faaf87b0321b675c41b4c14c",
+    "historical_H100": "Dated old H100 measurements and E2E estimates are retained in earlier reports; not used as current H100 baseline"
+  },
+  "evidence_workspace": "D:\\CodeXworkspace\\TempFile\\fengwu_h100_long_results_20261030_v1",
+  "checkpoint_binary_location": "host shared Ai4s; local archive contains complete SHA, CPU scan, metadata, not duplicate6.85GB checkpoint"
+}

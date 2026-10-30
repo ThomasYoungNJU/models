@@ -1,0 +1,39 @@
+{
+  "configured_epochs": 400,
+  "scheduler_epochs": 400,
+  "scheduler_t_initial": 2400,
+  "scheduler_state": {
+    "lgunet_all": {
+      "param_group_field": "lr",
+      "_initial_param_group_field": "initial_lr",
+      "base_values": [
+        0.0005
+      ],
+      "metric": null,
+      "t_in_epochs": true,
+      "noise_range_t": null,
+      "noise_pct": 0.67,
+      "noise_type": "normal",
+      "noise_std": 1.0,
+      "noise_seed": 42,
+      "t_initial": 2400,
+      "lr_min": 0.0,
+      "cycle_mul": 1.0,
+      "cycle_decay": 0.1,
+      "cycle_limit": 1,
+      "warmup_t": 0,
+      "warmup_lr_init": 1e-08,
+      "warmup_prefix": false,
+      "k_decay": 1.0,
+      "warmup_steps": [
+        1
+      ]
+    }
+  },
+  "metric_best": -5.188859939575195,
+  "minimum_recorded_val_loss": -5.18886,
+  "metric_best_matches_loss": true,
+  "AMP": false,
+  "resume": false,
+  "data_refresh_epochs": 200
+}

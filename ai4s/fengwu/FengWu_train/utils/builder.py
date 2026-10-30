@@ -16,7 +16,7 @@ class ConfigBuilder(object):
         self.trainer_params = params.get('trainer', {})
 
         self.logger = params.get('logger', None)
-
+    
     def get_model(self, model_params = None):
         from models.MTS2d_model import MTS2d_model
         from models.MTS2d_finetune import MTS2d_finetune
@@ -34,9 +34,9 @@ class ConfigBuilder(object):
         else:
             raise NotImplementedError('Invalid model type.')
         return model
+    
 
-
-
+    
     def get_dataset(self, dataset_params = None, split = 'train'):
         if dataset_params is None:
             dataset_params = self.dataset_params
@@ -56,7 +56,7 @@ class ConfigBuilder(object):
         else:
             raise AttributeError('Invalid dataset format.')
         return dataset
-
+    
     def get_sampler(self, dataset, split = 'train', drop_last=False):
         if split == 'train':
             shuffle = True
@@ -72,7 +72,7 @@ class ConfigBuilder(object):
         sampler = Distributed_replay_Sampler(dataset, rank=rank, shuffle=shuffle, num_replicas=num_gpus, seed=0, drop_last=drop_last)
 
         return sampler
-
+   
 
     def get_dataloader(self, dataset_params = None, split = 'train', batch_size = None, dataloader_params = None):
         from torch.utils.data import DataLoader
@@ -109,21 +109,21 @@ class ConfigBuilder(object):
 def get_optimizer(model, optimizer_params = None, resume = False, resume_lr = None):
     """
     Get the optimizer from configuration.
-
+    
     Parameters
     ----------
-
+    
     model: a torch.nn.Module object, the model.
-
+    
     optimizer_params: dict, optional, default: None. If optimizer_params is provided, then use the parameters specified in the optimizer_params to build the optimizer. Otherwise, the optimizer parameters in the self.params will be used to build the optimizer;
-
+    
     resume: bool, optional, default: False, whether to resume training from an existing checkpoint;
 
     resume_lr: float, optional, default: None, the resume learning rate.
-
+    
     Returns
     -------
-
+    
     An optimizer for the given model.
     """
     from torch.optim import AdamW
@@ -148,7 +148,7 @@ def get_optimizer(model, optimizer_params = None, resume = False, resume_lr = No
                             break
                 if default_param == False:
                     optimizer_dict["default"].append(param)
-
+        
         parameters_to_optimize = []
         parameters_to_optimize.append({'params': optimizer_dict['default']})
         for key in optimizer_dict.keys():
@@ -184,18 +184,18 @@ def get_optimizer(model, optimizer_params = None, resume = False, resume_lr = No
 def get_lr_scheduler(optimizer, lr_scheduler_params = None):
     """
     Get the learning rate scheduler from configuration.
-
+    
     Parameters
     ----------
-
+    
     optimizer: an optimizer;
-
+    
     lr_scheduler_params: dict, optional, default: None. If lr_scheduler_params is provided, then use the parameters specified in the lr_scheduler_params to build the learning rate scheduler. Otherwise, the learning rate scheduler parameters in the self.params will be used to build the learning rate scheduler;
 
     resume: bool, optional, default: False, whether to resume training from an existing checkpoint;
 
     resume_epoch: int, optional, default: None, the epoch of the checkpoint.
-
+    
     Returns
     -------
 

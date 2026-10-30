@@ -12,16 +12,16 @@ class SD_attn(nn.Module):
         self.num_heads = num_heads
         head_dim = dim // num_heads
         self.scale = torch.tensor(head_dim ** -0.5)
-
+        
         self.dilated_size = dilated_size[-len(window_size):]
         self.window_size = window_size
         self.shift_size = shift_size
         self.total_window_size = [window_size[i] * dilated_size[i] for i in range(len(window_size))]
-
+        
 
 
         self.rope_quad = rope2(self.window_size, head_dim)
-
+       
         self.qkv = nn.Linear(dim, dim * 3, bias=qkv_bias)
         self.attn_drop = nn.Dropout(attn_drop)
         self.proj = nn.Linear(dim, dim)
@@ -34,7 +34,7 @@ class SD_attn(nn.Module):
 
     def create_mask(self, x):
 
-
+  
         _, H, W, _ = x.shape
         img_mask = torch.zeros((1, H, W, 1), device=x.device)  # [1, Hp, Wp, 1]
         h_slices = (slice(0, -self.window_size[0]),
@@ -49,21 +49,21 @@ class SD_attn(nn.Module):
                 img_mask[:, h, w, :] = cnt
                 cnt += 1
 
-        mask_windows = window_partition(img_mask, self.total_window_size)
+        mask_windows = window_partition(img_mask, self.total_window_size)  
         mask_windows = mask_windows.reshape(-1, *self.total_window_size, 1)
         B_ = mask_windows.shape[0]
 
-        mask_windows = window_partition(mask_windows, self.dilated_size).reshape(B_, -1,
+        mask_windows = window_partition(mask_windows, self.dilated_size).reshape(B_, -1, 
                                     self.dilated_size[0]*self.dilated_size[1], 1).permute(
                                     0, 2, 1, 3).reshape(B_*self.dilated_size[0]*self.dilated_size[1], -1)
 
-
-        attn_mask = mask_windows.unsqueeze(1) - mask_windows.unsqueeze(2)
+            
+        attn_mask = mask_windows.unsqueeze(1) - mask_windows.unsqueeze(2)  
         # [nW, Mh*Mw, Mh*Mw]
         attn_mask = attn_mask.masked_fill(attn_mask != 0, -torch.inf).masked_fill(attn_mask == 0, float(0.0))
         return attn_mask
 
-
+    
     def forward(self, x):
 
         T=1
@@ -86,10 +86,10 @@ class SD_attn(nn.Module):
 
 
 
-        x_windows = window_partition(shifted_x, self.total_window_size)
+        x_windows = window_partition(shifted_x, self.total_window_size)  
         x_windows = x_windows.reshape(-1, *self.total_window_size, C)
         B = x_windows.shape[0]
-        x_windows = window_partition(x_windows, self.dilated_size).reshape(B, -1,
+        x_windows = window_partition(x_windows, self.dilated_size).reshape(B, -1, 
                                     self.dilated_size[0]*self.dilated_size[1], C).permute(
                                     0, 2, 1, 3).reshape(B*self.dilated_size[0]*self.dilated_size[1], -1, C)
         B_, N, C = x_windows.shape
@@ -97,7 +97,7 @@ class SD_attn(nn.Module):
 
         qkv = self.qkv(x_windows).reshape(B_, N, 3, self.num_heads, C // self.num_heads).permute(2, 0, 3, 1, 4)
 
-        q, k, v = qkv.unbind(0)
+        q, k, v = qkv.unbind(0) 
 
         q = self.position_enc(q.reshape(-1, *self.window_size, C // self.num_heads)).reshape(B_, self.num_heads, -1, C // self.num_heads)
         k = self.position_enc(k.reshape(-1, *self.window_size, C // self.num_heads)).reshape(B_, self.num_heads, -1, C // self.num_heads)
@@ -108,7 +108,7 @@ class SD_attn(nn.Module):
 
 
         if mask is not None:
-            nW = mask.shape[0]
+            nW = mask.shape[0] 
 
             attn = attn.view(B_ // nW, nW, self.num_heads, N, N) + mask.unsqueeze(1).unsqueeze(0)
             attn = attn.view(-1, self.num_heads, N, N)
@@ -131,7 +131,7 @@ class SD_attn(nn.Module):
             attn_windows = attn_windows.reshape(B, -1, N, C).permute(0, 2, 1, 3).reshape(
                                             -1, self.dilated_size[0]*self.dilated_size[1], C)
             attn_windows = window_reverse(attn_windows, self.dilated_size, 1, *self.total_window_size)
-
+            
         shifted_x = window_reverse(attn_windows, self.total_window_size, T, H, W)
 
         if self.shift_size[0] > 0:

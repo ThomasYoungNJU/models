@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# 甲方提供的参考参数。当前FengWu单卡训推不source本文件。
+# 如以后启用多卡/多机，先核验所用容器中的网卡与HCA名称。
+export NCCL_SOCKET_IFNAME=eth0
+export GLOO_SOCKET_IFNAME=eth0
+export NCCL_IB_DISABLE=0
+export NCCL_IB_HCA=mlx5_101,mlx5_102,mlx5_103,mlx5_104,mlx5_105,mlx5_106,mlx5_107,mlx5_108
+export NCCL_IB_GID_INDEX=0
+export FLAGCX_SOCKET_IFNAME=eth0
+export FLAGCX_IB_DISABLE=0
+export FLAGCX_IB_HCA=mlx5_101,mlx5_102,mlx5_103,mlx5_104,mlx5_105,mlx5_106,mlx5_107,mlx5_108
+export FLAGCX_IB_GID_INDEX=0

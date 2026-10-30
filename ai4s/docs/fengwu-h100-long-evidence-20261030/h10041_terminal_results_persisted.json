@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "status": "completed_passed",
+    "tag": "h10041_long_20261030_v1",
+    "finished_utc": "2026-10-30T03:40:43.442772+00:00",
+    "epochs": 400,
+    "training_measurement": {
+      "compute_s": 3379.034780059813,
+      "end_to_end_s": 3454.920678721,
+      "program_total_s": 3454.2632680935785,
+      "effective_TFLOP": 169416.0,
+      "peak_TFLOPS": 494.5,
+      "compute_MFU_percent": 10.139008000010673,
+      "end_to_end_MFU_percent": 9.916308897726621
+    },
+    "loss_relative_percent": {
+      "train_loss": 0.7529246012260925,
+      "val_loss": 0.9910782615977234
+    },
+    "checkpoint_sha256": "1464a82367c987c13a1bff30331a969c834445abc70e9506aaa60dbcb064c3db",
+    "results_file": "/public-mixed/yanglei/Ai4s/deploy/submissions/h10041_long_20261030_v1/completed_results.json"
+  },
+  "remote_report": "/public-mixed/yanglei/Ai4s/README_H100_LONG_COMPLETED_20261030.md",
+  "model_or_original_outputs_modified": false
+}

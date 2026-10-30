@@ -1,0 +1,11 @@
+输入文件: D:\CodeXworkspace\TempFile\fengwu_h100_long_results_20261030_v1\evidence\run\training_loss.jsonl
+基线文件: D:\CodeXworkspace\Download\FengWu_inference_last_20261014\training_loss.jsonl
+阈值: 5.00%
+评估 step 数: 400 (输入 steps=400, 基线 steps=400, step 范围 1-400)
+
+对比基线 loss:
+  平均 loss: candidate=-4.12055421, baseline=-4.10675929
+  平均相对误差: 0.752925%  通过
+  最大逐 step 相对误差: 4.490427% @ step 79
+
+详细诊断: D:\CodeXworkspace\TempFile\fengwu_h100_long_results_20261030_v1\loss_diagnostics\train_loss\training_loss_diagnostic_20261030_135235.txt

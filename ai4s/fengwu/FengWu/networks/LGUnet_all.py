@@ -7,6 +7,7 @@ from einops import rearrange
 from timm.models.layers import trunc_normal_
 # from fairscale.nn.checkpoint.checkpoint_activations import checkpoint_wrapper
 from utils.utils import Mlp
+from torchvision import utils as vutils
 
 
 
@@ -106,7 +107,7 @@ class PatchExpand(nn.Module):
 class BasicLayer(nn.Module):
     def __init__(self, dim, input_resolution, depth, num_heads, window_size,
                  mlp_ratio=4., qkv_bias=True, qk_scale=None, drop=0., attn_drop=0.,
-                 drop_path=0., norm_layer=nn.LayerNorm, downsample=None,
+                 drop_path=0., norm_layer=nn.LayerNorm, downsample=None, 
                  use_checkpoint=False, pre_norm=True, attn_type="windowattn"):
 
         super().__init__()
@@ -154,7 +155,7 @@ class BasicLayer(nn.Module):
 class BasicLayer_up(nn.Module):
     def __init__(self, dim, depth, num_heads, window_size,
                  mlp_ratio=4., qkv_bias=True, qk_scale=None, drop=0., attn_drop=0.,
-                 drop_path=0., norm_layer=nn.LayerNorm, upsample=None,
+                 drop_path=0., norm_layer=nn.LayerNorm, upsample=None, 
                  use_checkpoint=False, pre_norm=True, attn_type="windowattn"):
 
         super().__init__()
@@ -198,7 +199,7 @@ class BasicLayer_up(nn.Module):
 
 
 class Transformer_Encoder(nn.Module):
-    def __init__(self, img_size=224, patch_size=2,  stride=[2, 2], in_chans=3,
+    def __init__(self, img_size=224, patch_size=2,  stride=[2, 2], in_chans=3, 
                  embed_dim=96, depths=[2, 2, 2], num_heads=[3, 6, 12],
                  window_size=2, mlp_ratio=4., qkv_bias=True, qk_scale=None,
                  drop_rate=0., attn_drop_rate=0., drop_path_rate=0.1,
@@ -253,7 +254,7 @@ class Transformer_Encoder(nn.Module):
                                attn_type=attn_type
                                )
             self.layers.append(layer)
-        self.norm = norm_layer(self.num_features)
+        self.norm = norm_layer(self.num_features)        
         self.apply(self._init_weights)
 
     def _init_weights(self, m):
@@ -276,9 +277,9 @@ class Transformer_Encoder(nn.Module):
             x_downsample.append(x)
 
         x = self.norm(x)  # B H, W C
-
+  
         return x, x_downsample
-
+    
 class Transformer_Decoder(nn.Module):
     def __init__(self, img_size=224, patch_size=4, in_chans=3, num_classes=1000,
                  embed_dim=96, depths=[2, 2, 2, 2], depths_decoder=[1, 2, 2, 2], num_heads=[3, 6, 12, 24],
@@ -325,7 +326,7 @@ class Transformer_Decoder(nn.Module):
             self.layers_up.append(layer_up)
             self.concat_back_dim.append(concat_linear)
 
-        self.norm_up= norm_layer(self.embed_dim)
+        self.norm_up= norm_layer(self.embed_dim)      
         self.apply(self._init_weights)
 
     def _init_weights(self, m):
@@ -341,7 +342,7 @@ class Transformer_Decoder(nn.Module):
             x = layer_up(x)
 
         x = self.norm_up(x)  # B L C
-
+  
         return x
 
 
@@ -349,9 +350,9 @@ class Transformer_Decoder(nn.Module):
 
 
 class Layer(nn.Module):
-    def __init__(self, dim, depth, window_size,
-                num_heads=1, mlp_ratio=4., qkv_bias=True,
-                drop=0., attn_drop=0., drop_path=0.,
+    def __init__(self, dim, depth, window_size, 
+                num_heads=1, mlp_ratio=4., qkv_bias=True, 
+                drop=0., attn_drop=0., drop_path=0., 
                 norm_layer=nn.LayerNorm, layer_type="convnet_block",
                 use_checkpoint=False, pre_norm=True, attn_type="windowattn") -> None:
         super().__init__()
@@ -402,8 +403,6 @@ class Layer(nn.Module):
     def forward(self, x):
         for i, blk in enumerate(self.blocks):
             if self.layer_type == "window_block" and self.save_attn:
-                from torchvision import utils as vutils
-
                 x, save_attn = blk(x)
 
                 for j in range(save_attn[0].shape[1]):
@@ -411,18 +410,18 @@ class Layer(nn.Module):
 
             else:
                 x = blk(x)
-
+    
         return x
 
 class Enc_net(nn.Module):
     def __init__(self, img_size=[32, 64], patch_size=[2,2], stride=[2, 2], inchans_list=[6, 13, 13, 13, 13, 13, 4, 13, 13, 13, 13, 13], embed_dim=96, lgnet_embed=768, depths=[2,2,2],
                  num_heads=[3,6,12], window_size=[6, 12], mlp_ratio=4, qkv_bias=True, drop_rate=0.,
-                 attn_drop_rate=0., drop_path_rate=0., norm_layer=partial(nn.LayerNorm, eps=1e-6),
+                 attn_drop_rate=0., drop_path_rate=0., norm_layer=partial(nn.LayerNorm, eps=1e-6), 
                  patch_norm=False,use_checkpoint=False, channel_num=37, inp_length=1, use_mlp=False, pre_norm=True, attn_type="windowattn"):
         super().__init__()
         self.inchans_list = inchans_list
         self.inp_length = inp_length
-
+        
         self.enc_list = nn.ModuleList()
         for i in range(len(self.inchans_list)//inp_length):
             if inp_length == 1:
@@ -438,7 +437,7 @@ class Enc_net(nn.Module):
                                                      use_checkpoint=use_checkpoint, pre_norm=pre_norm, attn_type=attn_type))
 
         self.proj = nn.Linear(embed_dim*len(self.inchans_list)//inp_length*2**(len(depths)-1), lgnet_embed)
-
+    
     def forward(self, x):
         data_split = torch.split(x, self.inchans_list, dim=1)
         last_data_list = []
@@ -451,14 +450,14 @@ class Enc_net(nn.Module):
             data, data_downsample_list = self.enc_list[i](data)
             last_data_list.append(data)
             outdata_list.append(data_downsample_list)
-
+        
         out_data = self.proj(torch.cat(last_data_list, dim=-1))
         return out_data, outdata_list
 
 class Dec_net(nn.Module):
     def __init__(self, img_size=[32, 64], patch_size=[2,2], stride=[2,2], outchans_list=[8, 26, 26, 26, 26, 26], channel_num=37, embed_dim=96, lgnet_embed=768, depths=[2,2,2],
                  num_heads=[3,6,12], window_size=[6, 12], mlp_ratio=4, qkv_bias=True, drop_rate=0.,
-                 attn_drop_rate=0., drop_path_rate=0., norm_layer=partial(nn.LayerNorm, eps=1e-6),
+                 attn_drop_rate=0., drop_path_rate=0., norm_layer=partial(nn.LayerNorm, eps=1e-6), 
                  patch_norm=False,use_checkpoint=False, use_mlp=False, pre_norm=True, attn_type="windowattn"):
         super().__init__()
         self.img_size = img_size
@@ -482,7 +481,7 @@ class Dec_net(nn.Module):
 
         self.proj = nn.Linear(lgnet_embed, embed_dim*2**(len(self.depths)-1)*len(self.outchans_list))
 
-
+    
     def forward(self, x, downsample_list):
         data_proj = self.proj(x)
         data_split = torch.split(data_proj, self.embed_dim*2**(len(self.depths)-1), dim=-1)
@@ -494,7 +493,7 @@ class Dec_net(nn.Module):
 
             out_data_mean_list.append(out_data[:, :out_data.shape[1]//2])
             out_data_std_list.append(out_data[:, out_data.shape[1]//2:])
-
+        
 
         out_data_mean = torch.cat(out_data_mean_list, dim=1)
         out_data_std = torch.cat(out_data_std_list, dim=1)
@@ -511,7 +510,7 @@ class LG_net(nn.Module):
                  window_size=(2, 4, 8), mlp_ratio=4., qkv_bias=True,
                  drop_rate=0., attn_drop_rate=0., drop_path_rate=0.1,
                  norm_layer=partial(nn.LayerNorm, eps=1e-6), patch_norm=False,
-                 use_checkpoint=False, pre_norm=True, attn_type="windowattn",
+                 use_checkpoint=False, pre_norm=True, attn_type="windowattn", 
                  use_globalattn=True):
         super().__init__()
 
@@ -586,27 +585,27 @@ class LG_net(nn.Module):
 
 
 class LGUnet_all(nn.Module):
-    def __init__(self, img_size=[721, 1440], patch_size=[3, 2], stride=[2,2], in_chans=138, out_chans=138,
-                 enc_depths=[2,2, 2], enc_heads=[3,6, 6], lg_depths=[4,4,4], lg_heads=[6,6,6], inchans_list=[4, 13, 13, 13, 13, 13, 4, 13, 13, 13, 13, 13],
-                 outchans_list=[8, 26, 26, 26, 26, 26], enc_dim=96, embed_dim=1152, window_size=[6, 12], Weather_T=1,
-                 drop_rate=0., attn_drop_rate=0., drop_path=0., use_checkpoint=False, channel_num=37,
+    def __init__(self, img_size=[721, 1440], patch_size=[3, 2], stride=[2,2], in_chans=138, out_chans=138, 
+                 enc_depths=[2,2, 2], enc_heads=[3,6, 6], lg_depths=[4,4,4], lg_heads=[6,6,6], inchans_list=[4, 13, 13, 13, 13, 13, 4, 13, 13, 13, 13, 13], 
+                 outchans_list=[8, 26, 26, 26, 26, 26], enc_dim=96, embed_dim=1152, window_size=[6, 12], Weather_T=1, 
+                 drop_rate=0., attn_drop_rate=0., drop_path=0., use_checkpoint=False, channel_num=37, 
                  inp_length=2, use_mlp=False, pre_norm=True, attn_type="windowattn", use_globalattn=True) -> None:
         super().__init__()
         self.enc = Enc_net(img_size=img_size, patch_size=patch_size, stride=stride, inchans_list=inchans_list, embed_dim=enc_dim, lgnet_embed=embed_dim, depths=enc_depths,
                             num_heads=enc_heads, window_size=window_size, mlp_ratio=4, qkv_bias=True, drop_rate=drop_rate,
-                            attn_drop_rate=attn_drop_rate, drop_path_rate=drop_path, use_checkpoint=use_checkpoint,
+                            attn_drop_rate=attn_drop_rate, drop_path_rate=drop_path, use_checkpoint=use_checkpoint, 
                             channel_num=channel_num, inp_length=inp_length, use_mlp=use_mlp, pre_norm=pre_norm, attn_type=attn_type)
         lg_patch_size = [stride[i] * 2** (len(enc_depths)-1) for i in range(len(stride))]
         self.net = LG_net(img_size=img_size, patch_size=lg_patch_size, \
                                         embed_dim=embed_dim, depths=lg_depths, num_heads=lg_heads, \
-                                        window_size=window_size, drop_rate=drop_rate, attn_drop_rate=attn_drop_rate,
-                                        drop_path_rate=drop_path, use_checkpoint=use_checkpoint, pre_norm=pre_norm,
+                                        window_size=window_size, drop_rate=drop_rate, attn_drop_rate=attn_drop_rate, 
+                                        drop_path_rate=drop_path, use_checkpoint=use_checkpoint, pre_norm=pre_norm, 
                                         attn_type=attn_type, use_globalattn=use_globalattn)
-        self.dec = Dec_net(img_size=img_size, patch_size=patch_size, stride=stride, outchans_list=outchans_list,
+        self.dec = Dec_net(img_size=img_size, patch_size=patch_size, stride=stride, outchans_list=outchans_list, 
                             channel_num=channel_num*2, embed_dim=enc_dim, lgnet_embed=embed_dim, depths=enc_depths,
                             num_heads=enc_heads, window_size=window_size, mlp_ratio=4, qkv_bias=True, drop_rate=drop_rate,
-                            attn_drop_rate=attn_drop_rate, drop_path_rate=drop_path, use_checkpoint=use_checkpoint,
-                            use_mlp=use_mlp, pre_norm=pre_norm, attn_type=attn_type)
+                            attn_drop_rate=attn_drop_rate, drop_path_rate=drop_path, use_checkpoint=use_checkpoint, 
+                            use_mlp=use_mlp, pre_norm=pre_norm, attn_type=attn_type) 
 
         self.apply(self._init_weights)
 

@@ -1,0 +1,18 @@
+{
+  "host": "p-ef-ch-su03-gpu45-h1-aq-2f-2-cm-265-1-8u-1-152",
+  "Ai4s": "/public-mixed/yanglei/Ai4s",
+  "version": "1.0.10",
+  "controlled_files": 378,
+  "manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "archive_sha256": "965efd54eb8e1a1b689db9b4c496486ec2d1d409bedf6118221bf358490fc826",
+  "container": "yl-fengwu-h100-ai4s",
+  "image_id": "sha256:71f70ba9183bccdd17d633ae494507d7656be2392d4c9c5185a0f6a9afcb507a",
+  "scratch_host": "/root/yanglei/TempFile/fengwu_h100_ai4s_20261028_v1",
+  "created_utc": "2026-10-28T14:37:20.375883+00:00",
+  "container_create": {
+    "exit": 0,
+    "stdout": "323e862959c8f573c987e16687fac11756da839863a4704a8e71c4560bf9ab98",
+    "stderr": ""
+  },
+  "FlagGems": "off; no base package deployment"
+}

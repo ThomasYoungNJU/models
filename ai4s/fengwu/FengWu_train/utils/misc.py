@@ -273,7 +273,7 @@ def get_ip(ip_list):
         ip1,ip2,ip3,ip4 = ip_list.split('-')[-4:]
     ip_addr = "tcp://" + ".".join([ip1, ip2, ip3, ip4]) + ":"
     return ip_addr
-
+    
 
 
 def init_distributed_mode(args):
@@ -317,7 +317,7 @@ def DistributedParallel_Model(model, gpu_num):
             # model.model[key].to(device)
         ddp_sub_model = torch.nn.parallel.DistributedDataParallel(model.model, device_ids=[gpu_num])
         model.model = ddp_sub_model
-
+        
         # model.to(device)
         # model = torch.nn.parallel.DistributedDataParallel(model, device_ids=[gpu_num])
         # model_without_ddp = model.module

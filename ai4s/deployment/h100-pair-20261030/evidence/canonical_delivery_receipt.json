@@ -1,0 +1,17 @@
+{
+  "before": {
+    "HEAD": "bc7059bc87a4b86ff10b7227244af4135f64952d",
+    "branch": "FengwuInit",
+    "cached_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "after": {
+    "HEAD": "bc7059bc87a4b86ff10b7227244af4135f64952d",
+    "branch": "FengwuInit",
+    "cached_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_files_verified": 378,
+  "source_manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "report": "D:\\项目_国产气象AI大模型\\GitFengwu\\models\\ai4s\\docs\\fengwu-h100-pair-deployment-results-20261030.md",
+  "kit": "D:\\项目_国产气象AI大模型\\GitFengwu\\models\\ai4s\\deployment\\h100-pair-20261030",
+  "Git_HEAD_branch_index_unchanged": true
+}

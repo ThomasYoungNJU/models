@@ -16,6 +16,7 @@ import gc
 import math
 import statistics
 from utils.accelerator import get_accelerator
+from utils.compute_time import ComputeTotals
 
 
 _ACCELERATOR = get_accelerator()
@@ -57,6 +58,7 @@ class basemodel(nn.Module):
         self.params = params
         self.logger = logger
         self.timing_enabled = os.environ.get("FENGWU_TIMING", "0").lower() not in {"0", "false", "off", "no"}
+        self._compute_totals = ComputeTotals()
         self.save_best_param = self.params.get("save_best", "MSE")
         self.metric_best = None
         self.constants_len = self.params.get("constants_len", 0)
@@ -75,7 +77,7 @@ class basemodel(nn.Module):
 
         checkpoint_dir = self.extra_params.get("checkpoint_dir", "weatherbench:s3://weatherbench/checkpoint")
         self.save_checkpoint_dir = self.extra_params.get('save_checkpoint_dir', checkpoint_dir)
-
+    
         self.begin_epoch = 0
         self.metric_best = 1000
 
@@ -111,7 +113,7 @@ class basemodel(nn.Module):
                     self.model[key],
                     device_ids=_ACCELERATOR.ddp_device_ids(utils.get_localrank()),
                 )
-
+            
                 self.model[key] = parallel_model
 
             self.sub_model_name.append(key)
@@ -126,7 +128,7 @@ class basemodel(nn.Module):
         for key in self.sub_model_name:
             if key in optimizer:
                 self.optimizer[key] = get_optimizer(self.model[key], optimizer[key])
-
+           
             if key in lr_scheduler:
                 self.lr_scheduler_by_step[key] = lr_scheduler[key].get('by_step', False)
                 self.lr_scheduler[key] = get_lr_scheduler(self.optimizer[key], lr_scheduler[key])
@@ -203,7 +205,7 @@ class basemodel(nn.Module):
             mse_loss = torch.mean(torch.pow(mean - target, 2))
             total_loss = mse_loss
         total_loss += 0.01 * torch.mean(max_logvar) - 0.01 * torch.mean(min_logvar)
-
+    
 
         return torch.mean(total_loss)
 
@@ -222,7 +224,7 @@ class basemodel(nn.Module):
             self.optimizer[list(self.optimizer.keys())[0]].zero_grad()
         else:
             raise NotImplementedError('Invalid model type.')
-
+        
         return loss
 
 
@@ -270,12 +272,13 @@ class basemodel(nn.Module):
             for key in self.lr_scheduler:
                 if self.lr_scheduler_by_step[key]:
                     self.lr_scheduler[key].step(epoch*max_step+step)
-
+        
             # The iterator has already produced batch here, so this is data wait/load time.
             data_elapsed = time.perf_counter() - end_time
             data_time.update(data_elapsed)
 
             loss = self.train_one_step(batch, step)
+            self._compute_totals.add(getattr(self, 'last_compute_timing', None), 'train')
 
             metric_logger.update(**loss)
             step_total = time.perf_counter() - end_time
@@ -303,7 +306,7 @@ class basemodel(nn.Module):
                         timing.get("compute_host_total", 0.0), step_total,
                         timing.get("cuda_events_ready", False)))
                 self.logger.info(
-                    "[Timing][train step {}/{}][cuda event] preprocess_h2d={:.6f}s "
+                    "[Timing][train step {}/{}][accelerator event] preprocess_h2d={:.6f}s "
                     "zero_grad={:.6f}s forward={:.6f}s loss={:.6f}s backward={:.6f}s "
                     "optimizer={:.6f}s mode={}".format(
                         step + 1, max_step,
@@ -343,12 +346,12 @@ class basemodel(nn.Module):
         return metric_logger
 
 
-    def load_checkpoint(self, checkpoint_path, load_model=True, load_optimizer=True, load_scheduler=True,
+    def load_checkpoint(self, checkpoint_path, load_model=True, load_optimizer=True, load_scheduler=True, 
                         load_epoch=True, load_metric_best=True, resume=False, load_parameters=[], checkpoint_strict=None):
 
-
-
-
+        
+               
+    
         if os.path.exists(checkpoint_path):
             checkpoint_dict = torch.load(checkpoint_path, map_location=torch.device('cpu'))
 
@@ -418,7 +421,7 @@ class basemodel(nn.Module):
         self.logger.info("last epoch:{epoch}, metric best:{metric_best}".format(epoch=checkpoint_dict['epoch'], metric_best=checkpoint_dict['metric_best'] if 'metric_best' in checkpoint_dict else None))
 
 
-    def save_checkpoint(self, epoch, checkpoint_savedir, save_type='save_best'):
+    def save_checkpoint(self, epoch, checkpoint_savedir, save_type='save_best'): 
         checkpoint_savedir = Path(checkpoint_savedir)
 
         if utils.get_rank() == 0:
@@ -429,7 +432,7 @@ class basemodel(nn.Module):
 
 
         if utils.get_world_size() > 1 and utils.get_rank() == 0:
-
+    
             torch.save(
                 {
                 'epoch':            epoch+1,
@@ -442,7 +445,7 @@ class basemodel(nn.Module):
                 }, checkpoint_path
             )
         elif utils.get_world_size() == 1:
-
+      
             torch.save(
                 {
                 'epoch':            epoch+1,
@@ -487,7 +490,7 @@ class basemodel(nn.Module):
             data_std = data_std.squeeze(-1).squeeze(-1)
         self.datastd = data_std.to(self.device)
 
-
+        
         if utils.get_world_size() > 1:
             for key in self.model:
                 utils.check_ddp_consistency(self.model[key])
@@ -502,10 +505,15 @@ class basemodel(nn.Module):
         checkpoint_total = 0.0
         cleanup_total = 0.0
         self._train_step_timing_records = []
+        self._compute_totals = ComputeTotals()
         for epoch in range(self.begin_epoch, max_epoches):
             if train_data_loader is not None:
                 train_data_loader.sampler.set_epoch(epoch)
 
+
+            cache = getattr(train_data_loader, 'resident_cache', None)
+            if cache is not None:
+                cache.refresh(epoch)
 
             phase_start = time.perf_counter()
             train_metric_logger = self.train_one_epoch(train_data_loader, epoch, max_epoches)
@@ -537,11 +545,8 @@ class basemodel(nn.Module):
             loss_log_total += loss_log_elapsed
 
             phase_start = time.perf_counter()
-            if self.whether_save_checkpoint:
-                if self.save_best and self.whether_save_best(metric_logger):
-                    self.save_checkpoint(epoch, checkpoint_savedir, save_type='save_best')
-                if self.save_last and (epoch + 1) % 1 == 0:
-                    self.save_checkpoint(epoch, checkpoint_savedir, save_type='save_latest')
+            from fengwu_runtime.checkpoint_output import write_epoch_checkpoint
+            write_epoch_checkpoint(self, epoch, max_epoches, checkpoint_savedir, metric_logger)
             checkpoint_elapsed = time.perf_counter() - phase_start
             checkpoint_total += checkpoint_elapsed
 
@@ -567,7 +572,7 @@ class basemodel(nn.Module):
         trainer_elapsed = time.perf_counter() - trainer_start
         self.logger.info("Structured loss log saved to: {}".format(loss_log_path))
         self.logger.info(
-            "[Timing][trainer summary] train_compute={:.6f}s post_training={:.6f}s "
+            "[Timing][trainer summary][wall, not GPU compute] train_epoch_wall={:.6f}s post_training={:.6f}s "
             "loss_log_close={:.6f}s trainer_total={:.6f}s".format(
                 train_compute_total, post_training_total, loss_log_close_elapsed, trainer_elapsed))
 
@@ -641,7 +646,8 @@ class basemodel(nn.Module):
             "loss_log_close": loss_log_close_elapsed,
             "other": trainer_other,
             "trainer_total": trainer_elapsed,
-            "train_step_count": len(self._train_step_timing_records),
+            "train_step_count": self._compute_totals.phases.get('train', {}).get('steps', 0),
+            "compute_timing": self._compute_totals.result(),
         }
 
     @torch.no_grad()
@@ -666,8 +672,9 @@ class basemodel(nn.Module):
                 batch = None
 
             loss = self.test_one_step(batch)
+            self._compute_totals.add(getattr(self, 'last_validation_compute_timing', None), 'validation')
             metric_logger.update(**loss)
-
+        
         self.logger.info('  '.join(
                 [f'Epoch [{epoch + 1}](val stats)',
                  "{meters}"]).format(

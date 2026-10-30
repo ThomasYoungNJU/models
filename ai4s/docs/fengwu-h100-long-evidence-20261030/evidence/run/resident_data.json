@@ -1,0 +1,39 @@
+{
+  "mode": "periodic_device_resident",
+  "refresh_epochs": 200,
+  "configured_device_budget_gib": 8.0,
+  "expected_device_bytes": 5157976320,
+  "unique_frames": 8,
+  "unique_pairs": 6,
+  "samples": {
+    "train": 6,
+    "test": 2
+  },
+  "refresh_events": [
+    {
+      "epoch": 1,
+      "unique_frames": 8,
+      "device_bytes_uploaded": 5157976320,
+      "read_normalize_s": 1.7362024765461683,
+      "cpu_pack_s": 0.4095709202811122,
+      "h2d_completed_s": 0.6258203918114305,
+      "total_s": 2.771593788638711,
+      "memory_reserved_bytes": 7501512704,
+      "max_memory_allocated_bytes": 7470223360
+    },
+    {
+      "epoch": 201,
+      "unique_frames": 8,
+      "device_bytes_uploaded": 5157976320,
+      "read_normalize_s": 1.7442806009203196,
+      "cpu_pack_s": 0.41197921987622976,
+      "h2d_completed_s": 0.6203569872304797,
+      "total_s": 2.776616808027029,
+      "memory_reserved_bytes": 51237617664,
+      "max_memory_allocated_bytes": 45845080064
+    }
+  ],
+  "cpu_preprocessing": "original Dataset.get_data then CPU torch.cat/float",
+  "shuffle": "original sampler and batch_sampler; per-iterator CPU base seed preserved",
+  "timing": "refresh included in full E2E; outside pure compute windows"
+}

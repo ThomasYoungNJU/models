@@ -1,0 +1,54 @@
+{
+  "gpu_pure_compute": {
+    "state": "segmented_complete",
+    "gpu_pure_compute_s": 7.477353800088167,
+    "accelerator_compute_s": 7.477353800088167,
+    "pure_compute_total_s": 7.477353800088167,
+    "CPU_math_s": 0.0,
+    "CPU_math_in_primary": false,
+    "steps": 40,
+    "method": "existing_synchronized_compute_wall_segments",
+    "effective_TFLOP": 651.5999999999999,
+    "scope": "all autoregressive steps; model+cat+device denormalization; excludes D2H/output, initialization, concatenate and NC writing",
+    "timing_contract": "user_compute_v3",
+    "note": "Original accelerator compute accumulator, after mandatory untimed warmup; Ascend adds CPU mathematical denormalization to the primary value."
+  },
+  "timing_contract": "user_compute_v3",
+  "end_to_end_s": 8.003136704675853,
+  "end_to_end_scope": "autoregressive loop including compute, transfers, CPU denormalization; excludes initialization/NC",
+  "CPU_compute_s": 0.0,
+  "output_transfer": {
+    "state": "enabled",
+    "mode": "preallocated_pinned_host_output",
+    "pinned_slots": 40,
+    "pinned_bytes": 22924339200,
+    "preparation_s": 18.05937209073454,
+    "allocation_scope": "untimed warmup before formal inference loop",
+    "formal_copies": 40,
+    "full_tensor_warmup_bitwise_equal": true,
+    "actual_copy_and_completion_inside_loop": true,
+    "reuse_only_before_original_independent_host_denormalization": false
+  },
+  "program_total_s": 142.58615239150822,
+  "workload": "infer",
+  "completed": true,
+  "final_summary_lines": [
+    "==============================================================================",
+    "FengWu 推理结束：最终计时摘要 [完成]",
+    "【主指标】GPU上纯计算时间：7.477354 秒",
+    "  统计范围：空跑之后正式40步；不含空跑、D2H和写盘。",
+    "  accelerator compute：7.477354 秒；CPU反归一化：0.000000 秒",
+    "【次指标】端到端时间：8.003137 秒；Inference loop total：正式40步，不含空跑/初始化/NC写盘",
+    "程序总墙钟（Python入口至最终计时点）：142.586152 秒",
+    "  计算MFU：17.622473%；固定计算量 651.600000 TFLOP；峰值分母 494.500000 TFLOPS。",
+    "=============================================================================="
+  ],
+  "accounting": {
+    "platform": "nvidia",
+    "effective_TFLOP": 651.5999999999999,
+    "peak_TFLOPS": 494.5,
+    "peak_source": "explicit_FENGWU_PEAK_TFLOPS",
+    "MFU_percent": 17.622472819676258,
+    "scope": "same selected compute window and fixed H100 comparison work; not a wall-clock speed ratio"
+  }
+}

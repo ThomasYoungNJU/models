@@ -1,144 +1,46 @@
-# Platform environments and FlagGems policy
+# 平台环境与部署入口
 
-The versions below are reference environments used for acceptance, not package
-pins. A vendor framework must match the installed accelerator driver/toolkit.
+所有平台使用1.0.10同一完整源码。下表为此前环境，不能替代本版重新部署的设备验收。
+不要用通用CUDA Torch覆盖国产Torch/SDK。
 
-| Platform | Verified accelerator | Reference Python / PyTorch | Device selection | FlagGems |
-|---|---|---|---|---|
-| NVIDIA | H100 80 GB | Python 3.12 / PyTorch 2.10 NVIDIA build | `CUDA_VISIBLE_DEVICES` | disabled in `auto` |
-| Huawei | Ascend 910C, one Chip / 64 GB | Python 3.11 / PyTorch 2.8 + torch_npu 2.8 | `ASCEND_RT_VISIBLE_DEVICES` | 5.3.0rc2 |
-| Hygon | BW1000 64 GB | Python 3.10 / PyTorch 2.10 DTK build | `HIP_VISIBLE_DEVICES` | 5.0.2 |
-| MetaX | C550 64 GB | Python 3.12 / PyTorch 2.8 MetaX build | `CUDA_VISIBLE_DEVICES` | 5.0.2 |
-| Moore Threads | MTT S5000 80 GB | Python 3.10 / PyTorch 2.5 + torch_musa 2.5 | `MUSA_VISIBLE_DEVICES` | 5.0.2 |
-| T-Head | PPU-ZW810E 96 GB | Python 3.12 / PyTorch 2.10 HGGC build | `CUDA_VISIBLE_DEVICES` | 5.0.2 |
+| 平台/可移植参数 | 历史Python / Torch | Triton / FG基础 | 接口 |
+|---|---|---|---|
+| H100 / `nvidia` | 历史2.10.0a0+b558c986e8.nv25.11（适配器严格限定），现场须回读 | 原生Torch/Inductor，FG off | `torch.cuda` |
+| 华为910C / `ascend` | 3.11.14 / 2.8.0+cpu、torch_npu2.8.0.post2 | 原triton_ascend / FG5.3.0rc2 | `torch.npu`、单Chip |
+| 沐曦C550 / `metax` | 3.12.11 / 2.8.0+metax3.3.0.2 | 3.1.0 / FG5.0.2 | MACA CUDA兼容，`/opt/conda/bin/python3` |
+| 摩尔S5000 / `mthreads` | 3.10.12 / 2.5.0、torch_musa2.5.0+40465d1 | 3.1.0 / FG5.0.2 | `torch.musa`，既有容器固定物理7 |
+| 平头哥810E / `thead` | 3.12.3 / 2.10.0 | 3.5.0+gitcc5446cf / FG5.0.2 | CUDA Bridge、PPU-ZW810E |
+| 海光BW1101/gfx938 / `hcu` | 3.10.12 / 2.10.0+das.opt1.dtk2604.20260325.g6b060a | 3.6.0+gitc73250c4.staging / FG5.0.2 | HIP/DTK，CUDA兼容API |
 
-The T-Head acceptance target is PPU-ZW810E through its PyTorch CUDA-compatible
-bridge. Both training and inference were exercised. It is not the inference-only
-HanGuang 800/ONNX path described by older platform documentation.
+环境版本名不足以准入；FG整集合SHA、模型/helper源、设备架构、FP32策略及排除表都须匹配。
+`fengwu_gems/catalog.json`锁定五套基础源，不包含完整厂商FG或任意upstream安装器。
+旧BW1000编译策略按原gfx936条件保留，不套为gfx938资格。
 
-## Framework setup
+## 容器内可移植入口
 
-1. Install or enter the vendor-provided framework image/environment.
-2. Verify the accelerator with the vendor management tool.
-3. Verify the matching PyTorch extension (`torch_npu` or `torch_musa` where
-   applicable).
-4. Install `requirements.txt` without replacing the vendor torch/torchvision.
-5. Install the vendor-compatible FlagGems distribution when required.
+使用`bash scripts/train.sh --platform <参数> --device <可见设备>`和
+`bash scripts/infer.sh --platform <参数> --device <可见设备> --model-dir <资产> --output-dir <新目录>`。
+H100参数是`nvidia`；`h100`用于历史默认项/项目比较标识。
+设备参数须符合容器创建时绑定，不越过固定可见性。
 
-Hygon environments must load the DTK environment before Python. In the verified
-image this was:
+可移植入口不套用宿主`apply_defaults`全部策略。国产训练显式设置
+`FENGWU_DATA_REFRESH_EPOCHS=200`复现驻留方案；H100默认0。
+磁盘checkpoint默认`last`，`legacy`用于明确原版对照。
 
-```bash
-source /opt/dtk-26.04-DCC2602-0317/env.sh
-```
+## 既有国产宿主入口
 
-When `/opt/dtk` exists, the runtime normalizes `ROCM_PATH=/opt/dtk` before
-importing FlagGems so the expected compiler is selected.
+两处`applepen.sh <物理号>`调用统一`site_launch.py`，支持已知五国产个人容器。
+默认后台、FG/合格项目优化on、训练400轮、推理40步、N=200、独立日志/输出。
+容器未知/有歧义时报错，停止的容器不会自动启动；不搜索或抢占设备。
+H100尚无此Docker适配，使用上面的同源可移植入口，后续独立验收宿主适配。
 
-MetaX environments may require the vendor Python explicitly, for example
-`/opt/conda/bin/python3`. Use `--python` for inference or place that Python first
-on `PATH` for training.
+`site_adapter.py`配合外部`.fengwu_unified/sites.json`保留原宿主路径与简单命令。
+容器、挂载、设备绑定以实际回读为准。摩尔固定7、Ascend特权/非特权逻辑号不同、
+海光用`HIP_VISIBLE_DEVICES`；此前海光6卡数值异常排除不因本版整理解除。
 
-Ascend runs default to:
+可用`FENGWU_CONTAINER`指定已知个人容器、`FENGWU_DRY_RUN=1`打印命令、
+`FENGWU_BACKGROUND=0`前台运行。编译socket/cache留在个人容器目录，不清理共享`/tmp`或放CPFS。
 
-```bash
-PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
-```
-
-This avoids an address-out-of-range failure observed during activation-
-checkpoint recomputation in the accepted 910C FlagGems environment.
-
-## FlagGems exclusions and startup verification
-
-Exclusions are **FlagGems implementation function names**, not necessarily ATen
-API names (`mean_dim`, not `mean.dim`; `softmax`, not `_softmax`).
-Edit `utils/flaggems_runtime.py` in the corresponding training/inference tree.
-`FENGWU_FLAGGEMS_UNUSED` appends entries. Unknown environment-supplied names fail
-fast; names absent from the installed build are reported explicitly.
-
-| Platform | Training exclusions | Inference exclusions |
-|---|---|---|
-| Huawei Ascend | `conv2d`, `layer_norm_backward`, `slice_backward` | `conv2d`, `add` |
-| Hygon | `conv2d`, `layer_norm_backward`, `cat`, `stack`, `slice_backward` | `cat` |
-| MetaX | `conv2d`, `layer_norm_backward`, `slice_backward` | none |
-| T-Head | `conv2d`, `layer_norm_backward`, `slice_backward` | none |
-| Moore Threads | `conv2d`, `layer_norm_backward`, `slice_backward`, `mm` | `addmm`, `mm` |
-
-These are current project policies, not a claim that all upstream versions fail
-for every excluded operator. The five lists were checked against the actual
-deployment source and recent run logs on **2026-10-08**, not inferred from older
-profiling exclusions. They list explicit project exclusions only, not backend
-registration filters. MetaX enables after model/DataLoader construction.
-Domestic-platform launchers require FlagGems by default. Import failure, vendor
-or device mismatch, or incomplete registration aborts instead of falling back
-silently. Explicit `--flaggems off` is still available for native comparisons;
-it is **not** an accelerated-project acceptance run.
-
-`[RuntimeEvidence]` records interpreter/package paths, successful dispatch keys,
-exclusions and code hashes. Registration checks alone do not prove every model
-call reaches a FlagGems kernel; use an instrumented short test for that evidence.
-Implicit CPU fallback is forbidden; explicit CPU debug runs require
-`--platform cpu --flaggems off`.
-
-### Nominal FP32 acceleration
-
-`FENGWU_FP32_ACCEL=on` sets and reads back native Torch TF32/HF32-style switches;
-`off` sets them false; `auto` preserves and reports their initial values. These
-are process-local, not shared driver changes. Unsupported controls are reported
-as `partial_or_unsupported`, and do not turn FlagGems off.
-
-**These switches do not override FlagGems kernels with internal
-`allow_tf32=False`.** A readback of True is not proof that all matrix operations
-use TF32/HF32. AMP/BF16 is not enabled by this control.
-
-
-Domestic-platform launchers default to `FENGWU_FP32_ACCEL=auto`: preserve and
-report the native Torch setting without forcing TF32/HF32 on or off. Adequate
-FlagGems use, measured performance and numerical acceptance determine success;
-enabling TF32/HF32 is not required. This does not change the NVIDIA baseline.
-
-### Timing boundaries
-
-Training host-enqueue spans end at Python return; completed device Event spans
-include stream gaps/host launch delays and are not sums of kernel-busy time.
-Timing adds no per-stage synchronization. Inference `Inference loop total`
-includes model computation, waits and per-step D2H/NumPy conversion, but not
-final NetCDF output. Python total ends at the final measurement point; it does
-not include SSH/Docker startup or interpreter teardown. Do not add parent and
-child timing blocks together.
-
-## Container device caveats
-
-The verified Thead training path applies a process-local launch configuration
-to the existing FlagGems `mm_kernel_general`: 16x32x32 tiles, 4 warps, 1 stage.
-This avoids pathological compiler/autotuner configurations; it does not exclude
-MM or replace it with native Torch. The original kernel and precision controls
-remain unchanged. The configuration was checked against 50 observed shape/stride
-pairs and one complete short training epoch, not a full long-run acceptance test.
-Unsupported tuner structures fail explicitly. Other platforms and Thead
-inference are not given this configuration.
-
-The public `scripts/train.sh` and `scripts/infer.sh` run inside the prepared
-environment. They set the appropriate visibility variable before Python starts.
-
-For Moore Threads Docker deployments, the physical device is often selected at
-container creation with `MUSA_VISIBLE_DEVICES`. `docker exec -e` cannot grant a
-device that the container runtime did not expose. Use the physical card bound
-at creation and logical device 0 inside the container.
-
-For an Ascend container exposing only one physical Chip, the Docker wrappers
-validate the requested physical ID and pass logical `npu:0` to the container
-launcher. The argument cannot add devices missing from the container binding.
-
-The legacy `applepen.sh` wrappers support background `docker exec`, but container
-names and mount paths are deployment-specific. Set `FENGWU_CONTAINER` and
-`FENGWU_CONTAINER_WORKDIR` explicitly in a new environment.
-
-The public wrappers require the whole `ai4s/fengwu` package to be bind-mounted;
-they do not copy source into independent container trees. Training and inference
-may share a container, or use separate containers, provided each sees this same
-package. Site-specific container names and migration helpers are not hardcoded
-in the public package. Updated policies do not package private FlagGems kernel
-patches: performance still depends on the separately installed vendor/FlagGems
-environment. See [validation.md](validation.md) for the scope of recorded tests.
-
+训练外部数据链接至`FengWu_train/fengwu_era5`，推理通过`FENGWU_MODEL_PATH`/`--model-dir`引用。
+输出选择宿主可见的新目录，数据、归一化、权重及科学配置不因整理改变。
+资产见[data-and-checkpoints.md](data-and-checkpoints.md)，完整流程见[deploy-from-git.md](deploy-from-git.md)。

@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "elapsed_s": 295.1570000000065,
+  "stdout": "sftp> reput \"D:/CodeXworkspace/TempFile/fengwu_h100_new_deploy_20261028_v1/fengwu-assets-qualified-20261028.tar.gz\" \"/yanglei_h100_asset_archive_20261028_v1.tar.gz.part\"\nsftp> bye\n",
+  "stderr": ""
+}

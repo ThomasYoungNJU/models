@@ -4,13 +4,18 @@
 default_language_version:
   python: python3
 
+# FengWu exact source bytes are pinned by release/admission SHA.
+# Skip mutating hooks for that model; keep all read-only validation hooks.
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^ai4s/(fengwu/|deployment/fengwu-1\.0\.10-20261026/)
       - id: end-of-file-fixer
+        exclude: ^ai4s/(fengwu/|deployment/fengwu-1\.0\.10-20261026/)
       - id: mixed-line-ending
+        exclude: ^ai4s/(fengwu/|deployment/fengwu-1\.0\.10-20261026/)
         args: [--fix=lf]
       - id: check-yaml
       - id: check-toml
@@ -26,6 +31,8 @@ repos:
     hooks:
       # Lint, with autofix.
       - id: ruff
+        exclude: ^ai4s/(fengwu/|deployment/fengwu-1\.0\.10-20261026/)
         args: [--fix]
       # Format (Black-compatible).
       - id: ruff-format
+        exclude: ^ai4s/(fengwu/|deployment/fengwu-1\.0\.10-20261026/)

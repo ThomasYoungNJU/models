@@ -124,7 +124,7 @@ class era5_npy_f32(Dataset):
         self.index_queue = multiprocessing.Queue()
         self.unit_data_queue = multiprocessing.Queue()
 
-        self.index_queue.cancel_join_thread()
+        self.index_queue.cancel_join_thread() 
         self.unit_data_queue.cancel_join_thread()
 
         self.compound_data_queue = []
@@ -201,7 +201,7 @@ class era5_npy_f32(Dataset):
         for vname in self.multi_level_vnames:
             self.mean_std['mean'][vname] = np.array(self.mean_std['mean'][vname])[::-1][:,np.newaxis,np.newaxis]
             self.mean_std['std'][vname] = np.array(self.mean_std['std'][vname])[::-1][:,np.newaxis,np.newaxis]
-
+    
 
     def get_noise_weight(self):
         diff_pow2_mean_list = []
@@ -210,14 +210,14 @@ class era5_npy_f32(Dataset):
             url = f"{self.data_dir}/diff_mean_std/diff_pow2_mean_{vname}.npy"
             unit_data = self._load_npy(url)
             diff_pow2_mean_list.append(unit_data)
-
+        
         for vname in self.multi_level_vnames:
             for height in self.height_level_list:
 
                 url = f"{self.data_dir}/diff_mean_std/diff_pow2_mean_{vname}_{height}.npy"
                 unit_data = self._load_npy(url)
-                diff_pow2_mean_list.append(unit_data)
-
+                diff_pow2_mean_list.append(unit_data)   
+        
         diff_pow2_mean = np.stack(diff_pow2_mean_list, axis=0)
         del diff_pow2_mean_list
         return diff_pow2_mean.reshape(diff_pow2_mean.shape[0], -1).mean(axis=-1)[:,np.newaxis,np.newaxis]**0.5
@@ -232,22 +232,22 @@ class era5_npy_f32(Dataset):
             unit_data = self._load_npy(url)
             diff_mean_list.append(unit_data)
 
-
+            
             url = f"{self.data_dir}/diff_mean_std/diff_pow2_mean_{vname}.npy"
             unit_data = self._load_npy(url)
             diff_pow2_mean_list.append(unit_data)
-
+        
         for vname in self.multi_level_vnames:
             for height in self.height_level_list:
                 url = f"{self.data_dir}/diff_mean_std/diff_mean_{vname}_{height}.npy"
                 unit_data = self._load_npy(url)
                 diff_mean_list.append(unit_data)
 
-
+                
                 url = f"{self.data_dir}/diff_mean_std/diff_pow2_mean_{vname}_{height}.npy"
                 unit_data = self._load_npy(url)
-                diff_pow2_mean_list.append(unit_data)
-
+                diff_pow2_mean_list.append(unit_data)   
+        
         diff_mean = np.stack(diff_mean_list, axis=0)
         diff_pow2_mean = np.stack(diff_pow2_mean_list, axis=0)
         del diff_mean_list
@@ -258,7 +258,7 @@ class era5_npy_f32(Dataset):
         else:
             diff_std = diff_pow2_mean.reshape(diff_pow2_mean.shape[0], -1).mean(axis=-1) - diff_mean.reshape(diff_mean.shape[0], -1).mean(axis=-1)**2
             return diff_mean.reshape(diff_mean.shape[0], -1).mean(axis=-1)[:, np.newaxis, np.newaxis], diff_std[:,np.newaxis,np.newaxis]**0.5
-
+          
 
 
     def get_constants_data(self, constants_types):
@@ -319,7 +319,7 @@ class era5_npy_f32(Dataset):
                         break
                 if (i == self.compound_data_queue_num - 1) and job_pid != self.arr[i]:
                     print("error", job_pid, self.arr)
-
+  
             except Exception as err:
                 raise err
             finally:
@@ -332,7 +332,7 @@ class era5_npy_f32(Dataset):
             pass
         except Exception as err:
             raise err
-
+        
         for vname in self.single_level_vnames:
             self.index_queue.put((job_pid, idx, vname, 0))
         for vname in self.multi_level_vnames:
@@ -400,7 +400,7 @@ class era5_npy_f32(Dataset):
                 if (i == self.compound_data_queue_num - 1) and job_pid != self.arr[i]:
                     print("error", job_pid, self.arr)
 
-
+                
             except Exception as err:
                 raise err
             finally:
@@ -413,7 +413,7 @@ class era5_npy_f32(Dataset):
             pass
         except Exception as err:
             raise err
-
+        
         b = np.ndarray(self.a.shape, dtype=self.a.dtype, buffer=self.sharedmemory_dict[job_pid].buf)
         return_data = {}
         for idx in idxes:
@@ -429,7 +429,7 @@ class era5_npy_f32(Dataset):
                 return_data[idx] = np.concatenate((self.constants_data, b), axis=0)
             else:
                 return_data[idx] = copy.deepcopy(b)
-
+            
         return return_data
 
     def load_data_process(self):
@@ -449,7 +449,7 @@ class era5_npy_f32(Dataset):
                     raise err
                 finally:
                     self.lock.release()
-
+            
             if vname in self.single_level_vnames:
                 if idx < 0:
                     file = self.single_file_list[-idx]
@@ -512,7 +512,7 @@ class era5_npy_f32(Dataset):
     def get_meanstd(self):
         return_data_mean = []
         return_data_std = []
-
+        
         for vname in self.single_level_vnames:
             return_data_mean.append(self.mean_std['mean'][vname])
             return_data_std.append(self.mean_std['std'][vname])
@@ -523,7 +523,7 @@ class era5_npy_f32(Dataset):
         return torch.from_numpy(np.concatenate(return_data_mean, axis=0)[:, 0, 0]), torch.from_numpy(np.concatenate(return_data_std, axis=0)[:, 0, 0])
 
     def get_clim_daily(self, index):
-
+        
         data_clim = self.get_data([-index])[-index]
         if self.constants_data is not None:
             data_clim = data_clim[self.constants_data.shape[0]:]
@@ -546,4 +546,4 @@ class era5_npy_f32(Dataset):
         array_seq = [array_dict[index + i * self.sample_stride] for i in range(self.length)]
         del array_dict
         return array_seq
-
+    

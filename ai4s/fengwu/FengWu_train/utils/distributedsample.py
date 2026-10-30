@@ -37,7 +37,7 @@ class Distributed_replay_Sampler(Sampler[T_co]):
         else:
             self.replay_buff_rate = 0
 
-        if self.drop_last and len(self.dataset) % self.num_replicas != 0:
+        if self.drop_last and len(self.dataset) % self.num_replicas != 0:  
             self.num_samples = math.ceil(
                 (len(self.dataset) - self.num_replicas) / self.num_replicas  # type: ignore[arg-type]
             )

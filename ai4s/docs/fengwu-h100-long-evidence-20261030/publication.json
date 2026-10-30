@@ -1,0 +1,19 @@
+{
+  "before": {
+    "HEAD": "bc7059bc87a4b86ff10b7227244af4135f64952d",
+    "branch": "FengwuInit",
+    "cached_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "after": {
+    "HEAD": "bc7059bc87a4b86ff10b7227244af4135f64952d",
+    "branch": "FengwuInit",
+    "cached_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Git_HEAD_branch_index_unchanged": true,
+  "model_files_verified": 378,
+  "report": "D:\\项目_国产气象AI大模型\\GitFengwu\\models\\ai4s\\docs\\fengwu-h100-long-completed-results-20261030.md",
+  "LogLocal_report": "D:\\CodeXworkspace\\LogLocal\\FengWu从H10041_400轮长测终态与一致性验证_20261030.md",
+  "evidence": "D:\\项目_国产气象AI大模型\\GitFengwu\\models\\ai4s\\docs\\fengwu-h100-long-evidence-20261030",
+  "evidence_files_SHA_verified": 21,
+  "checkpoint_binary": "Retained on host sharedAi4s; complete CPU scan and SHA receipts archived"
+}

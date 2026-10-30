@@ -1,0 +1,218 @@
+{
+  "format": "guarded TF32-RNE emulation via scaled FP16 transport; not native TF32",
+  "arch": "gfx936",
+  "default_enabled": true,
+  "contracts": [
+    {
+      "op": "addmm",
+      "label": "addmm_extra_3",
+      "inputs": [
+        {
+          "path": "args[0]",
+          "kind": "tensor",
+          "shape": [
+            4608
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1
+          ]
+        },
+        {
+          "path": "args[1]",
+          "kind": "tensor",
+          "shape": [
+            16200,
+            1152
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1152,
+            1
+          ]
+        },
+        {
+          "path": "args[2]",
+          "kind": "tensor",
+          "shape": [
+            1152,
+            4608
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1,
+            1152
+          ]
+        }
+      ],
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ]
+    },
+    {
+      "op": "addmm",
+      "label": "addmm_extra_4",
+      "inputs": [
+        {
+          "path": "args[0]",
+          "kind": "tensor",
+          "shape": [
+            3456
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1
+          ]
+        },
+        {
+          "path": "args[1]",
+          "kind": "tensor",
+          "shape": [
+            16200,
+            1152
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1152,
+            1
+          ]
+        },
+        {
+          "path": "args[2]",
+          "kind": "tensor",
+          "shape": [
+            1152,
+            3456
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1,
+            1152
+          ]
+        }
+      ],
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ]
+    },
+    {
+      "op": "addmm",
+      "label": "addmm_extra_5",
+      "inputs": [
+        {
+          "path": "args[0]",
+          "kind": "tensor",
+          "shape": [
+            1152
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1
+          ]
+        },
+        {
+          "path": "args[1]",
+          "kind": "tensor",
+          "shape": [
+            16200,
+            4608
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            4608,
+            1
+          ]
+        },
+        {
+          "path": "args[2]",
+          "kind": "tensor",
+          "shape": [
+            4608,
+            1152
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            1,
+            4608
+          ]
+        }
+      ],
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ]
+    },
+    {
+      "op": "bmm",
+      "label": "bmm_extra_3",
+      "inputs": [
+        {
+          "path": "args[0]",
+          "kind": "tensor",
+          "shape": [
+            6,
+            16200,
+            192
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            3110400,
+            192,
+            1
+          ]
+        },
+        {
+          "path": "args[1]",
+          "kind": "tensor",
+          "shape": [
+            6,
+            192,
+            16200
+          ],
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "layout": "torch.strided",
+          "stride": [
+            3110400,
+            1,
+            192
+          ]
+        }
+      ],
+      "tile": [
+        32,
+        64,
+        32,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "family": "ascend",
+  "original_source": {
+    "type": "unmodified_upstream_Git_archive",
+    "commit": "98fae44cdf2898f39c7f24f080d7c88b83d7c593",
+    "repository": "https://github.com/flagos-ai/FlagGems.git"
+  },
+  "original_archive_sha256": "b41904476f9b71d259a9f9641ec3f36ea1a9326f00d914b588cccf672e7aa204",
+  "pristine_files": 1697,
+  "pristine_unmodified_verified": true,
+  "applied_files": 35,
+  "removed_files": [],
+  "qualified_files": 1720,
+  "qualified_full_source_exact": true,
+  "original_and_active_separate": true,
+  "source": "D:\\CodeXworkspace\\TempFile\\fengwu_ai4s_redeploy_20261026_v1\\reconstruction_tests\\ascend\\FlagGems\\src\\flag_gems"
+}

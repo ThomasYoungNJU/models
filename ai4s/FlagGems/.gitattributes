@@ -1,0 +1,2 @@
+# Exact-byte source admission applies to this entire bundle.
+* -text -filter -ident -working-tree-encoding

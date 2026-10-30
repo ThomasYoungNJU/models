@@ -1,0 +1,3 @@
+# Admission contracts and release.json hash the exact source bytes.
+# Preserve them through Git add/checkout on Windows and Linux.
+* -text -filter -ident -working-tree-encoding

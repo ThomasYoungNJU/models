@@ -1,0 +1,265 @@
+{
+  "platform": "metax",
+  "contracts": {
+    "_to_copy": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              96,
+              360,
+              720
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0",
+            "layout": "torch.strided",
+            "stride": [
+              96,
+              1,
+              69120,
+              96
+            ]
+          },
+          {
+            "path": "kwargs.memory_format",
+            "kind": "memory_format",
+            "value": "torch.channels_last"
+          }
+        ],
+        "inference_calls": 0,
+        "training_calls": 72,
+        "origins": [
+          "FG"
+        ],
+        "selection": [
+          "training top2",
+          "training largest"
+        ],
+        "case_id": "_to_copy_00"
+      }
+    ]
+  },
+  "evidence": {
+    "_to_copy": {
+      "rows": [
+        {
+          "case": "_to_copy_00",
+          "contract": {
+            "inputs": [
+              {
+                "path": "args[0]",
+                "kind": "tensor",
+                "shape": [
+                  1,
+                  96,
+                  360,
+                  720
+                ],
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "layout": "torch.strided",
+                "stride": [
+                  96,
+                  1,
+                  69120,
+                  96
+                ]
+              },
+              {
+                "path": "kwargs.memory_format",
+                "kind": "memory_format",
+                "value": "torch.channels_last"
+              }
+            ],
+            "inference_calls": 0,
+            "training_calls": 72,
+            "origins": [
+              "FG"
+            ],
+            "selection": [
+              "training top2",
+              "training largest"
+            ],
+            "case_id": "_to_copy_00"
+          },
+          "checks": [
+            {
+              "seed": 0,
+              "pattern": "normal",
+              "fg_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_fg": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "fp64": null
+            },
+            {
+              "seed": 17,
+              "pattern": "normal",
+              "fg_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_fg": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "fp64": null
+            },
+            {
+              "seed": 20261010,
+              "pattern": "normal",
+              "fg_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_fg": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "fp64": null
+            },
+            {
+              "seed": 0,
+              "pattern": "zeros",
+              "fg_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_fg": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "fp64": null
+            },
+            {
+              "seed": 0,
+              "pattern": "ones",
+              "fg_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_fg": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "fp64": null
+            },
+            {
+              "seed": 71,
+              "pattern": "large",
+              "fg_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_torch": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "candidate_vs_fg": {
+                "passed": true,
+                "bitwise": true,
+                "max_abs": 0
+              },
+              "fp64": null
+            }
+          ],
+          "passed": true,
+          "baseline_cpu_ops": [],
+          "timing": {
+            "torch_ms": 0.19942399859428406,
+            "fg_ms": 57.437950134277344,
+            "candidate_ms": 0.17945599555969238,
+            "speedup": 320.06704459852824,
+            "samples": [
+              [
+                0.21990400552749634,
+                0.2035199999809265,
+                0.19174399971961975,
+                0.2017280012369156,
+                0.19200000166893005,
+                0.19942399859428406,
+                0.19276799261569977,
+                0.2035199999809265,
+                0.18995200097560883,
+                0.19993600249290466,
+                0.19046400487422943
+              ],
+              [
+                57.4469108581543,
+                57.412353515625,
+                57.461761474609375,
+                57.460479736328125,
+                57.44460678100586,
+                57.347328186035156,
+                57.444095611572266,
+                57.38956832885742,
+                57.41209411621094,
+                57.355777740478516,
+                57.437950134277344
+              ],
+              [
+                0.18918399512767792,
+                0.17740799486637115,
+                0.18457600474357605,
+                0.1730560064315796,
+                0.18252800405025482,
+                0.17203199863433838,
+                0.17945599555969238,
+                0.1733119934797287,
+                0.1871359944343567,
+                0.17715199291706085,
+                0.1807360053062439
+              ]
+            ],
+            "baseline_kind": "current FlagGems"
+          }
+        }
+      ],
+      "variant": "linear"
+    }
+  }
+}

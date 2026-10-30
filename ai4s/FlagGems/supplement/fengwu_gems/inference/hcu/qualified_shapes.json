@@ -1,0 +1,250 @@
+{
+  "selection": [
+    {
+      "M": 16200,
+      "K": 1152,
+      "N": 4608,
+      "a_stride": [
+        1152,
+        1
+      ],
+      "b_stride": [
+        1,
+        1152
+      ],
+      "strategy": "native_xf32",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 2.338511806185888,
+      "component_rrmse_percent": 0.021152749019398273
+    },
+    {
+      "M": 16200,
+      "K": 4608,
+      "N": 1152,
+      "a_stride": [
+        4608,
+        1
+      ],
+      "b_stride": [
+        1,
+        4608
+      ],
+      "strategy": "native_xf32",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 2.3351181360634654,
+      "component_rrmse_percent": 0.008937838523152615
+    },
+    {
+      "M": 16200,
+      "K": 1152,
+      "N": 3456,
+      "a_stride": [
+        1152,
+        1
+      ],
+      "b_stride": [
+        1,
+        1152
+      ],
+      "strategy": "native_xf32",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 2.1716449993937905,
+      "component_rrmse_percent": 0.01717127091066547
+    },
+    {
+      "M": 16200,
+      "K": 1152,
+      "N": 1152,
+      "a_stride": [
+        1152,
+        1
+      ],
+      "b_stride": [
+        1,
+        1152
+      ],
+      "strategy": "native_xf32",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 1.73526010197868,
+      "component_rrmse_percent": 0.013512649898080861
+    },
+    {
+      "M": 64800,
+      "K": 192,
+      "N": 768,
+      "a_stride": [
+        192,
+        1
+      ],
+      "b_stride": [
+        1,
+        192
+      ],
+      "strategy": "fast_mul",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 1.2228831507197868,
+      "component_rrmse_percent": 0.013058824449789161
+    },
+    {
+      "M": 16200,
+      "K": 384,
+      "N": 1536,
+      "a_stride": [
+        384,
+        1
+      ],
+      "b_stride": [
+        1,
+        384
+      ],
+      "strategy": "fast_mul",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 1.3787093917637416,
+      "component_rrmse_percent": 0.012505995163293237
+    },
+    {
+      "M": 16200,
+      "K": 1536,
+      "N": 384,
+      "a_stride": [
+        1536,
+        1
+      ],
+      "b_stride": [
+        1,
+        1536
+      ],
+      "strategy": "native_xf32",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 1.192204712541473,
+      "component_rrmse_percent": 0.017813807452024797
+    },
+    {
+      "M": 64800,
+      "K": 192,
+      "N": 576,
+      "a_stride": [
+        192,
+        1
+      ],
+      "b_stride": [
+        1,
+        192
+      ],
+      "strategy": "fast_mul",
+      "tile": [
+        64,
+        128,
+        64,
+        4
+      ],
+      "speedup": 1.1129911262458039,
+      "component_rrmse_percent": 0.00990860185441812
+    }
+  ],
+  "bmm": {
+    "selection": [
+      {
+        "a_shape": [
+          6,
+          16200,
+          192
+        ],
+        "a_stride": [
+          3110400,
+          192,
+          1
+        ],
+        "b_shape": [
+          6,
+          192,
+          16200
+        ],
+        "b_stride": [
+          3110400,
+          1,
+          192
+        ],
+        "calls": 4,
+        "baseline_s": 0.02818307199049741,
+        "cold_s": 0.04283808101899922,
+        "finite": true,
+        "rrmse_percent": 0.019889669754265676,
+        "mean_abs": 0.00019137496839858424,
+        "max_abs": 0.004017353057861328,
+        "stable_s": 0.012331668986007571,
+        "speedup": 2.285422356250076,
+        "weighted_saving_s": 0.06340561201795936
+      },
+      {
+        "a_shape": [
+          6,
+          16200,
+          16200
+        ],
+        "a_stride": [
+          262440000,
+          16200,
+          1
+        ],
+        "b_shape": [
+          6,
+          16200,
+          192
+        ],
+        "b_stride": [
+          192,
+          3456,
+          1
+        ],
+        "calls": 4,
+        "baseline_s": 0.024284027982503176,
+        "cold_s": 0.04417878098320216,
+        "finite": true,
+        "rrmse_percent": 0.0016112106657253254,
+        "mean_abs": 2.6125405459693127e-06,
+        "max_abs": 0.0017704963684082031,
+        "stable_s": 0.015950600965879858,
+        "speedup": 1.5224522282545632,
+        "weighted_saving_s": 0.03333370806649327
+      }
+    ]
+  },
+  "workers": 2,
+  "source_qualification": "Accepted full_parallel40, fixed H100 34/34 fields, merged17/20 kinds; no runtime research-directory dependency"
+}

@@ -1,0 +1,102 @@
+{
+  "state": "passed",
+  "selection": [
+    {
+      "op": "bmm",
+      "tensors": [
+        [
+          [
+            6,
+            192,
+            16200
+          ],
+          [
+            3110400,
+            1,
+            192
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            6,
+            16200,
+            16200
+          ],
+          [
+            262440000,
+            16200,
+            1
+          ],
+          "torch.float32"
+        ]
+      ],
+      "count": 4,
+      "comparison": {
+        "passed": true,
+        "finite": true,
+        "relative_rms": 0.0,
+        "normalized_linf": 0.0,
+        "max_abs": 0.0
+      },
+      "baseline_s": 0.028380752890370786,
+      "candidate_s": 0.01742439705412835,
+      "speedup": 1.6287939721648248,
+      "weighted_saving_s": 0.04382542334496975,
+      "all_operands_compute_output_F32": true,
+      "private_math_mode": 0,
+      "no_TF32_or_RNE_or_F16": true
+    },
+    {
+      "op": "bmm",
+      "tensors": [
+        [
+          [
+            10800,
+            72,
+            72
+          ],
+          [
+            5184,
+            72,
+            1
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            10800,
+            72,
+            32
+          ],
+          [
+            2304,
+            32,
+            1
+          ],
+          "torch.float32"
+        ]
+      ],
+      "count": 78,
+      "comparison": {
+        "passed": true,
+        "finite": true,
+        "relative_rms": 0.0,
+        "normalized_linf": 0.0,
+        "max_abs": 0.0
+      },
+      "baseline_s": 0.0006114480784162879,
+      "candidate_s": 0.00047238206025213003,
+      "speedup": 1.2943930980146294,
+      "weighted_saving_s": 0.010847149416804314,
+      "all_operands_compute_output_F32": true,
+      "private_math_mode": 0,
+      "no_TF32_or_RNE_or_F16": true
+    }
+  ],
+  "full_update_phase": "blas_exact_update_v1",
+  "ordinary_short_phase": "blas_exact_timing_v1",
+  "vendor_BLAS_is_not_FG": true,
+  "private_math_mode": 0,
+  "public_parameters_inputs_compute_output": "FP32"
+}

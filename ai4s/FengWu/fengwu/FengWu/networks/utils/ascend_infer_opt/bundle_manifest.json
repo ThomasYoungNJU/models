@@ -1,0 +1,49 @@
+{
+  "profile": "ascend_v7_20261016",
+  "kernel_ast_matches_validated": {
+    "rope_window_kernel": true,
+    "qk_kernel": true
+  },
+  "native_FA_Linear_not_FG": true,
+  "source_candidate": {
+    "formal_sources": {
+      "LGUnet_all.py": "2918a2ad02006f7117b336444ec01c0d54f04d476808f52848b102e0aecd67c7",
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "applepen.sh": "ab5090747fb5ee87ece8e2d38a8be14aa4aeed96c16b6336dda0a53cfd240f36",
+      "cmp_yc.sh": "e3aa26adb92f1c0be0f21fcb27b1b3cb4aa49d4a6403ec6e351775c682cc38f8",
+      "npy_to_grads.py": "71279d80af26dc64cdf7380ee6cf97627e95093486d61634c8d89f8d18f1e821",
+      "run_fengwu.py": "f6da96f764611378cd1c4d55c3d7f5836f62eaf771f51e988baa99573b068f12",
+      "utils/Attention.py": "b5df946b903ba92889ee105389645154d0c39afd97d5903d28210c0ff90cc643",
+      "utils/Blocks.py": "d9c20c5595491b8d4c5a8a6a32b5757a72ba0e368754d7a6349cce2b402908b2",
+      "utils/__init__.py": "0f79809015ade566893ff307fddabbac91f49039f1c3652a677b34c1bf5dd446",
+      "utils/accelerator.py": "0cff73ff34711de60665b090eca87ed6d1c23731e9c3474694a0c0fb9fe261d6",
+      "utils/flaggems_runtime.py": "92781bfc40f5e9b75a293ff6ec5df2bd3d4fb9544ab10701c7403860bb4b6b63",
+      "utils/positional_encodings.py": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
+      "utils/runtime_guard.py": "986624f3b5fcf853fa3765b9b0cce0689e7782df7721c11bacfb780dd4f6484a",
+      "utils/utils.py": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446"
+    },
+    "scripts": {
+      "short.py": "3cdf5c5ae36faab3aa661b06f130127416c0198df41ead8279141478956ea4f9",
+      "runner.py": "ec0a7c49b131bef25cef2629fba3eaaca59b0418f3e33780853caae414a812a4"
+    },
+    "candidate_scripts": {
+      "rope_tiled.py": "7ab530e12303a7bb49e35a214e6138b34705757b1b596dbd2aba024b17b6952a",
+      "attention_fused.py": "a9432e12b7728e05836f4992b31ff5fa8c8d5f3985872bf3eced453114060dbd",
+      "linear_selected.py": "cdda459c5b1811d7e1231afbc810b141b72283d99334eaaaf32ac1983338192f",
+      "linear_expanded.py": "8776f304a09cfdbc2ad551c54619d983b28c136bfafded88e4081700c0d21a33",
+      "rope_qk.py": "de44be84cdb9ae7a0ede2a6328147ded9db530f0301f082994205231fb70f47e"
+    },
+    "scope": "Explicit full40 v7; rejected later micros NOT used; no training"
+  },
+  "files": {
+    "__init__.py": "ebcb002471bdb4bdbfff6712d3d45e700ba5cdab54e77db55ecdd5cc220fd3c8",
+    "attention_fused.py": "42ca70437777b02758f2bcf77e86842950135d09f726359faa2ddcb1fdcc2d15",
+    "host_denorm.cpp": "54ca182119469da490ef4957389c541e4e5640fbb175b0651060e14d6070ba59",
+    "host_denorm.so": "1df467c7345a534a99f07368824f0b6033198e85cd80433d526d87c13716588e",
+    "linear_expanded.py": "8776f304a09cfdbc2ad551c54619d983b28c136bfafded88e4081700c0d21a33",
+    "linear_selected.py": "cdda459c5b1811d7e1231afbc810b141b72283d99334eaaaf32ac1983338192f",
+    "policy.json": "d6d7a4f5c09e66858b5730692bee8ad57c0793b6ba13505db2c098a12969b10d",
+    "rope_qk.py": "97538cb557e87a506d24a128951c3bf0d8140e3773ac0ec7744c7f5634c536f0",
+    "rope_tiled.py": "7ab530e12303a7bb49e35a214e6138b34705757b1b596dbd2aba024b17b6952a"
+  }
+}

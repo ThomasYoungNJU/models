@@ -1,0 +1,290 @@
+{
+  "revision": "unified-accounting-hygon-20261020",
+  "source_contract_migrations": [
+    {
+      "contract": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/flaggems.py",
+      "before": "f394830476a4d2ed22eaef3f9b5097d7d4fc8f9cd09d3670bf88e4193b976a68",
+      "after": "4e87130900e85f0a06cb3ad7c2151388c29f3315adb92c11eafd219c63528e0b",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/identity.py",
+      "before": "9a99feb369d659c532062c29003421fc94243968402a105bd345823305f60800",
+      "after": "154352b4ed5e7c6945baca9fec2fe8c24be5d31b8a9a71c39b1a8a7b94f32a37",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/optimization.py",
+      "before": "d20aa7de8fecec8ee0ababb102aa184a1f8b367d684be5e21286dc0111303c56",
+      "after": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/timing.py",
+      "before": "a93a1368d405dc47de8ff6e9f46f2088e3bd3e83bdc6514ebbd821d8cf709f2d",
+      "after": "a92949f66c01fb33485aac632bc2a51e8e379b36cdee87b4f0521b7b8c61b58e",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/compute_time.py",
+      "before": "0a8969e2fd6e3b70734e23bdd11d757cb11364c00e029907ce52915ced12a592",
+      "after": "f48e9def51d6c61d7ada9721f519a282c0ec7cf06e51e6aa38682b45687b591a",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/thead_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/flaggems.py",
+      "before": "f394830476a4d2ed22eaef3f9b5097d7d4fc8f9cd09d3670bf88e4193b976a68",
+      "after": "4e87130900e85f0a06cb3ad7c2151388c29f3315adb92c11eafd219c63528e0b",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/thead_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/identity.py",
+      "before": "9a99feb369d659c532062c29003421fc94243968402a105bd345823305f60800",
+      "after": "154352b4ed5e7c6945baca9fec2fe8c24be5d31b8a9a71c39b1a8a7b94f32a37",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/thead_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/optimization.py",
+      "before": "d20aa7de8fecec8ee0ababb102aa184a1f8b367d684be5e21286dc0111303c56",
+      "after": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/thead_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/timing.py",
+      "before": "a93a1368d405dc47de8ff6e9f46f2088e3bd3e83bdc6514ebbd821d8cf709f2d",
+      "after": "a92949f66c01fb33485aac632bc2a51e8e379b36cdee87b4f0521b7b8c61b58e",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu/networks/utils/thead_infer_opt/contract.json",
+      "group": "source_sha",
+      "source": "../../fengwu_runtime/compute_time.py",
+      "before": "0a8969e2fd6e3b70734e23bdd11d757cb11364c00e029907ce52915ced12a592",
+      "after": "f48e9def51d6c61d7ada9721f519a282c0ec7cf06e51e6aa38682b45687b591a",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/ascend_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "models/model.py",
+      "before": "749bdf3ddb3f683acbf6530f9bb3c7be74fe240abd1b2e7aa127608b9009ce68",
+      "after": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/ascend_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/flaggems.py",
+      "before": "f394830476a4d2ed22eaef3f9b5097d7d4fc8f9cd09d3670bf88e4193b976a68",
+      "after": "4e87130900e85f0a06cb3ad7c2151388c29f3315adb92c11eafd219c63528e0b",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/ascend_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/optimization.py",
+      "before": "d20aa7de8fecec8ee0ababb102aa184a1f8b367d684be5e21286dc0111303c56",
+      "after": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/ascend_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/timing.py",
+      "before": "a93a1368d405dc47de8ff6e9f46f2088e3bd3e83bdc6514ebbd821d8cf709f2d",
+      "after": "a92949f66c01fb33485aac632bc2a51e8e379b36cdee87b4f0521b7b8c61b58e",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/ascend_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/identity.py",
+      "before": "9a99feb369d659c532062c29003421fc94243968402a105bd345823305f60800",
+      "after": "154352b4ed5e7c6945baca9fec2fe8c24be5d31b8a9a71c39b1a8a7b94f32a37",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/ascend_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/compute_time.py",
+      "before": "0a8969e2fd6e3b70734e23bdd11d757cb11364c00e029907ce52915ced12a592",
+      "after": "f48e9def51d6c61d7ada9721f519a282c0ec7cf06e51e6aa38682b45687b591a",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "models/model.py",
+      "before": "749bdf3ddb3f683acbf6530f9bb3c7be74fe240abd1b2e7aa127608b9009ce68",
+      "after": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/flaggems.py",
+      "before": "f394830476a4d2ed22eaef3f9b5097d7d4fc8f9cd09d3670bf88e4193b976a68",
+      "after": "4e87130900e85f0a06cb3ad7c2151388c29f3315adb92c11eafd219c63528e0b",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/optimization.py",
+      "before": "d20aa7de8fecec8ee0ababb102aa184a1f8b367d684be5e21286dc0111303c56",
+      "after": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/timing.py",
+      "before": "a93a1368d405dc47de8ff6e9f46f2088e3bd3e83bdc6514ebbd821d8cf709f2d",
+      "after": "a92949f66c01fb33485aac632bc2a51e8e379b36cdee87b4f0521b7b8c61b58e",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/identity.py",
+      "before": "9a99feb369d659c532062c29003421fc94243968402a105bd345823305f60800",
+      "after": "154352b4ed5e7c6945baca9fec2fe8c24be5d31b8a9a71c39b1a8a7b94f32a37",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/compute_time.py",
+      "before": "0a8969e2fd6e3b70734e23bdd11d757cb11364c00e029907ce52915ced12a592",
+      "after": "f48e9def51d6c61d7ada9721f519a282c0ec7cf06e51e6aa38682b45687b591a",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/metax_train_opt/contract.json",
+      "group": "helper_sources",
+      "source": "flat_loss.py",
+      "before": "775e97a5226f89345fbf1183f589bdf145889b9a555cad37908d7175216c7db2",
+      "after": "228fade694709e630d3bdbd0d3806af649527b04ccc055a9fffb1d90755f3ab0",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/mthreads_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "models/model.py",
+      "before": "749bdf3ddb3f683acbf6530f9bb3c7be74fe240abd1b2e7aa127608b9009ce68",
+      "after": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/mthreads_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/flaggems.py",
+      "before": "f394830476a4d2ed22eaef3f9b5097d7d4fc8f9cd09d3670bf88e4193b976a68",
+      "after": "4e87130900e85f0a06cb3ad7c2151388c29f3315adb92c11eafd219c63528e0b",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/mthreads_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/optimization.py",
+      "before": "d20aa7de8fecec8ee0ababb102aa184a1f8b367d684be5e21286dc0111303c56",
+      "after": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/mthreads_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/timing.py",
+      "before": "a93a1368d405dc47de8ff6e9f46f2088e3bd3e83bdc6514ebbd821d8cf709f2d",
+      "after": "a92949f66c01fb33485aac632bc2a51e8e379b36cdee87b4f0521b7b8c61b58e",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/mthreads_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/identity.py",
+      "before": "9a99feb369d659c532062c29003421fc94243968402a105bd345823305f60800",
+      "after": "154352b4ed5e7c6945baca9fec2fe8c24be5d31b8a9a71c39b1a8a7b94f32a37",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/mthreads_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/compute_time.py",
+      "before": "0a8969e2fd6e3b70734e23bdd11d757cb11364c00e029907ce52915ced12a592",
+      "after": "f48e9def51d6c61d7ada9721f519a282c0ec7cf06e51e6aa38682b45687b591a",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/thead_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "models/model.py",
+      "before": "749bdf3ddb3f683acbf6530f9bb3c7be74fe240abd1b2e7aa127608b9009ce68",
+      "after": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/thead_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/flaggems.py",
+      "before": "f394830476a4d2ed22eaef3f9b5097d7d4fc8f9cd09d3670bf88e4193b976a68",
+      "after": "4e87130900e85f0a06cb3ad7c2151388c29f3315adb92c11eafd219c63528e0b",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/thead_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/optimization.py",
+      "before": "d20aa7de8fecec8ee0ababb102aa184a1f8b367d684be5e21286dc0111303c56",
+      "after": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/thead_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/timing.py",
+      "before": "a93a1368d405dc47de8ff6e9f46f2088e3bd3e83bdc6514ebbd821d8cf709f2d",
+      "after": "a92949f66c01fb33485aac632bc2a51e8e379b36cdee87b4f0521b7b8c61b58e",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/thead_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/identity.py",
+      "before": "9a99feb369d659c532062c29003421fc94243968402a105bd345823305f60800",
+      "after": "154352b4ed5e7c6945baca9fec2fe8c24be5d31b8a9a71c39b1a8a7b94f32a37",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    },
+    {
+      "contract": "FengWu_train/utils/thead_train_opt/contract.json",
+      "group": "formal_sources",
+      "source": "../fengwu_runtime/compute_time.py",
+      "before": "0a8969e2fd6e3b70734e23bdd11d757cb11364c00e029907ce52915ced12a592",
+      "after": "f48e9def51d6c61d7ada9721f519a282c0ec7cf06e51e6aa38682b45687b591a",
+      "reason": "explicit non-mathematical accounting/logging/HCU lifecycle or owner-pin migration"
+    }
+  ],
+  "mathematical_implementations_changed": false,
+  "mthreads_inference_precision_retained": true,
+  "hcu_supplement_files": 41,
+  "hcu_base_files": 1658,
+  "deployment_scope": "new Hygon sites only; other deployed immutable releases not silently overwritten"
+}

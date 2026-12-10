@@ -1,0 +1,442 @@
+{
+  "metax": {
+    "file": "FengWu_train/utils/metax_train_opt/rope.py",
+    "old_source_sha256": "fcb5f1d4035e66ae26b04ff4ddef78d315e08dd501db77ae264fe34ad3d4ed37",
+    "new_source_sha256": "6810c683c53d4f37a6d1129499ace009773f64af2e7442cad4bc22a2353031ab",
+    "old_runtime_sha256": "4d8d0f078b786f30aec676260545b8a12d3d757bd846ee268b542ce96afab407",
+    "new_runtime_sha256": "0bbe8c447256bf74266765403019b7348e446bc0c19aaa148847ebee4c241779",
+    "entire_AST_except_single_admission_constant_identical": true,
+    "qualification_at_migration": "candidate; hardware regression still required"
+  },
+  "thead": {
+    "file": "FengWu_train/utils/thead_train_opt/train_rope_rn.py",
+    "old_source_sha256": "e23fbc58dac17b0016bf6c0d338312eff8d97d1fc1ef95ddda97d8b58cfeb086",
+    "new_source_sha256": "440f4bbab86ce1a841614979b7d9db6521bf784b118ef1a2eb827dac860d17b5",
+    "old_runtime_sha256": "4d8d0f078b786f30aec676260545b8a12d3d757bd846ee268b542ce96afab407",
+    "new_runtime_sha256": "0bbe8c447256bf74266765403019b7348e446bc0c19aaa148847ebee4c241779",
+    "entire_AST_except_single_admission_constant_identical": true,
+    "qualification_at_migration": "candidate; hardware regression still required"
+  },
+  "inference_bridge_rc5": {
+    "thead_infer_FG_bridge": {
+      "before": "92781bfc40f5e9b75a293ff6ec5df2bd3d4fb9544ab10701c7403860bb4b6b63",
+      "after": "0bbe8c447256bf74266765403019b7348e446bc0c19aaa148847ebee4c241779",
+      "reason": "qualified shared runtime compatibility bridge, exclusion/precision policies unchanged"
+    }
+  },
+  "current_qualification": "See external per-release/per-node ledger; inherited mathematical gates and new integration tests are distinct",
+  "mthreads_inference_precision_20261019": {
+    "base_version": "1.0.5",
+    "inference_revision": "mthreads-infer-precision-20261019",
+    "training_sources_contracts_and_common_version_unchanged": true,
+    "numerical_and_performance_parent_manifest": "7c24aa5d4d7b8070629e7e137c31e6921a4c0ebbfc110027a6cf7bf76ab45634",
+    "math_implementation_bytes_unchanged": true,
+    "scope": "inference only; post-activation original-entry regression recorded externally"
+  },
+  "hcu_inference_release_20261020": {
+    "reason": "Version metadata1.0.6/revision only; no change to existing six backend mathematics",
+    "pins": [
+      {
+        "file": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+        "fields": [
+          "../../fengwu_version.py"
+        ],
+        "old": "c3836b80f5a750f934497022ef8ac30b682b45187ce7b1a6b26a3364b285930c",
+        "new": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "mathematical_sources_unchanged": true
+      },
+      {
+        "file": "FengWu/networks/utils/thead_infer_opt/contract.json",
+        "fields": [
+          "../../fengwu_version.py"
+        ],
+        "old": "c3836b80f5a750f934497022ef8ac30b682b45187ce7b1a6b26a3364b285930c",
+        "new": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "mathematical_sources_unchanged": true
+      },
+      {
+        "file": "FengWu_train/utils/ascend_train_opt/contract.json",
+        "fields": [
+          "../fengwu_version.py"
+        ],
+        "old": "c3836b80f5a750f934497022ef8ac30b682b45187ce7b1a6b26a3364b285930c",
+        "new": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "mathematical_sources_unchanged": true
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "fields": [
+          "../fengwu_version.py"
+        ],
+        "old": "c3836b80f5a750f934497022ef8ac30b682b45187ce7b1a6b26a3364b285930c",
+        "new": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "mathematical_sources_unchanged": true
+      },
+      {
+        "file": "FengWu_train/utils/mthreads_train_opt/contract.json",
+        "fields": [
+          "../fengwu_version.py"
+        ],
+        "old": "c3836b80f5a750f934497022ef8ac30b682b45187ce7b1a6b26a3364b285930c",
+        "new": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "mathematical_sources_unchanged": true
+      },
+      {
+        "file": "FengWu_train/utils/thead_train_opt/contract.json",
+        "fields": [
+          "../fengwu_version.py"
+        ],
+        "old": "c3836b80f5a750f934497022ef8ac30b682b45187ce7b1a6b26a3364b285930c",
+        "new": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "mathematical_sources_unchanged": true
+      }
+    ],
+    "other_platform_remote_releases_unchanged": true
+  },
+  "hcu_training_release_20261020": {
+    "reason": "Only1.0.7 version/revision metadata; existing math pins not refreshed",
+    "pins": [
+      {
+        "file": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+        "fields": [
+          [
+            "source_sha",
+            "../../fengwu_version.py"
+          ]
+        ],
+        "old": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "new": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2"
+      },
+      {
+        "file": "FengWu/networks/utils/thead_infer_opt/contract.json",
+        "fields": [
+          [
+            "source_sha",
+            "../../fengwu_version.py"
+          ]
+        ],
+        "old": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "new": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2"
+      },
+      {
+        "file": "FengWu_train/utils/ascend_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_version.py"
+          ]
+        ],
+        "old": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "new": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2"
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_version.py"
+          ]
+        ],
+        "old": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "new": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2"
+      },
+      {
+        "file": "FengWu_train/utils/mthreads_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_version.py"
+          ]
+        ],
+        "old": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "new": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2"
+      },
+      {
+        "file": "FengWu_train/utils/thead_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_version.py"
+          ]
+        ],
+        "old": "b10e887b35583527d52b80e1a36d393587b79e3b13c969d3d471aa1ab3979cfb",
+        "new": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2"
+      }
+    ],
+    "other_platform_remote_releases_unchanged": true
+  },
+  "hcu_training_routing_20261020": {
+    "reason": "Only append hcu to backend-set; complete remaining AST identical, no scientific function/timing change",
+    "pins": [
+      {
+        "file": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+        "fields": [
+          [
+            "source_sha",
+            "../../fengwu_runtime/optimization.py"
+          ]
+        ],
+        "old": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+        "new": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087"
+      },
+      {
+        "file": "FengWu/networks/utils/thead_infer_opt/contract.json",
+        "fields": [
+          [
+            "source_sha",
+            "../../fengwu_runtime/optimization.py"
+          ]
+        ],
+        "old": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+        "new": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087"
+      },
+      {
+        "file": "FengWu_train/utils/ascend_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_runtime/optimization.py"
+          ]
+        ],
+        "old": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+        "new": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087"
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_runtime/optimization.py"
+          ]
+        ],
+        "old": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+        "new": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087"
+      },
+      {
+        "file": "FengWu_train/utils/mthreads_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_runtime/optimization.py"
+          ]
+        ],
+        "old": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+        "new": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087"
+      },
+      {
+        "file": "FengWu_train/utils/thead_train_opt/contract.json",
+        "fields": [
+          [
+            "formal_sources",
+            "../fengwu_runtime/optimization.py"
+          ]
+        ],
+        "old": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+        "new": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087"
+      }
+    ],
+    "old_SHA256": "f921f5091563c1963a2dda6534c72af3dba153d0178c335e4a924fae0d29bc9d",
+    "new_SHA256": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087",
+    "other_platform_remote_releases_unchanged": true
+  },
+  "io_checkpoint_control_20261022": {
+    "parent_manifest": "f868851ebd34ed3ba42e71b08d919da2a82799964387636c5f0f5275c3b78b58",
+    "scope": "Host D2H buffer allocation/copy and checkpoint file cadence only",
+    "training_AST_identical_after_replacing_only_checkpoint_output_block": true,
+    "scientific_networks_and_kernels_byte_identical": true,
+    "source_pin_migrations": [
+      {
+        "file": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+        "before": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2",
+        "after": "838b2f42205d6b1f373f6e0d8b802ed70f6b515e5f9e8e32ece258e66965fe1c"
+      },
+      {
+        "file": "FengWu/networks/utils/thead_infer_opt/contract.json",
+        "before": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2",
+        "after": "838b2f42205d6b1f373f6e0d8b802ed70f6b515e5f9e8e32ece258e66965fe1c"
+      },
+      {
+        "file": "FengWu_train/utils/ascend_train_opt/contract.json",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/ascend_train_opt/contract.json",
+        "before": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2",
+        "after": "838b2f42205d6b1f373f6e0d8b802ed70f6b515e5f9e8e32ece258e66965fe1c"
+      },
+      {
+        "file": "FengWu_train/utils/hcu_train_opt/contract.json",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "before": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2",
+        "after": "838b2f42205d6b1f373f6e0d8b802ed70f6b515e5f9e8e32ece258e66965fe1c"
+      },
+      {
+        "file": "FengWu_train/utils/mthreads_train_opt/contract.json",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/mthreads_train_opt/contract.json",
+        "before": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2",
+        "after": "838b2f42205d6b1f373f6e0d8b802ed70f6b515e5f9e8e32ece258e66965fe1c"
+      },
+      {
+        "file": "FengWu_train/utils/thead_train_opt/contract.json",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/thead_train_opt/contract.json",
+        "before": "5f60a517044dc67a73736d401464d2bef0d6f1a1f3a15641a928805e95acd7a2",
+        "after": "838b2f42205d6b1f373f6e0d8b802ed70f6b515e5f9e8e32ece258e66965fe1c"
+      },
+      {
+        "file": "fengwu_gems/training/hcu/loss_views.py",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/flat_loss.py",
+        "before": "f8a8325c82780716d7e62b27c02a0c9f5f81a3631244cbd60f6e72d1e3a9a328",
+        "after": "5442a762183e6564389e67d9cdc74117db4e10196b6ab67cb19330e4fb732369"
+      },
+      {
+        "file": "FengWu_train/utils/hcu_train_opt/contract.json",
+        "before": "c2ede7675de342a876ea31006620652f2be8d7b6e618181616e19c8842e7f7d1",
+        "after": "d9df98774a139cf2c554162e8974db2cb50f24a4030a4de92e0b17b52d0e5042"
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "before": "228fade694709e630d3bdbd0d3806af649527b04ccc055a9fffb1d90755f3ab0",
+        "after": "019325fe42ba656c8e2382aff2114501f3444bc804d500cd24c75c3d030617da"
+      }
+    ],
+    "qualification": "candidate; per-platform device short regression and ordinary benefit must still pass"
+  },
+  "periodic_resident_data_20261023": {
+    "parent_manifest": "f6151714db5e39040c79abf988c41c167b4f38fd89cb9676444f489580609948",
+    "scope": "Periodic read/CPU normalization+cat/H2D and resident batch selection; optimizer/model/kernel/scientific expressions unchanged",
+    "source_pin_migrations": [],
+    "unchanged_math_files": 216,
+    "status": "candidate; requires five platform device short regression before deployment",
+    "not_preexisting": "1.0.8 np.load/get_data and data_preprocess always execute per batch; no application cache or periodic H2D hook"
+  },
+  "unified_milestone_20261026": {
+    "version": "1.0.10",
+    "base": "1.0.9",
+    "H100_adapter": {
+      "path": "FengWu/networks/utils/h100_infer_opt.py",
+      "original_sha256": "a12ba86f7396a0c656d77bfe574ed59a1d8ffdcc0f001a6667625c9b9dfec4a3",
+      "current_sha256": "a12ba86f7396a0c656d77bfe574ed59a1d8ffdcc0f001a6667625c9b9dfec4a3",
+      "byte_identical": true,
+      "original_verified_receipt_sha256": "397f5c16fa6156e2482f693f637fab8594dc06ae45f7f37646613fb6e7ad0774",
+      "Torch": "2.10.0a0+b558c986e8.nv25.11",
+      "GPU": "H100",
+      "qualification": "historical adapter only; common entry integration needs device revalidation"
+    },
+    "inference_entry": {
+      "before": "fe73a263b58ecae0386ebe3ba17d18c02e6283f76b996a717eb40a48565a8e29",
+      "after": "5e1020d57ef4c6c7445d66310dce1952543a4e517e65b4284eae4df8a496397d",
+      "formal_40_step_loop_AST_identical": true,
+      "existing_function_and_class_AST_identical": true,
+      "domestic_preparation_iterations_unchanged": true
+    },
+    "contract_migrations": [
+      {
+        "file": "FengWu/networks/utils/mthreads_infer_opt/contract.json",
+        "before_file_sha256": "8ffa0e210d121b6a5a071e45fb11adc7d737206fb25c314d878263704552b94a",
+        "after_file_sha256": "8abd6989a84fd1040b8f08be6748784694eca7644e06ccf263895ba4ed61c443",
+        "changes": [
+          {
+            "field": "source_sha/../../fengwu_version.py",
+            "target": "fengwu_version.py",
+            "before": "b3870f0d156bf9c561a58ebe7502b4653d480d40ea52d3a235d0a3ed9a0edd74",
+            "after": "b7de441825836f9b35dcb19158b60caf17ac4fc846deb948cbf5320060dd33be",
+            "reason": "release version metadata"
+          }
+        ]
+      },
+      {
+        "file": "FengWu/networks/utils/thead_infer_opt/contract.json",
+        "before_file_sha256": "3cc2e7bcf7d7eb894c62d7932b4a8baefb3041c891604f4608ea409e6b985fe4",
+        "after_file_sha256": "f2d55ab81d0da73ac19439b97d77aa5fe85bcf63624a1efcb683704d97b3c8e3",
+        "changes": [
+          {
+            "field": "source_sha/../../fengwu_version.py",
+            "target": "fengwu_version.py",
+            "before": "b3870f0d156bf9c561a58ebe7502b4653d480d40ea52d3a235d0a3ed9a0edd74",
+            "after": "b7de441825836f9b35dcb19158b60caf17ac4fc846deb948cbf5320060dd33be",
+            "reason": "release version metadata"
+          }
+        ]
+      },
+      {
+        "file": "FengWu_train/utils/ascend_train_opt/contract.json",
+        "before_file_sha256": "c96f31198470d91363d45aa552a0d83ef92961a1604b7dc4edfdc9e216638112",
+        "after_file_sha256": "5a9008c0a9bebab9007cd962764ce51dafd71e9a2fb4e2a5c66d80d500766fdf",
+        "changes": [
+          {
+            "field": "formal_sources/../fengwu_version.py",
+            "target": "fengwu_version.py",
+            "before": "b3870f0d156bf9c561a58ebe7502b4653d480d40ea52d3a235d0a3ed9a0edd74",
+            "after": "b7de441825836f9b35dcb19158b60caf17ac4fc846deb948cbf5320060dd33be",
+            "reason": "release version metadata"
+          }
+        ]
+      },
+      {
+        "file": "FengWu_train/utils/metax_train_opt/contract.json",
+        "before_file_sha256": "5f19da2a08732592c7395ab969cbfbae8058d6006f343877a83125c7a4971fe0",
+        "after_file_sha256": "cc110db81bdea9ffb319594686b6fa23de7d7d03bf8a00a870c0f0b1d79e5554",
+        "changes": [
+          {
+            "field": "formal_sources/../fengwu_version.py",
+            "target": "fengwu_version.py",
+            "before": "b3870f0d156bf9c561a58ebe7502b4653d480d40ea52d3a235d0a3ed9a0edd74",
+            "after": "b7de441825836f9b35dcb19158b60caf17ac4fc846deb948cbf5320060dd33be",
+            "reason": "release version metadata"
+          }
+        ]
+      },
+      {
+        "file": "FengWu_train/utils/mthreads_train_opt/contract.json",
+        "before_file_sha256": "a87d406479310f08b3ce5fae85328af60039a9531d4f16dc508a8218e21766a0",
+        "after_file_sha256": "358a95f9c2621065ceeb4ce60f23c555bbdcd770c245c0dec2e7383de1fb022f",
+        "changes": [
+          {
+            "field": "formal_sources/../fengwu_version.py",
+            "target": "fengwu_version.py",
+            "before": "b3870f0d156bf9c561a58ebe7502b4653d480d40ea52d3a235d0a3ed9a0edd74",
+            "after": "b7de441825836f9b35dcb19158b60caf17ac4fc846deb948cbf5320060dd33be",
+            "reason": "release version metadata"
+          }
+        ]
+      },
+      {
+        "file": "FengWu_train/utils/thead_train_opt/contract.json",
+        "before_file_sha256": "a991553e1c75282a4e63983c07f2a69aa687e8677227ab371a0f92467ebc1dfd",
+        "after_file_sha256": "94cec4b0d912cb0462360ac58fc014c550ce5486e781281aa8eb541d6842f569",
+        "changes": [
+          {
+            "field": "formal_sources/../fengwu_version.py",
+            "target": "fengwu_version.py",
+            "before": "b3870f0d156bf9c561a58ebe7502b4653d480d40ea52d3a235d0a3ed9a0edd74",
+            "after": "b7de441825836f9b35dcb19158b60caf17ac4fc846deb948cbf5320060dd33be",
+            "reason": "release version metadata"
+          }
+        ]
+      }
+    ],
+    "scope": "only version metadata and NVIDIA compile orchestration fingerprints migrated; numerical tolerances, environment/model qualification, mathematical helper pins remain unchanged"
+  }
+}

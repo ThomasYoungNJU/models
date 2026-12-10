@@ -1,0 +1,246 @@
+{
+  "version": "hcu-gfx938-training-v1-20261020",
+  "runtime": {
+    "architecture": "gfx938",
+    "torch": "2.10.0",
+    "hip": "6.3.26093",
+    "triton": "3.5.0",
+    "flag_gems": "5.0.2"
+  },
+  "unused": [
+    "conv2d",
+    "layer_norm_backward",
+    "slice_backward",
+    "convolution_backward",
+    "cat",
+    "copy_",
+    "mm",
+    "stack"
+  ],
+  "source_SHA256": {
+    "fengwu_gems/catalog.json": "e39e6f623cc639960108bab149f31760e687c4338eda318f8a628f4f7b21b021",
+    "fengwu_gems/loader.py": "b2c146dfe1362a0fbe1b561637c76db099eaf5782310a37553e8dac71aea3134",
+    "fengwu_gems/training/hcu/__init__.py": "16c37480a7f5d6232f26fc99446dd379ee13d74b740e8e971f667e79219f2ca9",
+    "fengwu_gems/training/hcu/attention_layout.py": "7c88ccf3e622d00a1c00cf98aa9f2b4ba0da0037ebcf8afb1a459e33c46dbd2c",
+    "fengwu_gems/training/hcu/bmm_shapes.json": "7a960cc30253e978a65824909c2ec89b610e495e8a4c561df3d15e720858b071",
+    "fengwu_gems/training/hcu/fp32_bmm.py": "533c6b1568ff53831ff6f7a87871de396a19c0d72c2b8fefce2a4a36b8932df4",
+    "fengwu_gems/training/hcu/loss_views.py": "c9da1abf020559081ac581c3a118324dffa509208ffe1bf9259158102aff6fcf",
+    "fengwu_gems/training/hcu/mask.py": "a1787cb056b524a2c7f5fc6639c8d5e4d31a691ed5eb09de140be3d32f8d4a77",
+    "fengwu_gems/training/hcu/pyramid.py": "cbdb78dda27ee9a6375c9363cf5ca24dccfb7ff63124f7f4e23f3b4542828c75",
+    "fengwu_gems/training/hcu/rope.py": "a35a5aa2d8ce16ad52828c15cc70ac865defff021bec803e9a9d95872de39a6b",
+    "fengwu_gems/training/hcu/window.py": "bf3e35a24180b76b9aba59d6728f6f2ba555c2ceb9c304b9af0c0b7ccfc0db0b",
+    "fengwu_runtime/optimization.py": "a31acbed7c78da7f9e864abf8d94057e1e312e848f9712d900fa20063b832087",
+    "FengWu_train/config/platforms/hcu.yaml": "474cd5324e237f121f07ce7648c621468d5b6ae2be5763bce3820059decf39ea",
+    "FengWu_train/models/model.py": "f070ebfe7d20c1e3b91bd02a5ec5e74365e07d1e9a657dfe5a9801fb8877aca8",
+    "FengWu_train/networks/LGUnet_all.py": "5ed4ec0bbf0a3deb784e0127ad059b28b5f53ff40557f1eb2ce7be4fdf885f26",
+    "FengWu_train/networks/utils/Attention.py": "013206e54812ec2252059bba1f6e4754a0de1a16118b294109d872f47bde6d63",
+    "FengWu_train/networks/utils/Blocks.py": "44d9ae481f5d2a2eb92a92ee8667033000e8baa0d5e274045a25413cd4cd41aa",
+    "FengWu_train/networks/utils/checkpoint_wrapper.py": "fedde22c5fba7f461314920a7a880b5bd33767d240e61fe35a7daca3fbc6f309",
+    "FengWu_train/networks/utils/positional_encodings.py": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
+    "FengWu_train/networks/utils/utils.py": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446",
+    "FengWu_train/utils/flaggems_runtime.py": "0bbe8c447256bf74266765403019b7348e446bc0c19aaa148847ebee4c241779",
+    "FengWu_train/utils/hcu_train_opt/__init__.py": "3d39d76b0249f712a6bfe5b371fdfd4228f2c657331e37b629748f4305da121c"
+  },
+  "normalized_mathematical_function_AST_proof": {
+    "rope.py": {
+      "original_source_SHA256": "eeff5dcb76a1e1e5a25da0625946e2f6485ccefe5a91b476ed6be0b979605786",
+      "omitted_diagnostic_functions": [
+        "_compare",
+        "component_test",
+        "reference"
+      ],
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "_rn_mul": "55a2a127bbd5ecedafe2368496ee7f502c864d55d5b38f1f4cd8506087d269cc",
+        "_rn_add": "acb4754119036ddda15dab9b5896d7b033faa5679959cc3709d7802a52619ac1",
+        "_rn_sub": "07236ef25b650ecb96bfdec1a3dc47cec86588421b15f0c9bffb0d053fe93cd6",
+        "_forward": "25091281f3f0cbffb38839b64c1a1b07db5533638b9eaef0685b4852131d7353",
+        "_backward": "d6ac73024e08a7f7131454e300079d1ca01ca53af8c8b097a0ba3530cb5e951e",
+        "_require": "289a70508bbee4e0dca57b3092121ad5435b793d354833c277ff98bc7266d356",
+        "_precision": "068d31255161145f06725d5ca3c7df48587f03ba390a825ac6b56e7777ebc5a4",
+        "_amp_disabled": "e65f49961018443503b5096579a93073871d42abfda5de281492e77d7788d699",
+        "language_source_proof": "f5a59644d177d76dbff20c9c5827d90302faa202e827af580bf6c4f18d42204d",
+        "_runtime_contract": "fbb1ce9acb36625831e976a7ecdc899680fc36c574977c468153daa0dd9bb92c",
+        "_has_observers": "11b3c05a21048e86f783ec638caac32887fc79c3537981cc9304c4b1c55a843b",
+        "_attention_source": "6e72eec050267c4c8a8234eb528d8e1e7d7edc3dc03057cea82f0d304e8ceab3",
+        "_validate": "a22c9d74eb4b15de46620f09b0516accf601c585615050c4fb85c6cddf77ecd8",
+        "PairedRoPE": "7165f33f8f7263be5ddc6e38b2a48dc6ae945f42f187e79fab46fa1257592115",
+        "_tensors": "fea0b56e5f43a66a8d77f7b13c5deab0cff6437beb13a28ec490f38c4863fae3",
+        "run": "aab51bf644dc640f7a83bd5e61524b8497d25a08cb374be1744d36f3aa49a0df",
+        "_identity": "aaa70c1985db78225cd653926673ec5c1111e1a23da3571876a228a886c31383",
+        "install": "b2da1e05ff4149acf5639422a8b3e272900047f46b344ea41f126a5880218817",
+        "uninstall": "994913a7be4508f2218353c8186325f0cc5fd670fa78f6fc170481a14044d6b6"
+      },
+      "metadata_only_exceptions": []
+    },
+    "window.py": {
+      "original_source_SHA256": "0a1d28280b51a677b2ebce16354cb62bb8f5fd2953386792e3f3e8f73838fafc",
+      "omitted_diagnostic_functions": [
+        "_comparison",
+        "_rng_hashes",
+        "_rng_snapshot",
+        "checkpoint_component_test",
+        "component_gate",
+        "component_test",
+        "reference_pack",
+        "reference_unpack"
+      ],
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "_pack": "7ea5e6fa7ca6b3ea345836c650d1120b65b2852508a69ac38777d686b59848f3",
+        "_pack_vjp": "b130af728b52930b7ef44b09e2646280497585f5751e4806389a3cc9f2ae64e9",
+        "_unpack": "de50c4103e1266d2eb5a6ed7b93c8e3e13a94e216b6722080815aa85b5690cdd",
+        "_unpack_vjp": "b32800ba47dee82595c602bbebf22e3d2fdd204343032e4056c6e4e4aa691141",
+        "geometry": "27a2600ec096509d90c58338f28ac7d26a1182bd9f147ef81ac69258409fa3b9",
+        "_tensor": "6eee66a0232db950f77acfccd5bcf771f0bdf97fc9c27d9a2fe11c92da7c5dd6",
+        "PackWindows": "064aaf6ed2ec0bf977a458b82bc47c6a51ad621db5843f45b33c8d5b496d76d6",
+        "UnpackWindows": "40bb6fb3f8955f0b9cb8649218af636662a24fd5f8634f82319a6a33cf339b5c",
+        "pack": "22af4a1c1b55e1a834035cd85eda64a33eb1e6f1c617b71d4a5f513f67008567",
+        "unpack": "c1fd87a91c818240a673246cfda0fbd82b38fe29a9be10be384407f47a7cd89b"
+      },
+      "metadata_only_exceptions": []
+    },
+    "pyramid.py": {
+      "original_source_SHA256": "df6cd8d4f8f5b56615eb463aee170a57e7b77953e3b6550e8ef1045661fd01e6",
+      "omitted_diagnostic_functions": [
+        "component",
+        "reference_expand",
+        "reference_merge"
+      ],
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "_merge_forward": "972e5c883600c9298e439cbbdfd49e50bc6255a5f2d9c157dd1f0f7a07b061ec",
+        "_merge_backward": "9fd4a98524c5ea424eadfe49e8afbd7eaaab371c44b8b24677ab8ac429e3918f",
+        "_expand_forward": "42e9f33f3f0a29d4480509b4a07efc07b36873f62c8cadaa71fd996f430a549e",
+        "_expand_backward": "f78371f0139105e4be40aed7d1259ff7911b18a00ca0ab68862b055344aea8af",
+        "eligible": "7374b737b40cba20e1edb2f52a89fd3374be3569bfca72646a01c816f8e43197",
+        "Merge": "216826cfabe783f5fe9e82c8d05753e95f56cedc608af319d574406826373ad6",
+        "Expand": "3765acbd0252cd841e8baa65cde29d4220b696b16eba3c88b244d13afec87859",
+        "_identity": "6ed1a56879b8990fc8d91dfed178e5b5981032dfaab56af46ebf4fc67a0f0658",
+        "install": "b925f30f888f13865a2074ef763d49297fee91adc29bce72c8dfca55cfe13855",
+        "uninstall": "922e449cd057bbfbdea31a7a8f88ca74c4a7884aa6a487a3ed4956c45780762a"
+      },
+      "metadata_only_exceptions": []
+    },
+    "attention_layout.py": {
+      "original_source_SHA256": "b1ebd58494543ccfa071c49f0f2675d0e58979220478b5fb4fdcc6ca20747c5e",
+      "omitted_diagnostic_functions": [],
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "flat_add": "64741e2456144889f8aeee6c4c5bcd6c2cfc462509693b91a6a8c5630bcd64aa",
+        "install": "0eb334ac876c8d9c78ec3c8e3f955d86ed1f5047425d345fea7508bfca4891e6"
+      },
+      "metadata_only_exceptions": []
+    },
+    "mask.py": {
+      "original_source_SHA256": "cb78858be8b14125730374720290378d3bef2d44667f87e2b43148fc379bd135",
+      "omitted_diagnostic_functions": [],
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "_geometry_key": "76d4346e5dfdad593b238c44c7cb9126342c3b9845812080b2deb30d07a97f0e",
+        "DenseMaskCache": "0ddc078950c7b2a41f2231de0ff7f5d00727fa8897704faebf729a2a2d74686b"
+      },
+      "metadata_only_exceptions": []
+    },
+    "fp32_bmm.py": {
+      "original_source_SHA256": "3a83d1a836d0b3908a5e91985024ca550b1e60b68e1d65e43866c9e9ec11eef6",
+      "omitted_diagnostic_functions": [],
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "signature": "257b3d5d392f629632f236d466a577c87d42f785069a3cc9afd83ea16ea728f4",
+        "checked": "ab0f7023bbed042e92fd4fd81a312075ce49f7e2f27b69e34a6b9f117dd95c3e",
+        "library": "bf442fcc9714bb3cc1ec7f76dc81d28da4639bbbb726e0990d0044fa8859b35c",
+        "handle": "b69a7806824e2470131d960a55044ca4f01b5d89914f8738d25b3f49ada6db2d",
+        "close": "de9374a128274611f9befe5540c9e830999cd1615da37c2fad1199f551cc2307",
+        "run": "014b2704d18a4700ddfe808d06272286d898b6b50fe6e5f4d33a46bbc986574b",
+        "product": "7efdbaae6d95b38beca24a0287d37ac8ef40d74e138179f077d04597d82530f3",
+        "Matmul": "238a5ea0adb0587f87523db1fa73bd44193422ab3be5fc0496761836ce23bd39",
+        "attention_matmul": "8c3e88407d94935b8d11583d0459e318c914df0b93c4c4c6b4e1cac678d38915"
+      },
+      "metadata_only_exceptions": [
+        "configure"
+      ]
+    },
+    "loss_views.py": {
+      "source": "Existing qualified FP32 FG loss views, diagnostic shell omitted",
+      "mathematical_and_runtime_function_AST_SHA256": {
+        "make": "09802b3f54b0e74912c6b2610dd5556b850e8c6c5924ca8947b98bb737de8498",
+        "install": "37c83c1eecc4b01ece847e6c746cc02b85f62b2774ca5675df1bc5baf5ec5284"
+      }
+    }
+  },
+  "policy": {
+    "public_dtype": "FP32",
+    "AMP": false,
+    "native_precision": [
+      false,
+      true,
+      "highest"
+    ],
+    "private_BLAS_math_mode": 0,
+    "exact_component_matrix_shapes": 2,
+    "compiler": false,
+    "new_multistream": false,
+    "initial_training_only": true,
+    "checkpoint_and_400epoch_scheduler_preserved": true
+  },
+  "acceptance": {
+    "latest_user_minimum_relative_H100_MFU_percent": 80,
+    "user_authorized_two_node_deployment": true,
+    "ordinary_short_phase": "blas_exact_timing_v1",
+    "GPU_compute_s": 47.66515405273437,
+    "E2E_s": 107.292609449,
+    "MFU_percent_170T": 9.44863385392663,
+    "relative_H100_MFU_percent": 91.34081833680827,
+    "full_update_phase": "blas_exact_update_v1",
+    "full_138_gradient_parameter_AdamW_gate": "passed",
+    "coverage": {
+      "denominator": 38,
+      "numerator": 33,
+      "kind_percent": 86.84210526315789,
+      "frozen_denominator_sha256": "405fc84194373b3d71449c4ce08d541c112ef0d33ba7a8e5abbc389c0053ed16",
+      "covered": [
+        "_foreach_add_",
+        "_foreach_addcdiv_",
+        "_foreach_addcmul_",
+        "_foreach_div_",
+        "_foreach_lerp_",
+        "_foreach_mul_",
+        "_foreach_sqrt",
+        "_softmax",
+        "_softmax_backward_data",
+        "add",
+        "add_",
+        "addmm",
+        "bmm",
+        "cat",
+        "copy_",
+        "div",
+        "eq",
+        "exp",
+        "fill_",
+        "gelu",
+        "gelu_backward",
+        "masked_fill_",
+        "mean",
+        "mul",
+        "native_layer_norm",
+        "ne",
+        "neg",
+        "pow",
+        "roll",
+        "softplus",
+        "softplus_backward",
+        "sub",
+        "sum"
+      ],
+      "missing": [
+        "convolution_backward",
+        "miopen_convolution",
+        "miopen_convolution_transpose",
+        "mm",
+        "native_layer_norm_backward"
+      ],
+      "project_included": true,
+      "note": "API-kind union; not all-call/time/FLOPs coverage; fusion does not shrink D"
+    },
+    "H100_loss_first2_epoch_gate_percent": 5,
+    "auxiliary_per_batch_1e6_screen": "Some single-ULP failures retained; original A/A noise same order, not represented as bitwise training identity",
+    "no_400epoch_convergence_claim": true
+  },
+  "qualified_research_archive_SHA256": "4fcad68de9fba5a5476ae0fe93dc90c74ef6d3ecd998b2e78c3a73502a0bc164"
+}

@@ -1,0 +1,12 @@
+{
+  "version": "hcu-fengwu-infer-20261016-v1",
+  "scope": "FP32, tested shape/stride only; guarded TF32-RNE internal transport; not a dtype/AMP change",
+  "tiles": [
+    {"shape": [16200,1152,1152], "a_stride": [1152,1], "b_stride": [1,1152], "tile": [64,128,64,4]},
+    {"shape": [259200,384,96], "a_stride": [96,1], "b_stride": [1,96], "tile": [64,128,64,4]},
+    {"shape": [64800,768,192], "a_stride": [192,1], "b_stride": [1,192], "tile": [64,128,64,4]},
+    {"shape": [16200,1536,384], "a_stride": [384,1], "b_stride": [1,384], "tile": [64,128,64,4]},
+    {"shape": [16200,384,1536], "a_stride": [1536,1], "b_stride": [1,1536], "tile": [64,128,64,4]},
+    {"shape": [64800,576,192], "a_stride": [192,1], "b_stride": [1,192], "tile": [64,128,64,4]}
+  ]
+}

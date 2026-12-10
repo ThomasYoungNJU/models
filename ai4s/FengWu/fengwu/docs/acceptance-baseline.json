@@ -1,0 +1,40 @@
+{
+  "model_version": "1.0.10",
+  "devices_per_run": 1,
+  "training_epochs": 400,
+  "inference_steps": 40,
+  "final_lead_hours": 240,
+  "training_threshold_percent": 5.0,
+  "platforms": {
+    "h100": {
+      "device": "NVIDIA H100",
+      "inference_passed_fields": 34,
+      "training_loss_passed": true
+    },
+    "ascend": {
+      "device": "华为昇腾 910C",
+      "inference_passed_fields": 34,
+      "training_loss_passed": true
+    },
+    "hcu": {
+      "device": "海光 BW1101",
+      "inference_passed_fields": 34,
+      "training_loss_passed": true
+    },
+    "metax": {
+      "device": "沐曦 C550",
+      "inference_passed_fields": 34,
+      "training_loss_passed": true
+    },
+    "mthreads": {
+      "device": "摩尔线程 S5000",
+      "inference_passed_fields": 34,
+      "training_loss_passed": true
+    },
+    "thead": {
+      "device": "平头哥 PPU-ZW810E",
+      "inference_passed_fields": 34,
+      "training_loss_passed": true
+    }
+  }
+}

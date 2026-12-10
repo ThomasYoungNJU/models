@@ -1,0 +1,1126 @@
+{
+  "platform": "thead",
+  "limit_min_speedup": 1.05,
+  "contracts": {
+    "add": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 0,
+        "training_calls": 16,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "training largest input volume"
+        ],
+        "case_id": "add_04"
+      }
+    ],
+    "add_": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 0,
+        "training_calls": 44,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "training largest input volume"
+        ],
+        "case_id": "add__03"
+      }
+    ],
+    "gelu": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              90,
+              180,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              24883200,
+              276480,
+              1536,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 96,
+        "training_calls": 720,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "training top3 count"
+        ],
+        "case_id": "gelu_00"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              180,
+              360,
+              768
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              49766400,
+              276480,
+              768,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 96,
+        "training_calls": 720,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "training top3 count"
+        ],
+        "case_id": "gelu_01"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              360,
+              720,
+              384
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              99532800,
+              276480,
+              384,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 96,
+        "training_calls": 648,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "inference largest input volume",
+          "training top3 count",
+          "training largest input volume"
+        ],
+        "case_id": "gelu_02"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              90,
+              180,
+              4608
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              74649600,
+              829440,
+              4608,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 48,
+        "training_calls": 288,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "case_id": "gelu_extra"
+      }
+    ],
+    "mean": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              3600,
+              3,
+              72,
+              72
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              15552,
+              5184,
+              72,
+              1
+            ]
+          },
+          {
+            "path": "args[1][0]",
+            "kind": "int",
+            "value": -3
+          }
+        ],
+        "inference_calls": 96,
+        "training_calls": 648,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "training top3 count"
+        ],
+        "case_id": "mean_02"
+      }
+    ],
+    "neg": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 0,
+        "training_calls": 36,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "training largest input volume"
+        ],
+        "case_id": "neg_03"
+      }
+    ],
+    "sub": [
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1350,
+              6,
+              12,
+              16
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              1152,
+              192,
+              16,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              1350,
+              6,
+              12,
+              16
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              1152,
+              192,
+              16,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 384,
+        "training_calls": 2880,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "training top3 count"
+        ],
+        "case_id": "sub_00"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              5400,
+              6,
+              12,
+              8
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              576,
+              96,
+              8,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              5400,
+              6,
+              12,
+              8
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              576,
+              96,
+              8,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 384,
+        "training_calls": 2880,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "training top3 count"
+        ],
+        "case_id": "sub_01"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              10800,
+              6,
+              12,
+              8
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              576,
+              96,
+              8,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              10800,
+              6,
+              12,
+              8
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              576,
+              96,
+              8,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 384,
+        "training_calls": 2592,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "inference top3 count",
+          "inference largest input volume",
+          "training top3 count"
+        ],
+        "case_id": "sub_02"
+      },
+      {
+        "inputs": [
+          {
+            "path": "args[0]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          },
+          {
+            "path": "args[1]",
+            "kind": "tensor",
+            "shape": [
+              1,
+              71638560
+            ],
+            "dtype": "torch.float32",
+            "device": "npu:0",
+            "layout": "torch.strided",
+            "stride": [
+              71638560,
+              1
+            ]
+          }
+        ],
+        "inference_calls": 0,
+        "training_calls": 36,
+        "origins": [
+          "FlagGems implementation"
+        ],
+        "selection": [
+          "training largest input volume"
+        ],
+        "case_id": "sub_03"
+      }
+    ]
+  },
+  "variants": {
+    "add": {
+      "add_04": "tool"
+    },
+    "add_": {
+      "add__03": "direct"
+    },
+    "gelu": {
+      "gelu_00": "tool",
+      "gelu_01": "tool",
+      "gelu_02": "tool",
+      "gelu_extra": "tool"
+    },
+    "mean": {
+      "mean_02": "tool"
+    },
+    "neg": {
+      "neg_03": "tool"
+    },
+    "sub": {
+      "sub_00": "tool",
+      "sub_01": "tool",
+      "sub_02": "tool",
+      "sub_03": "tool"
+    }
+  },
+  "evidence": [
+    {
+      "op": "add",
+      "case": "add_04",
+      "variant": "tool",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.4771600067615509,
+        "candidate_ms": 0.43667998909950256,
+        "speedup": 1.092699502318675,
+        "samples": [
+          [
+            0.4955599904060364,
+            0.48159998655319214,
+            0.47920000553131104,
+            0.49355998635292053,
+            0.4796000123023987,
+            0.4771600067615509,
+            0.4763999879360199,
+            0.4724400043487549,
+            0.47547999024391174,
+            0.474480003118515,
+            0.4740400016307831
+          ],
+          [
+            0.45028001070022583,
+            0.43667998909950256,
+            0.4368000030517578,
+            0.43727999925613403,
+            0.43323999643325806,
+            0.4366399943828583,
+            0.4317600131034851,
+            0.4375999867916107,
+            0.4312399923801422,
+            0.43727999925613403,
+            0.43112000823020935
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add_",
+      "case": "add__03",
+      "variant": "direct",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.4591600000858307,
+        "candidate_ms": 0.4277999997138977,
+        "speedup": 1.0733052837608832,
+        "samples": [
+          [
+            0.47124001383781433,
+            0.4591600000858307,
+            0.46452000737190247,
+            0.45820000767707825,
+            0.45576000213623047,
+            0.45636001229286194,
+            0.454039990901947,
+            0.467960000038147,
+            0.4575200080871582,
+            0.4614799916744232,
+            0.46276000142097473
+          ],
+          [
+            0.4320000112056732,
+            0.4280399978160858,
+            0.4277999997138977,
+            0.4325999915599823,
+            0.427839994430542,
+            0.42056000232696533,
+            0.427480012178421,
+            0.42103999853134155,
+            0.42792001366615295,
+            0.4259200096130371,
+            0.4257600009441376
+          ]
+        ]
+      }
+    },
+    {
+      "op": "gelu",
+      "case": "gelu_00",
+      "variant": "tool",
+      "revision": "r2",
+      "timing": {
+        "before_ms": 0.1852799952030182,
+        "candidate_ms": 0.13684000074863434,
+        "speedup": 1.3539900189226453,
+        "samples": [
+          [
+            0.3097200095653534,
+            0.20520000159740448,
+            0.19047999382019043,
+            0.19555999338626862,
+            0.18196000158786774,
+            0.18267999589443207,
+            0.18863999843597412,
+            0.18116000294685364,
+            0.17980000376701355,
+            0.1852799952030182,
+            0.17951999604701996
+          ],
+          [
+            0.17688000202178955,
+            0.13779999315738678,
+            0.13684000074863434,
+            0.13636000454425812,
+            0.1393200010061264,
+            0.13116000592708588,
+            0.1369200050830841,
+            0.13007999956607819,
+            0.14000000059604645,
+            0.13556000590324402,
+            0.13303999602794647
+          ]
+        ]
+      }
+    },
+    {
+      "op": "mean",
+      "case": "mean_02",
+      "variant": "tool",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.19539999961853027,
+        "candidate_ms": 0.18000000715255737,
+        "speedup": 1.0855555103001788,
+        "samples": [
+          [
+            0.2064400017261505,
+            0.19563999772071838,
+            0.19539999961853027,
+            0.19336000084877014,
+            0.18863999843597412,
+            0.19828000664710999,
+            0.19016000628471375,
+            0.19412000477313995,
+            0.1966799944639206,
+            0.18775999546051025,
+            0.20363999903202057
+          ],
+          [
+            0.19020000100135803,
+            0.17504000663757324,
+            0.19480000436306,
+            0.18376000225543976,
+            0.17880000174045563,
+            0.18012000620365143,
+            0.17815999686717987,
+            0.1719599962234497,
+            0.18000000715255737,
+            0.17396000027656555,
+            0.18095999956130981
+          ]
+        ]
+      }
+    },
+    {
+      "op": "neg",
+      "case": "neg_03",
+      "variant": "tool",
+      "revision": "r2",
+      "timing": {
+        "before_ms": 0.34380000829696655,
+        "candidate_ms": 0.30535998940467834,
+        "speedup": 1.125884268489889,
+        "samples": [
+          [
+            0.3659200072288513,
+            0.35740000009536743,
+            0.33924001455307007,
+            0.34564000368118286,
+            0.33908000588417053,
+            0.3447999954223633,
+            0.3404400050640106,
+            0.3439199924468994,
+            0.33348000049591064,
+            0.34380000829696655,
+            0.3415200114250183
+          ],
+          [
+            0.3102400004863739,
+            0.30171999335289,
+            0.31415998935699463,
+            0.30776000022888184,
+            0.30667999386787415,
+            0.3012000024318695,
+            0.3027600049972534,
+            0.30535998940467834,
+            0.31327998638153076,
+            0.30347999930381775,
+            0.3014400005340576
+          ]
+        ]
+      }
+    },
+    {
+      "op": "sub",
+      "case": "sub_00",
+      "variant": "tool",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.09443999826908112,
+        "candidate_ms": 0.050439998507499695,
+        "speedup": 1.8723235738208688,
+        "samples": [
+          [
+            0.12200000137090683,
+            0.10480000078678131,
+            0.11231999844312668,
+            0.09443999826908112,
+            0.08607999980449677,
+            0.08900000154972076,
+            0.08395999670028687,
+            0.10171999782323837,
+            0.10339999943971634,
+            0.09211999922990799,
+            0.08928000181913376
+          ],
+          [
+            0.060520000755786896,
+            0.04667999967932701,
+            0.07119999825954437,
+            0.049240000545978546,
+            0.052080001682043076,
+            0.04540000110864639,
+            0.050439998507499695,
+            0.04447999969124794,
+            0.0560000017285347,
+            0.04836000129580498,
+            0.05592000111937523
+          ]
+        ]
+      }
+    },
+    {
+      "op": "sub",
+      "case": "sub_01",
+      "variant": "tool",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.09064000099897385,
+        "candidate_ms": 0.053119998425245285,
+        "speedup": 1.706325370595214,
+        "samples": [
+          [
+            0.11395999789237976,
+            0.10815999656915665,
+            0.09195999801158905,
+            0.09111999720335007,
+            0.08460000157356262,
+            0.08748000115156174,
+            0.09827999770641327,
+            0.08959999680519104,
+            0.0841199979186058,
+            0.09064000099897385,
+            0.08579999953508377
+          ],
+          [
+            0.07596000283956528,
+            0.05347999930381775,
+            0.0560000017285347,
+            0.046480000019073486,
+            0.05215999856591225,
+            0.04583999887108803,
+            0.06644000113010406,
+            0.053119998425245285,
+            0.05079999938607216,
+            0.047600001096725464,
+            0.055319998413324356
+          ]
+        ]
+      }
+    },
+    {
+      "op": "sub",
+      "case": "sub_02",
+      "variant": "tool",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.1021599993109703,
+        "candidate_ms": 0.06520000100135803,
+        "speedup": 1.56687113101183,
+        "samples": [
+          [
+            0.10976000130176544,
+            0.12151999771595001,
+            0.11992000043392181,
+            0.10320000350475311,
+            0.09796000272035599,
+            0.10367999970912933,
+            0.097680002450943,
+            0.10019999742507935,
+            0.09436000138521194,
+            0.1021599993109703,
+            0.09567999839782715
+          ],
+          [
+            0.06852000206708908,
+            0.061799999326467514,
+            0.06932000070810318,
+            0.06212000176310539,
+            0.06520000100135803,
+            0.060839999467134476,
+            0.06908000260591507,
+            0.0737999975681305,
+            0.06511999666690826,
+            0.05959999933838844,
+            0.06567999720573425
+          ]
+        ]
+      }
+    },
+    {
+      "op": "sub",
+      "case": "sub_03",
+      "variant": "tool",
+      "revision": "",
+      "timing": {
+        "before_ms": 0.476639986038208,
+        "candidate_ms": 0.4360400140285492,
+        "speedup": 1.0931106565990538,
+        "samples": [
+          [
+            0.4960800111293793,
+            0.480320006608963,
+            0.476639986038208,
+            0.4728800058364868,
+            0.48532000184059143,
+            0.47675999999046326,
+            0.49112001061439514,
+            0.4749999940395355,
+            0.46860000491142273,
+            0.4747200012207031,
+            0.4692800045013428
+          ],
+          [
+            0.4360400140285492,
+            0.43700000643730164,
+            0.4334000051021576,
+            0.4365200102329254,
+            0.43292000889778137,
+            0.43623998761177063,
+            0.4390000104904175,
+            0.43775999546051025,
+            0.4357199966907501,
+            0.43140000104904175,
+            0.4346800148487091
+          ]
+        ]
+      }
+    },
+    {
+      "op": "gelu",
+      "case": "gelu_01",
+      "variant": "tool",
+      "revision": "r2",
+      "timing": {
+        "before_ms": 0.25863999128341675,
+        "candidate_ms": 0.2372400015592575,
+        "speedup": 1.0902039689070477,
+        "samples": [
+          [
+            0.27564001083374023,
+            0.26495999097824097,
+            0.25968000292778015,
+            0.26820001006126404,
+            0.2518799901008606,
+            0.26179999113082886,
+            0.2524000108242035,
+            0.2574799954891205,
+            0.25863999128341675,
+            0.2572000026702881,
+            0.2572000026702881
+          ],
+          [
+            0.24131999909877777,
+            0.2372400015592575,
+            0.2414799928665161,
+            0.2377600073814392,
+            0.2468000054359436,
+            0.2319599986076355,
+            0.23744000494480133,
+            0.22703999280929565,
+            0.23712000250816345,
+            0.23583999276161194,
+            0.23707999289035797
+          ]
+        ]
+      }
+    },
+    {
+      "op": "gelu",
+      "case": "gelu_02",
+      "variant": "tool",
+      "revision": "r2",
+      "timing": {
+        "before_ms": 0.4505600035190582,
+        "candidate_ms": 0.42800000309944153,
+        "speedup": 1.0527102809725333,
+        "samples": [
+          [
+            0.47196000814437866,
+            0.4591600000858307,
+            0.4620400071144104,
+            0.4505600035190582,
+            0.45311999320983887,
+            0.44892001152038574,
+            0.45239999890327454,
+            0.4487200081348419,
+            0.4461199939250946,
+            0.44896000623703003,
+            0.44652000069618225
+          ],
+          [
+            0.4397200047969818,
+            0.4293999969959259,
+            0.42684000730514526,
+            0.42816001176834106,
+            0.42320001125335693,
+            0.43187999725341797,
+            0.42800000309944153,
+            0.4249599874019623,
+            0.4294799864292145,
+            0.42688000202178955,
+            0.42552000284194946
+          ]
+        ]
+      }
+    },
+    {
+      "op": "gelu",
+      "case": "gelu_extra",
+      "variant": "tool",
+      "revision": "r2",
+      "timing": {
+        "before_ms": 0.3633599877357483,
+        "candidate_ms": 0.3306800127029419,
+        "speedup": 1.0988265809163484,
+        "samples": [
+          [
+            0.3869599997997284,
+            0.376120001077652,
+            0.36208000779151917,
+            0.3633599877357483,
+            0.37623998522758484,
+            0.36447998881340027,
+            0.35631999373435974,
+            0.36059999465942383,
+            0.3616800010204315,
+            0.3813199996948242,
+            0.3590799868106842
+          ],
+          [
+            0.3346000015735626,
+            0.32580000162124634,
+            0.33535999059677124,
+            0.3310000002384186,
+            0.3306800127029419,
+            0.32392001152038574,
+            0.3296400010585785,
+            0.33160001039505005,
+            0.33351999521255493,
+            0.32387998700141907,
+            0.33055999875068665
+          ]
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "op": "add_",
+      "case": "add__03",
+      "variant": "tool",
+      "revision": "",
+      "passed": true,
+      "speedup": 0.6536392003085735
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_00",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "mm",
+      "case": "mm_00",
+      "variant": "tool",
+      "revision": "r2",
+      "passed": true,
+      "speedup": 0.6569760589125084
+    },
+    {
+      "op": "stack",
+      "case": "stack_00",
+      "variant": "tool",
+      "revision": "",
+      "passed": true,
+      "speedup": 1.022608487594561
+    },
+    {
+      "op": "stack",
+      "case": "stack_01",
+      "variant": "tool",
+      "revision": "",
+      "passed": true,
+      "speedup": 1.0278077377626946
+    },
+    {
+      "op": "stack",
+      "case": "stack_02",
+      "variant": "tool",
+      "revision": "",
+      "passed": true,
+      "speedup": 1.015922424216166
+    },
+    {
+      "op": "_softmax_backward_data",
+      "case": "_softmax_backward_data_00",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "_softmax_backward_data",
+      "case": "_softmax_backward_data_01",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "_softmax_backward_data",
+      "case": "_softmax_backward_data_02",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_01",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_02",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_extra",
+      "variant": "tool",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_00",
+      "variant": "nofma",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_01",
+      "variant": "nofma",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_02",
+      "variant": "nofma",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    },
+    {
+      "op": "gelu_backward",
+      "case": "gelu_backward_extra",
+      "variant": "nofma",
+      "revision": "r3",
+      "passed": false,
+      "speedup": null
+    }
+  ]
+}

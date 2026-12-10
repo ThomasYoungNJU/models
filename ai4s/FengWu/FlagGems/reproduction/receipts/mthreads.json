@@ -1,0 +1,16 @@
+{
+  "family": "mthreads",
+  "original_source": {
+    "type": "unmodified_original_wheel",
+    "filename": "flag_gems-5.0.2-py3-none-any.whl",
+    "sha256": "d7c5a6121bf2d3f7daddde43bfa7cae739de6cb5b294dcfe7ae6173045c35552"
+  },
+  "original_archive_sha256": "d7c5a6121bf2d3f7daddde43bfa7cae739de6cb5b294dcfe7ae6173045c35552",
+  "pristine_files": 1396,
+  "pristine_unmodified_verified": true,
+  "applied_files": 27,
+  "removed_files": [],
+  "qualified_files": 1413,
+  "qualified_full_source_exact": true,
+  "original_and_active_separate": true
+}

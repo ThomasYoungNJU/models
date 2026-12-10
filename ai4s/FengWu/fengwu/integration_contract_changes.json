@@ -1,0 +1,163 @@
+{
+  "history_rc1": {
+    "ascend": {
+      "version": "1.0.0rc1",
+      "hardware_requalified": false,
+      "original_contract_sha256": "a79d724da2660dec42c4c9ed78f3776a94cc89f69bea2f244aa4e8f0335bea0c",
+      "orchestration_fingerprint_changes": {
+        "utils/accelerator.py": {
+          "before": "45218e4dff32d74ae789d9d9f2e60fa93ba2052b89a4ff2d93f58874cc1a2e22",
+          "after": "de36c78baa4cdbdab832f2d0b75b1ea6efee65141a35840728cbacec3c6870f5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/flaggems_runtime.py": {
+          "before": "4d8d0f078b786f30aec676260545b8a12d3d757bd846ee268b542ce96afab407",
+          "after": "1153b3c0da2d76a88948a6385c71435c2abde72737c8c2334f95587a99a8cac5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/runtime_guard.py": {
+          "before": "986624f3b5fcf853fa3765b9b0cce0689e7782df7721c11bacfb780dd4f6484a",
+          "after": "bf87dadfc9677d05f0bf5d02914f0152e2ae1ff88db91aca140036fd88812245",
+          "reason": "compatibility import to shared runtime"
+        }
+      }
+    },
+    "metax": {
+      "version": "1.0.0rc1",
+      "hardware_requalified": false,
+      "original_contract_sha256": "c80beea2d406a279ba4014f47e6a31c7255d16b772ceb57fd6898f3254814db6",
+      "orchestration_fingerprint_changes": {
+        "utils/accelerator.py": {
+          "before": "45218e4dff32d74ae789d9d9f2e60fa93ba2052b89a4ff2d93f58874cc1a2e22",
+          "after": "de36c78baa4cdbdab832f2d0b75b1ea6efee65141a35840728cbacec3c6870f5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/flaggems_runtime.py": {
+          "before": "4d8d0f078b786f30aec676260545b8a12d3d757bd846ee268b542ce96afab407",
+          "after": "1153b3c0da2d76a88948a6385c71435c2abde72737c8c2334f95587a99a8cac5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/runtime_guard.py": {
+          "before": "986624f3b5fcf853fa3765b9b0cce0689e7782df7721c11bacfb780dd4f6484a",
+          "after": "bf87dadfc9677d05f0bf5d02914f0152e2ae1ff88db91aca140036fd88812245",
+          "reason": "compatibility import to shared runtime"
+        }
+      }
+    },
+    "mthreads": {
+      "version": "1.0.0rc1",
+      "hardware_requalified": false,
+      "original_contract_sha256": "953796b491c95f04cacc708dcda2a7ce9beae4c4b346a31e3240ba8510caa47d",
+      "orchestration_fingerprint_changes": {
+        "utils/accelerator.py": {
+          "before": "45218e4dff32d74ae789d9d9f2e60fa93ba2052b89a4ff2d93f58874cc1a2e22",
+          "after": "de36c78baa4cdbdab832f2d0b75b1ea6efee65141a35840728cbacec3c6870f5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/flaggems_runtime.py": {
+          "before": "4d8d0f078b786f30aec676260545b8a12d3d757bd846ee268b542ce96afab407",
+          "after": "1153b3c0da2d76a88948a6385c71435c2abde72737c8c2334f95587a99a8cac5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/runtime_guard.py": {
+          "before": "986624f3b5fcf853fa3765b9b0cce0689e7782df7721c11bacfb780dd4f6484a",
+          "after": "bf87dadfc9677d05f0bf5d02914f0152e2ae1ff88db91aca140036fd88812245",
+          "reason": "compatibility import to shared runtime"
+        }
+      }
+    },
+    "thead": {
+      "version": "1.0.0rc1",
+      "hardware_requalified": false,
+      "original_contract_sha256": "241fb2d7cf5eeea43c943f6c04f93301e1e0a3fbf5dc3cede3b60f175d8e543c",
+      "orchestration_fingerprint_changes": {
+        "utils/accelerator.py": {
+          "before": "45218e4dff32d74ae789d9d9f2e60fa93ba2052b89a4ff2d93f58874cc1a2e22",
+          "after": "de36c78baa4cdbdab832f2d0b75b1ea6efee65141a35840728cbacec3c6870f5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/flaggems_runtime.py": {
+          "before": "4d8d0f078b786f30aec676260545b8a12d3d757bd846ee268b542ce96afab407",
+          "after": "1153b3c0da2d76a88948a6385c71435c2abde72737c8c2334f95587a99a8cac5",
+          "reason": "compatibility import to shared runtime"
+        },
+        "utils/runtime_guard.py": {
+          "before": "986624f3b5fcf853fa3765b9b0cce0689e7782df7721c11bacfb780dd4f6484a",
+          "after": "bf87dadfc9677d05f0bf5d02914f0152e2ae1ff88db91aca140036fd88812245",
+          "reason": "compatibility import to shared runtime"
+        }
+      }
+    }
+  },
+  "current_release": "1.0.10",
+  "current_admission_migrations": "guard_migrations.json",
+  "current_hardware_qualification": "External regression/deployment ledger; not inferred from packaging",
+  "timing_only_1_0_1": {
+    "previous_release_sha256": "e97caf995db5879eb44ac9876d1b0814258340bac972eb6101e9cb7a38925ae3",
+    "mathematical_kernels_and_configuration_unchanged": true,
+    "change": "Shared final GPU-pure/end-to-end log banner, explicit scope, native H100 timing integration; no default full-run profiling"
+  },
+  "ordinary_segment_timing_1_0_2": {
+    "previous_release_sha256": "f88184fd6f0a9595fceba5368f13f93f51a0ced3d0a1860e5ef80a25217bb75f",
+    "mathematical_calls": {
+      "FengWu_train/models/MTS2d_model.py": {
+        "ordered_mathematical_calls_identical": true,
+        "count": 19
+      },
+      "FengWu_train/models/model.py": {
+        "ordered_mathematical_calls_identical": true,
+        "count": 17
+      }
+    },
+    "change": "ordinary all-train+validation segmented compute, inference existing synchronized compute + CPU math, optional hardware diagnostics separate",
+    "no_new_math_precision_FG_configuration": true
+  },
+  "ordinary_segment_timing_1_0_3": {
+    "previous_release_sha256": "f88184fd6f0a9595fceba5368f13f93f51a0ced3d0a1860e5ef80a25217bb75f",
+    "mathematical_calls": {
+      "FengWu_train/models/MTS2d_model.py": {
+        "ordered_mathematical_calls_identical": true,
+        "count": 19
+      },
+      "FengWu_train/models/model.py": {
+        "ordered_mathematical_calls_identical": true,
+        "count": 17
+      }
+    },
+    "change": "ordinary all-train+validation segmented compute, inference existing synchronized compute + CPU math, optional hardware diagnostics separate",
+    "no_new_math_precision_FG_configuration": true
+  },
+  "user_compute_v3_1_0_4": {
+    "previous_release_sha256": "b27fa03fce8f93137f0ff5ed958f4345a6b3510e34496c7e62e2e4f1f84a7b7b",
+    "change": "formal inference accelerator accumulator after extra untimed step; Huawei includes CPU denormalization; all train/val compute segments; training full launcher lifetime; no ordinary profiler hooks",
+    "metax_guard_fix": "Possloss owner models/model.py plus current flat_loss.py helper digest; no helper function changes",
+    "model_byte_proof": {
+      "FengWu_train/models/MTS2d_model.py": {
+        "byte_identical": true,
+        "sha256": "c735952acf187d25105694213acf34d2876f9a3c40595348e1f71d0e73e3583c"
+      },
+      "FengWu_train/models/model.py": {
+        "byte_identical": true,
+        "sha256": "749bdf3ddb3f683acbf6530f9bb3c7be74fe240abd1b2e7aa127608b9009ce68"
+      }
+    },
+    "no_math_precision_FG_configuration_change": true
+  },
+  "one_command_launch_1_0_5": {
+    "previous_release_sha256": "a67ed2aea35dc94d98f5177079d474c0da413a938946b6f64c28843839a76d3e",
+    "scope": "one-command host defaults only",
+    "scientific_files_byte_identical": 255,
+    "math_precision_FG_timing_YAML_unchanged": true,
+    "admission_change": "version metadata fingerprint only; no policy/acceptance relaxation",
+    "default": "qualified optimization on, unique run/log/output, background; caller overrides preserved",
+    "device_test_performed": false
+  },
+  "unified_milestone_1_0_10": {
+    "date": "2026-10-26",
+    "base": "1.0.9",
+    "mathematical_changes": false,
+    "source_pin_changes": "six version metadata pins only; see docs/control-migrations-1.0.10.json",
+    "scope": "common version, Git/release packaging and docs; exact archived H100 adapter with NVIDIA-only inference orchestration",
+    "device_requalification": "pending; historical acceptance is not renamed"
+  }
+}

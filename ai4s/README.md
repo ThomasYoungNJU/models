@@ -1,46 +1,25 @@
 # AI4S Models
 
-FengWu unified source release: **1.0.10 / unified-multiplatform-milestone-20261026**.
-Training, inference and the project FlagGems supplement share one source manifest.
-The [FlagGems source bundle](FlagGems/README.md) packages the common1.0.10 project supplement and exact per-platform vendor bases with source locks and verification/export scripts; vendor upstream commits remain platform specific, and H100 keeps FlagGems off.
-As of 2026-10-30, H100 primary152 and new secondary41 share `/public-mixed/yanglei/Ai4s`, with FlagGems off. Secondary41 passed CPU73, cold/warm40-step inference, the original34-field240h gate and3-epoch training/loss/checkpoint checks. Its400-epoch run `h10041_long_20261030_v1` completed successfully and passed the original full400-epoch train/validation loss gate, final checkpoint finite/optimizer checks and refresh policy. See [the completed H100 training results and measured six-platform MFU](docs/fengwu-h100-long-completed-results-20261030.md). Primary152 retains CPU qualification; its occupied GPUs and missing personal-container GPU injection require separate acceptance before use. See [the current pair deployment and results](docs/fengwu-h100-pair-deployment-results-20261030.md), [pair restoration evidence](deployment/h100-pair-20261030/README.md), and [the dated primary152 preparation](docs/fengwu-h100-ai4s-deployment-20261028.md).
-See [the FengWu README](fengwu/README.md) and [Git deployment workflow](fengwu/docs/deploy-from-git.md).
-As of 2026-10-28, all five domestic Ai4s 400-epoch runs have completed and passed the original full-loss gate and final checkpoint validation. See [the unified inference/training results](docs/fengwu-ai4s-completed-results-20261028.md) and [structured evidence](docs/fengwu-ai4s-completed-results-20261028.json).
-See [the actual deployment results](docs/fengwu-ai4s-redeployment-20261026.md), [machine-readable evidence](docs/fengwu-ai4s-redeployment-20261026.json) and [the pinned FG base reconstruction kit](deployment/fengwu-1.0.10-20261026/README.md).
+[FengWu](fengwu/README.md) provides global medium-range weather training and forecasting. The unified source release is **1.0.10** (`unified-multiplatform-milestone-20261026`). Prepare the qualified vendor runtime and site configuration, ERA5 input data, normalization statistics, and the weights required by the selected workflow.
 
-See [all optimizations versus the supplied UniCodeVersion1.0](docs/fengwu-all-optimizations-vs-unicode1-20261028.md), the [Word report](docs/fengwu-all-optimizations-vs-unicode1-20261028.docx) and [file-level evidence](docs/fengwu-optimization-evidence-20261028/README.md). The report opens with the five active model and FlagGems code locations.
+Start with the [FengWu run and maintenance guide](docs/fengwu-ai4s-usage-20261210.md) for entry points, configuration, and result checks. The [three-card instructions](fengwu-ddp3-training-config.md) cover the separate DDP experiment.
 
-A collection of **AI for Science (AI4S)** models. This directory hosts multiple, independent model repositories. Each model lives in its own subfolder and is self-contained, so that both **training** and **inference** work out of the box.
+## Validation records
 
-Every model must run training **and** inference on all six supported accelerator
-families — NVIDIA, Huawei Ascend (华为昇腾), MetaX (沐曦), Hygon DCU (海光),
-T-Head PPU (平头哥), and Moore Threads (摩尔线程). See the
-[Multi-Platform User Guide](docs/multi-platform-guide.md) for detailed,
-step-by-step setup and run instructions for each.
+The unified release passed 40-step inference and 400-epoch single-device training on NVIDIA H100, Huawei Ascend 910C, Hygon BW1101/gfx938, MetaX C550, Moore Threads MTT S5000, and T-Head PPU-ZW810E. See the [six-platform results](docs/fengwu-ai4s-completed-results-20261028.md) and [machine-readable evidence](docs/fengwu-ai4s-completed-results-20261028.json). The H100 single-device reference uses [the measured run on node 41](docs/fengwu-h100-long-completed-results-20261030.md) with FlagGems off.
 
-## Available models
-
-| Model | Task | Platforms |
-|---|---|---|
-| [FengWu](fengwu/README.md) | Global medium-range weather training and 40-step inference | NVIDIA H100, Huawei Ascend 910C, Hygon BW1101/gfx938, MetaX C550, Moore Threads MTT S5000, T-Head PPU-ZW810E |
+- [Domestic site deployment and qualification](docs/fengwu-ai4s-redeployment-20261026.md) · [structured evidence](docs/fengwu-ai4s-redeployment-20261026.json)
+- [H100 pair deployment](docs/fengwu-h100-pair-deployment-results-20261030.md) · [October 28 node 152 preparation](docs/fengwu-h100-ai4s-deployment-20261028.md)
+- [Optimizations against UniCodeVersion1.0](docs/fengwu-all-optimizations-vs-unicode1-20261028.md) · [Word report](docs/fengwu-all-optimizations-vs-unicode1-20261028.docx) · [file-level evidence](docs/fengwu-optimization-evidence-20261028/README.md)
 
 ## Layout
 
-```
-ai4s/
-├── README.md            # this file
-├── <model-a>/           # one self-contained model
-│   ├── README.md        # model-specific docs
-│   ├── requirements.txt # (or environment.yml / pyproject.toml)
-│   ├── configs/         # training & inference configs
-│   ├── data/            # data or data-download scripts
-│   ├── src/             # model, dataset, and utility code
-│   ├── scripts/         # train.sh / infer.sh entry points
-│   ├── checkpoints/     # saved weights (usually git-ignored)
-│   └── ...
-├── <model-b>/
-└── ...
-```
+| Path | Contents |
+| --- | --- |
+| `fengwu/` | Model release source, training and inference entry points, shared runtime, and the maintenance source for the project supplement in `fengwu_gems/`. See the [Git deployment workflow](fengwu/docs/deploy-from-git.md). |
+| [`FlagGems/`](FlagGems/README.md) | Standalone source bundle for offline deployment. `bases/` holds the five pinned vendor source trees. `supplement/fengwu_gems/` is the matching delivery copy of the project supplement. `reproduction/fg/` holds the vendor-base rebuild patches and locks. |
+| `deployment/` | Dated deployment and restoration kits. The [October 26 kit](deployment/fengwu-1.0.10-20261026/README.md) retains its matching `fg/` snapshot. The [H100 pair kit](deployment/h100-pair-20261030/README.md) contains the node-specific entry points and restoration records. |
+| `docs/` | Run guides and dated device validation records. Use the links above for the exact node, runtime, and run. |
 
 ## Conventions
 

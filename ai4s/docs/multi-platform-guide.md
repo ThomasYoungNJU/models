@@ -1,12 +1,8 @@
 # Multi-Platform User Guide
 
-<!-- fengwu-ai4s-redeploy-20261026 -->
-FengWu 1.0.10 was redeployed into five fresh personal Ai4s roots on 2026-10-26. See [the current results and host commands](fengwu-ai4s-redeployment-20261026.md) and [the original FG plus exact patch reconstruction kit](../deployment/fengwu-1.0.10-20261026/README.md). The submitted 400-epoch runs have now completed and passed the original full-loss and checkpoint checks; see [the results collected on 2026-10-28](fengwu-ai4s-completed-results-20261028.md).
+For FengWu 1.0.10, start with the [run and maintenance guide](fengwu-ai4s-usage-20261210.md). The [six-platform results](fengwu-ai4s-completed-results-20261028.md) record completed 40-step inference and 400-epoch single-device training, including the [measured H100 run on node 41](fengwu-h100-long-completed-results-20261030.md).
 
-For FengWu 1.0.10, use the model-specific [platform requirements](../fengwu/docs/platforms.md)
-and [Git deployment workflow](../fengwu/docs/deploy-from-git.md). Its measured vendor environments
-and exact FlagGems source prerequisites take priority over generic examples below.
-Do not reinstall vendor Torch/SDKs to match an example. Fresh-source device validation is still required.
+Use the qualified site runtime and [exact FlagGems source prerequisites](../FlagGems/README.md) for FengWu. The [platform requirements](../fengwu/docs/platforms.md) and [Git deployment workflow](../fengwu/docs/deploy-from-git.md) provide release-specific details. Validate the environment and assets for each new site.
 
 Every model under `ai4s/` must run **training and inference** on all six supported
 accelerator families. This guide gives step-by-step setup and run instructions for

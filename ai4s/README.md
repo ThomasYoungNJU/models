@@ -2,11 +2,9 @@
 
 A collection of **AI for Science (AI4S)** models. This directory hosts multiple, independent model repositories. Each model lives in its own subfolder and is self-contained, so that both **training** and **inference** work out of the box.
 
-Every model must run training **and** inference on all six supported accelerator
-families — NVIDIA, Huawei Ascend (华为昇腾), MetaX (沐曦), Hygon DCU (海光),
-T-Head HanGuang (平头哥含光), and Moore Threads (摩尔线程). See the
-[Multi-Platform User Guide](docs/multi-platform-guide.md) for detailed,
-step-by-step setup and run instructions for each.
+Each model targets training and inference on the six accelerators listed in the
+[Multi-Platform User Guide](docs/multi-platform-guide.md). The guide covers
+platform setup and identifies the details still pending verification on the T-Head 810e.
 
 ## Layout
 
@@ -37,8 +35,7 @@ Each model subfolder should be independently runnable and follow these guideline
 5. **Inference-ready** — provide a clear inference entry point, e.g. `scripts/infer.sh` or `python -m src.infer --checkpoint <path>`.
 6. **Weights & data** — keep large checkpoints and datasets out of git (use `.gitignore`); document where to download or how to regenerate them.
 7. **Multi-platform** — the same codebase must run on all six accelerators. Take a
-   `--device` argument (never hard-code `cuda`), keep an ONNX export path for the
-   HanGuang inference target, and confirm every item in the acceptance checklist of
+   `--device` argument and verify each target using the acceptance checklist in
    the [Multi-Platform User Guide](docs/multi-platform-guide.md).
 
 ## Adding a New Model

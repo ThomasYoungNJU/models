@@ -1,24 +1,22 @@
 # Multi-Platform User Guide
 
-Every model under `ai4s/` must run **training and inference** on all six supported
-accelerator families. This guide gives step-by-step setup and run instructions for
-each. Follow the section for your hardware, then run the standard train/infer entry
-points described in the model's own `README.md`.
+The six accelerators below are the project targets for training and inference.
+Use the platform notes with the entry points in each model's `README.md`.
+The setup examples depend on the driver and SDK installed on the target machine.
 
 ## Supported hardware
 
-| # | Vendor | Product line | Software stack | PyTorch backend / plugin | Device string |
-|---|--------|--------------|----------------|--------------------------|---------------|
-| 1 | NVIDIA | GPU (A100/H100/RTX…) | CUDA + cuDNN | native `torch` (CUDA build) | `cuda` |
-| 2 | Huawei 华为 | Ascend 昇腾 (910B…) | CANN | `torch` + `torch_npu` | `npu` |
-| 3 | MetaX 沐曦 | GPU (C500…) | MACA | `torch` + `torch_maca` | `cuda` (via MACA) |
-| 4 | Hygon 海光 | DCU (Z100/K100…) | DTK (ROCm-compatible) | `torch` (ROCm build) | `cuda` (HIP) |
-| 5 | T-Head 平头哥 | HanGuang 含光 800 | HanGuangRT + TVM/ODLA | export → HanGuangRT | `hanguang` (runtime) |
-| 6 | Moore Threads 摩尔线程 | MTT S-series | MUSA | `torch` + `torch_musa` | `musa` |
+| # | Vendor | Project accelerator | Software stack | PyTorch backend / plugin | Device string |
+|---|--------|---------------------|----------------|--------------------------|---------------|
+| 1 | NVIDIA | H100 | CUDA + cuDNN | native `torch` (CUDA build) | `cuda` |
+| 2 | Huawei 华为 | Ascend 910C | CANN | `torch` + `torch_npu` | `npu` |
+| 3 | MetaX 沐曦 | C550 | MACA | `torch` + `torch_maca` | `cuda` (via MACA) |
+| 4 | Hygon 海光 | BW1100 | DTK (ROCm-compatible) | `torch` (ROCm build) | `cuda` (HIP) |
+| 5 | T-Head 平头哥 | 810e | Pending verification | Pending verification | Pending verification |
+| 6 | Moore Threads 摩尔线程 | S5000 | MUSA | `torch` + `torch_musa` | `musa` |
 
 > The exact package versions depend on the driver/firmware installed on your node.
-> Always match the framework build to the driver version reported by the vendor tool
-> (see "Verify the device" in each section).
+> Match the framework build to the driver version installed on the project machine.
 
 ---
 
@@ -189,34 +187,12 @@ bash scripts/infer.sh --device cuda --checkpoint checkpoints/best.pt
 
 ---
 
-## 5. T-Head 平头哥 HanGuang 含光 800 (HanGuangRT)
+## 5. T-Head 平头哥 810e
 
-HanGuang 800 is an **inference** accelerator. Train the model on a GPU/NPU
-(sections 1–4, 6), then export and deploy to HanGuang for inference.
-
-**Verify the device**
-
-```bash
-hg-smi                     # HanGuang device status (vendor tool)
-```
-
-**Export the trained model**
-
-```bash
-# 1) Export to ONNX from any training platform.
-python -m src.export --checkpoint checkpoints/best.pt --to onnx --out model.onnx
-# 2) Compile ONNX → HanGuang engine with the HanGuangRT / ODLA compiler.
-hgrt-compile model.onnx --out model.hgrt
-```
-
-**Run inference** — device string `hanguang`:
-
-```bash
-bash scripts/infer.sh --device hanguang --engine model.hgrt
-```
-
-> Training on HanGuang is not supported; use it only for the inference path.
-> Keep an ONNX export step in every model so this deployment target stays available.
+The project targets both training and inference on the 810e. The SDK version,
+framework backend, device argument and launch commands still need verification
+on a project machine. Once verified, record the environment here and the
+reproducible training and inference commands in the model's README.
 
 ---
 
@@ -278,7 +254,7 @@ def resolve_device(name: str):
     if name in ("maca", "dcu"):
         # MACA and Hygon DCU both expose the CUDA API surface
         return "cuda"
-    return name  # "cuda", "cpu", or an exported-runtime tag like "hanguang"
+    return name
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--device", default="cuda")
@@ -291,7 +267,6 @@ Guidelines:
 - Take `--device` as an argument in `train.sh` / `infer.sh`; never hard-code the backend.
 - Import the vendor plugin (`torch_npu` / `torch_musa`) lazily, only when selected.
 - Avoid CUDA-only ops/kernels; if unavoidable, provide a fallback path.
-- Keep an **ONNX export** entry point so the HanGuang inference target works.
 - Pin the model's own deps in `requirements.txt`, but leave `torch`/vendor plugins
   to be installed per platform (they are not portable across vendors).
 
@@ -305,11 +280,10 @@ A model is "runs on all platforms" only when every box is checked:
 - [ ] Huawei Ascend: same, with `--device npu`.
 - [ ] MetaX: same, with the MACA env + `--device cuda`.
 - [ ] Hygon DCU: same, with the DTK env + `--device cuda`.
-- [ ] T-Head HanGuang: ONNX export + `hgrt-compile` + `infer.sh --device hanguang` produce correct predictions.
+- [ ] T-Head 810e: training and inference complete on the target hardware, loss decreases, and predictions match the reference.
 - [ ] Moore Threads: same as NVIDIA, with `--device musa`.
 - [ ] `requirements.txt` installs cleanly in a fresh env on each platform.
 - [ ] The model's `README.md` documents any platform-specific caveats.
 
-> The exact command names (`hgrt-compile`, `mx-smi`, wheel index URLs, env script
-> paths) come from each vendor's SDK release notes. Confirm them against the SDK
-> installed on your node before running.
+> Confirm tool names, wheel indexes and environment script paths against the SDK
+> installed on your node before running the examples.

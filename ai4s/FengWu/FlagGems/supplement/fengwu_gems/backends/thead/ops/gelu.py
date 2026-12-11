@@ -1,4 +1,4 @@
-from flag_gems.fengwu_dispatch import kg_eligible,kg_variant
+from flag_gems.fengwu_dispatch import kg_eligible, kg_variant
 from flag_gems.fengwu_operators import kg_gelu_forward
 import logging
 
@@ -38,11 +38,7 @@ def gelu_backward_none(x, dy):
     scale1: tl.constexpr = 0.7071067811  # 1 / math.sqrt(2)
     scale2: tl.constexpr = 0.3989422803  # 1 / math.sqrt(2 * math.pi)
     x_fp32 = x.to(tl.float32)
-    dydx = (
-        scale2 * x_fp32 * exp(-pow(scale1 * x_fp32, 2))
-        + 0.5 * erf(scale1 * x_fp32)
-        + 0.5
-    )
+    dydx = scale2 * x_fp32 * exp(-pow(scale1 * x_fp32, 2)) + 0.5 * erf(scale1 * x_fp32) + 0.5
     dx = dydx * dy
     return dx
 
@@ -62,7 +58,7 @@ def gelu_backward_tanh(x, dy):
 
 def gelu(self, *, approximate="none"):
     # Only locally measured exact contracts; original implementation below.
-    if kg_eligible('gelu', self, approximate=approximate):
+    if kg_eligible("gelu", self, approximate=approximate):
         return kg_gelu_forward(self)
     logger.debug("GEMS GELU FORWARD")
     if approximate == "tanh":

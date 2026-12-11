@@ -2,26 +2,26 @@
   "FengWu_train/datasets/era5_finetune_f32.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "5d0205441368e69668b6782a0e1a2e1db5de2647e209bdae78c105ddf23d08d0",
-    "current_sha256": "5d0205441368e69668b6782a0e1a2e1db5de2647e209bdae78c105ddf23d08d0",
-    "byte_identical_to_original": true
+    "current_sha256": "cd954d518b14a9103daaf6529d3adb4aa0cd6f0d3026f24a9639d6896b0ce912",
+    "byte_identical_to_original": false
   },
   "FengWu_train/datasets/era5_npy_f32.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "74dcb61c9d2b859cae6dc290fd2b76c8c30e460f3eac8d2022d1f2f685f141a0",
-    "current_sha256": "74dcb61c9d2b859cae6dc290fd2b76c8c30e460f3eac8d2022d1f2f685f141a0",
-    "byte_identical_to_original": true
+    "current_sha256": "474943374e70d4043bcbf0c57898a208cd3f8f18943f9fa6c322d10227c64d11",
+    "byte_identical_to_original": false
   },
   "FengWu_train/datasets/mean_std.json": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "55665a29ac07d5973d2af3365442e28826a309417ee82be4a7ec3360539cc859",
-    "current_sha256": "55665a29ac07d5973d2af3365442e28826a309417ee82be4a7ec3360539cc859",
-    "byte_identical_to_original": true
+    "current_sha256": "16e4ba11ffefa9425482b10587e946203fe8c7d0b07d8217373070f531c1c6eb",
+    "byte_identical_to_original": false
   },
   "FengWu_train/datasets/mean_std_single.json": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "726859653c85513f3158dea19a3efa683e3d3696ca2e43e2bfdb756f330199fe",
-    "current_sha256": "726859653c85513f3158dea19a3efa683e3d3696ca2e43e2bfdb756f330199fe",
-    "byte_identical_to_original": true
+    "current_sha256": "1978cce817083ca0b037d29bde1c2d6baab0cce7c93d739bc92a022260fbbb41",
+    "byte_identical_to_original": false
   },
   "FengWu_train/datasets/__init__.py": {
     "origin": "identical current formal source on all four platforms",
@@ -32,25 +32,25 @@
   "FengWu_train/models/infer_lgunet.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "9c07e7dcd96ef509356134c8b1b8253757eb64e03816b4f30ab957ebd1d6ca33",
-    "current_sha256": "9c07e7dcd96ef509356134c8b1b8253757eb64e03816b4f30ab957ebd1d6ca33",
-    "byte_identical_to_original": true
+    "current_sha256": "215e6ad3ab7a900257f0f1cf386a2a5b3b92ff20d6ab14948cf48621ade390f4",
+    "byte_identical_to_original": false
   },
   "FengWu_train/models/model.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "15f88b3d24e4c84c8531b18d0c184c9e9662ebb08431a7b6f5d43332db70bec6",
-    "current_sha256": "f070ebfe7d20c1e3b91bd02a5ec5e74365e07d1e9a657dfe5a9801fb8877aca8",
+    "current_sha256": "c0766debced6c2dae6e549a1a3cadd059ec8cef98d9d389f41760b0f3c21743d",
     "byte_identical_to_original": false
   },
   "FengWu_train/models/MTS2d_finetune.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "4dcca18d639e53c478443f4d02d1a264d23d8afc7c6645620ff2c492369f6474",
-    "current_sha256": "4dcca18d639e53c478443f4d02d1a264d23d8afc7c6645620ff2c492369f6474",
-    "byte_identical_to_original": true
+    "current_sha256": "731cb252265433b4ac70ed1a6276c4f5ba047344c0bba9cc870cfb7020079d92",
+    "byte_identical_to_original": false
   },
   "FengWu_train/models/MTS2d_model.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "2f40fef064b6b5bfa9991fa1ae6992f6c0c52f00177e6e99857430104c050038",
-    "current_sha256": "83b11642114336a7a5347a90289fb175becc10683234ef1977d315b74733d61d",
+    "current_sha256": "18f87cd8066dda9a931773d74434a2c18811adcd053239848698a45fcd83f64a",
     "byte_identical_to_original": false
   },
   "FengWu_train/models/__init__.py": {
@@ -62,14 +62,14 @@
   "FengWu_train/networks/infer_lgunet.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "fa64a40e005686c703093755c14b533615aaf964bcfd659c075decd06917feef",
-    "current_sha256": "fa64a40e005686c703093755c14b533615aaf964bcfd659c075decd06917feef",
-    "byte_identical_to_original": true
+    "current_sha256": "64ee83828dabc7d288f3c437c5528a7c9703bfaeff73e7cbc091fbd07a34cbd6",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/LGUnet_all.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "5ed4ec0bbf0a3deb784e0127ad059b28b5f53ff40557f1eb2ce7be4fdf885f26",
-    "current_sha256": "5ed4ec0bbf0a3deb784e0127ad059b28b5f53ff40557f1eb2ce7be4fdf885f26",
-    "byte_identical_to_original": true
+    "current_sha256": "dfeb9809134f92a3d839c470429adf6aaf84987aede84a9a43085b97ba1af2c9",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/__init__.py": {
     "origin": "identical current formal source on all four platforms",
@@ -80,123 +80,123 @@
   "FengWu_train/networks/utils/Attention.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "013206e54812ec2252059bba1f6e4754a0de1a16118b294109d872f47bde6d63",
-    "current_sha256": "013206e54812ec2252059bba1f6e4754a0de1a16118b294109d872f47bde6d63",
-    "byte_identical_to_original": true
+    "current_sha256": "150f6386eca76f3e55dad89b7bc6302fe683c5b49ca814272bf7ec1aa30aba1b",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/utils/Blocks.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "44d9ae481f5d2a2eb92a92ee8667033000e8baa0d5e274045a25413cd4cd41aa",
-    "current_sha256": "44d9ae481f5d2a2eb92a92ee8667033000e8baa0d5e274045a25413cd4cd41aa",
-    "byte_identical_to_original": true
+    "current_sha256": "ea07d645af4f8701c8f230479fba8fade97cb086218858ad977a54c09ac6e8ae",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/utils/checkpoint_wrapper.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "fedde22c5fba7f461314920a7a880b5bd33767d240e61fe35a7daca3fbc6f309",
-    "current_sha256": "fedde22c5fba7f461314920a7a880b5bd33767d240e61fe35a7daca3fbc6f309",
-    "byte_identical_to_original": true
+    "current_sha256": "6af600d8d82af89dc2ebcd667d4f83e85ae9312c1b367fbdb69cba8e4c669967",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/utils/positional_encodings.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
-    "current_sha256": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
-    "byte_identical_to_original": true
+    "current_sha256": "6f202d59d9cfc4690b2e4f77ba890ad2aa381cb72ee4e746e2743fc19852b6db",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/utils/swinblock.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "d196c75121af2f582fd527856b87e28d3668415ef71a475fedf35faf03d4733b",
-    "current_sha256": "d196c75121af2f582fd527856b87e28d3668415ef71a475fedf35faf03d4733b",
-    "byte_identical_to_original": true
+    "current_sha256": "1190f95ad1d39df0ed674cd187d33b1e8c4955ae27a466cf9e7cf02b3de38ad1",
+    "byte_identical_to_original": false
   },
   "FengWu_train/networks/utils/utils.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446",
-    "current_sha256": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446",
-    "byte_identical_to_original": true
+    "current_sha256": "146ea85bfc19e484c61b7fc160c7ae46bcd5a64aa96e407a4a448bba5581ba0c",
+    "byte_identical_to_original": false
   },
   "FengWu_train/replay/replay_buff.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "f1b636d8ba4a5a52d320f1d1eee8e08a8d506300d2f6938b1a2a69fcd51e496e",
-    "current_sha256": "f1b636d8ba4a5a52d320f1d1eee8e08a8d506300d2f6938b1a2a69fcd51e496e",
-    "byte_identical_to_original": true
+    "current_sha256": "fe0e00722701a92738ea8bec22195ea7670fd498ecc72b9707edf970fcf7bce1",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/LGUnet_all.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "2918a2ad02006f7117b336444ec01c0d54f04d476808f52848b102e0aecd67c7",
-    "current_sha256": "2918a2ad02006f7117b336444ec01c0d54f04d476808f52848b102e0aecd67c7",
-    "byte_identical_to_original": true
+    "current_sha256": "b73876ea1e9d68829526b2392b124b0282c534844fd13a5d6173626c139269f9",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/Attention.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "b5df946b903ba92889ee105389645154d0c39afd97d5903d28210c0ff90cc643",
-    "current_sha256": "b5df946b903ba92889ee105389645154d0c39afd97d5903d28210c0ff90cc643",
-    "byte_identical_to_original": true
+    "current_sha256": "6f9db921fc31b384d28d6d117c28cee33f3ecbfc7ae7a513bde84d07b1df95d6",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/Blocks.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "d9c20c5595491b8d4c5a8a6a32b5757a72ba0e368754d7a6349cce2b402908b2",
-    "current_sha256": "d9c20c5595491b8d4c5a8a6a32b5757a72ba0e368754d7a6349cce2b402908b2",
-    "byte_identical_to_original": true
+    "current_sha256": "1ddd906ca34c695aa79f2273f91a30b194a2b21c06e9ca9ae6a7937b905e7a02",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/positional_encodings.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
-    "current_sha256": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
-    "byte_identical_to_original": true
+    "current_sha256": "6f202d59d9cfc4690b2e4f77ba890ad2aa381cb72ee4e746e2743fc19852b6db",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/utils.py": {
     "origin": "identical current formal source on all four platforms",
     "original_sha256": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446",
-    "current_sha256": "17962231fae460493f6443bfb336f981d046f311cd71f8b0ccf6b9c8ebbb8446",
-    "byte_identical_to_original": true
+    "current_sha256": "146ea85bfc19e484c61b7fc160c7ae46bcd5a64aa96e407a4a448bba5581ba0c",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/ascend_train_opt/ascend_rope_complete.py": {
     "origin": "ascend current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "f0c1b89771657d1b4bb1b0824dc2dacb5a2f04fe562ebe98b1ea28d56f6d670e",
-    "current_sha256": "f0c1b89771657d1b4bb1b0824dc2dacb5a2f04fe562ebe98b1ea28d56f6d670e",
-    "byte_identical_to_original": true
+    "current_sha256": "f0f97bfae5370378a984c1c35c5749d41f824147dc1a844d310f1aedd5b51ae9",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/ascend_train_opt/ascend_static.py": {
     "origin": "ascend current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "597750c161ce6284b3017c1d334a5a203bf7b1ff4cf78f8333d24f6e22611d66",
-    "current_sha256": "597750c161ce6284b3017c1d334a5a203bf7b1ff4cf78f8333d24f6e22611d66",
-    "byte_identical_to_original": true
+    "current_sha256": "05511199eefdecced31751d6634e6ccdea13929a04103cb91ba7ae5260684ed6",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/ascend_train_opt/ascend_static_rope_complete.py": {
     "origin": "ascend current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "157042caea41e19595645d49e95f79b6049e66f5c48dc3fe9718fa9957d0dbeb",
-    "current_sha256": "157042caea41e19595645d49e95f79b6049e66f5c48dc3fe9718fa9957d0dbeb",
-    "byte_identical_to_original": true
+    "current_sha256": "348d60fbb356866b941983afe52a08c12b92856f04c4f85f7b4f8b353c9a1c9f",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/ascend_train_opt/contract.json": {
     "origin": "ascend current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "648b135aa9915a912ae7f238d22512b6389bb279e0e21a46b3b334dc06fcfbde",
-    "current_sha256": "5a9008c0a9bebab9007cd962764ce51dafd71e9a2fb4e2a5c66d80d500766fdf",
+    "current_sha256": "9bf899015091cc5272aee16f5871946a1b197c73f5a8ec9167e42642f0fb4f44",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/ascend_train_opt/__init__.py": {
     "origin": "ascend current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "95d2c00f1f7f68721d35807ef47c59c9b082bb034dc1ef65861bfa50ff2aa90d",
-    "current_sha256": "6424891de81d04871111c467cc94179cb8f813493b65fff9cb7f7679d6e2fa9f",
+    "current_sha256": "3ccdae160a390d72387fdc8d08746269137fd265329f72d108bd84e360b6d6ca",
     "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/attention_fused.py": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "42ca70437777b02758f2bcf77e86842950135d09f726359faa2ddcb1fdcc2d15",
-    "current_sha256": "42ca70437777b02758f2bcf77e86842950135d09f726359faa2ddcb1fdcc2d15",
-    "byte_identical_to_original": true
+    "current_sha256": "17227910054d30a6f6e053258b9792f958377339c9f623f73bd1f47f939157e9",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/bundle_manifest.json": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "11861c45f36d292d000510a7068a821289cc285b434e4db89440b3af097fc3f1",
-    "current_sha256": "11861c45f36d292d000510a7068a821289cc285b434e4db89440b3af097fc3f1",
-    "byte_identical_to_original": true
+    "current_sha256": "04badda4d43b0ef5399d1bb0e94d6e6048a3621964a05a79cd924a28d1daf0bd",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/host_denorm.cpp": {
     "origin": "ascend current accepted infer package",
@@ -216,99 +216,99 @@
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "8776f304a09cfdbc2ad551c54619d983b28c136bfafded88e4081700c0d21a33",
-    "current_sha256": "8776f304a09cfdbc2ad551c54619d983b28c136bfafded88e4081700c0d21a33",
-    "byte_identical_to_original": true
+    "current_sha256": "14b71eb0531f3e65e54a6243060770748f58c6ec2984c9fba7c6d117e63c08b5",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/linear_selected.py": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "cdda459c5b1811d7e1231afbc810b141b72283d99334eaaaf32ac1983338192f",
-    "current_sha256": "cdda459c5b1811d7e1231afbc810b141b72283d99334eaaaf32ac1983338192f",
-    "byte_identical_to_original": true
+    "current_sha256": "27646b2183211034535e50ea641663e86d37732c808e657f47f38716c8e06c8c",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/policy.json": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "d6d7a4f5c09e66858b5730692bee8ad57c0793b6ba13505db2c098a12969b10d",
-    "current_sha256": "d6d7a4f5c09e66858b5730692bee8ad57c0793b6ba13505db2c098a12969b10d",
-    "byte_identical_to_original": true
+    "current_sha256": "9beaa91be8a3885660e13440c0e065146783b39f9f794274c0f9db71cd83658f",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/rope_qk.py": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "97538cb557e87a506d24a128951c3bf0d8140e3773ac0ec7744c7f5634c536f0",
-    "current_sha256": "97538cb557e87a506d24a128951c3bf0d8140e3773ac0ec7744c7f5634c536f0",
-    "byte_identical_to_original": true
+    "current_sha256": "126319256ffec039e6ac06eada23a5a064f2f72c58d0ee1f248cf977cb8b0b9d",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/rope_tiled.py": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "7ab530e12303a7bb49e35a214e6138b34705757b1b596dbd2aba024b17b6952a",
-    "current_sha256": "7ab530e12303a7bb49e35a214e6138b34705757b1b596dbd2aba024b17b6952a",
-    "byte_identical_to_original": true
+    "current_sha256": "e6d08c04afd2075ca94e4642e6db4cce07682ea0ba972e84e4c9aee4e0f45e8f",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/ascend_infer_opt/__init__.py": {
     "origin": "ascend current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "ebcb002471bdb4bdbfff6712d3d45e700ba5cdab54e77db55ecdd5cc220fd3c8",
-    "current_sha256": "ebcb002471bdb4bdbfff6712d3d45e700ba5cdab54e77db55ecdd5cc220fd3c8",
-    "byte_identical_to_original": true
+    "current_sha256": "a2c92578ab8e7937b208379d7f13dbb220ca29950831d039c436131d9ff7bd75",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/metax_train_opt/contract.json": {
     "origin": "metax current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "d4aec4b417b428771a7c4341dbc6f728bf86bb9741451b4fec56d850017ae7ae",
-    "current_sha256": "cc110db81bdea9ffb319594686b6fa23de7d7d03bf8a00a870c0f0b1d79e5554",
+    "current_sha256": "5a48ee0003020decaadfdc8170c39a5de2afda62680d1dabe60329012f8da6cd",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/metax_train_opt/flat_loss.py": {
     "origin": "metax current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "d95bec19735b006d6b3a6e81db5e2c69e9a71bc14307ecb87168f37aecc9af52",
-    "current_sha256": "e93f9c21fe85c2c99ba7461c8d7ba61ce0dbb539cd46bd59c2fcb37ba22d211b",
+    "current_sha256": "d0ad5bfee4fa70db3a91f3140685d19652d5296c9d0bdeefcc1bb13c23600eed",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/metax_train_opt/rope.py": {
     "origin": "metax current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "fcb5f1d4035e66ae26b04ff4ddef78d315e08dd501db77ae264fe34ad3d4ed37",
-    "current_sha256": "6810c683c53d4f37a6d1129499ace009773f64af2e7442cad4bc22a2353031ab",
+    "current_sha256": "91ccc6b194f8a8a7342fac668380d0ce15ac0864283b7f0e38f45986e9545187",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/metax_train_opt/__init__.py": {
     "origin": "metax current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "15beb6f7d9b306f8abf7fe1a1af3d4d5a88e7755038c6babecfdbd738bf5b5a7",
-    "current_sha256": "2b3ae8758ad446b55a3a93bfb23549dbaa876f2f015b16e32983ed8d08f5dbf1",
+    "current_sha256": "fc99b97dd37aef0c7314ed32aee8e55db9f04aa9a35698abd73cc189536739ef",
     "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/cat.py": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "852644bb499be73c3ad8a1b2d78b48ff592306e8d5c822ed611e852dbe95bc25",
-    "current_sha256": "852644bb499be73c3ad8a1b2d78b48ff592306e8d5c822ed611e852dbe95bc25",
-    "byte_identical_to_original": true
+    "current_sha256": "d527aaf1235098ce6d5613fc7c6aaca741b9deaa734e7618228dce94e2040d5c",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/denorm.py": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
-    "current_sha256": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
-    "byte_identical_to_original": true
+    "current_sha256": "c21f120c3f0f3b629b35808223c9b7f7eac4715a31dacdcfcf898c6a0321c265",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/global_softmax.py": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "cb2ba74c28ad525ee8a3788ed5131aa897b70d5aeb815f0f8488a3d78e3e17e9",
-    "current_sha256": "cb2ba74c28ad525ee8a3788ed5131aa897b70d5aeb815f0f8488a3d78e3e17e9",
-    "byte_identical_to_original": true
+    "current_sha256": "b90da86a8489530c5add106d93d49ecb922b75f69f721aedb9695d339ef68eb2",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/mask_cache.py": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
-    "current_sha256": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
-    "byte_identical_to_original": true
+    "current_sha256": "007d0c4db4a7caa20f2340218c629e82a306611d9f75e25dd27530e0a683895b",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/native_matrix.cpp": {
     "origin": "metax current accepted infer package",
@@ -321,77 +321,77 @@
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "ebde7c608961dffcdef1275b7fd4aeb19e767d45827f4ba3d356290912e0ad01",
-    "current_sha256": "ebde7c608961dffcdef1275b7fd4aeb19e767d45827f4ba3d356290912e0ad01",
-    "byte_identical_to_original": true
+    "current_sha256": "9e7e6ab7bbc2b07ac990027c265fb46839bb57f7c6f1f6b24de6903b7a8dc998",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/policy.json": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "f4c010cff6454badc1a26dbde05a3459bb806f63aa8cc1cdec0bb96d1671c049",
-    "current_sha256": "f4c010cff6454badc1a26dbde05a3459bb806f63aa8cc1cdec0bb96d1671c049",
-    "byte_identical_to_original": true
+    "current_sha256": "f118125ac987b5b4e38067a83b815f100e55fd93f62db4b7179df6874ac544c3",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/rope.py": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "97edd4ab008b4cdbf1e06e2b0ac4a27ee7fe52cd2275333e080ec4ec9f8cb6de",
-    "current_sha256": "97edd4ab008b4cdbf1e06e2b0ac4a27ee7fe52cd2275333e080ec4ec9f8cb6de",
-    "byte_identical_to_original": true
+    "current_sha256": "d82d6d2138b16f7d0c281bf28cd8a0f468620f654041446ca679d88e8c407d49",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/metax_infer_opt/__init__.py": {
     "origin": "metax current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "a8d0bba6ed9e24a601284bb1fdc24ee4a8a529c9a122107d1f4c5c8b573d7551",
-    "current_sha256": "a8d0bba6ed9e24a601284bb1fdc24ee4a8a529c9a122107d1f4c5c8b573d7551",
-    "byte_identical_to_original": true
+    "current_sha256": "28dc50848c6affb1dce71c2aa0eb6872d9511d36f2ad8b526d06fcbabc9347f7",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/mthreads_train_opt/contract.json": {
     "origin": "mthreads current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "953796b491c95f04cacc708dcda2a7ce9beae4c4b346a31e3240ba8510caa47d",
-    "current_sha256": "358a95f9c2621065ceeb4ce60f23c555bbdcd770c245c0dec2e7383de1fb022f",
+    "current_sha256": "2b3e2fecacb76176b6f01f5b646e75e25d9bf0d1854ec2b96ae7c762abc9016a",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/mthreads_train_opt/train_pyramid_layout.py": {
     "origin": "mthreads current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "0ba261d138676f5469a9bb0e425713f33ee16a69998c0b7297eb933b1206d156",
-    "current_sha256": "0ba261d138676f5469a9bb0e425713f33ee16a69998c0b7297eb933b1206d156",
-    "byte_identical_to_original": true
+    "current_sha256": "6d3b0db9037fdd1a7397b257874cc4eb7a2d6103f6e55a785e23e8658468aad3",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/mthreads_train_opt/train_rope.py": {
     "origin": "mthreads current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "887d646cc57a85ab4fe30b55b2e919cfa671ac689f9ec2c4e0cec0a00f2eb3f1",
-    "current_sha256": "887d646cc57a85ab4fe30b55b2e919cfa671ac689f9ec2c4e0cec0a00f2eb3f1",
-    "byte_identical_to_original": true
+    "current_sha256": "531bc96b43a5efd91d413db10b776e699b72683c3b1408d0be7abea499b61204",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/mthreads_train_opt/train_static_masks.py": {
     "origin": "mthreads current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "ad7a2b79e3c87098447c4e6e176750fe74bce8902708b8e4e6c00919cb3b6396",
-    "current_sha256": "ad7a2b79e3c87098447c4e6e176750fe74bce8902708b8e4e6c00919cb3b6396",
-    "byte_identical_to_original": true
+    "current_sha256": "d2228b5b9de85271c812a5ede99c484553bcdecbc33b167223ec66a122a47e3f",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/mthreads_train_opt/train_window.py": {
     "origin": "mthreads current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "d139bd6982ae343db1fb18008c8b8fc391ff555e0de6d981a414598a217ba2e5",
-    "current_sha256": "d139bd6982ae343db1fb18008c8b8fc391ff555e0de6d981a414598a217ba2e5",
-    "byte_identical_to_original": true
+    "current_sha256": "eb9bbba228a16f57883fc747e3bcf09c8c833f00f3a102acb424e695ab3856e6",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/mthreads_train_opt/__init__.py": {
     "origin": "mthreads current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "14e980c1c85d1208beb463b7c0b3802bf656b0ccca95aabf4dc9385fad434714",
-    "current_sha256": "eebdd7cb2eeac8ba9c73a744b5aa8de7c0788427793af9e914a1969b584b56e1",
+    "current_sha256": "20852e68ee1c15e085cb4297db2fc322ae13bc417ffd83e1f21910cf61679a8f",
     "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/contract.json": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "1bcdbe0af215fa3f2e98ef24d4bfa3badfb147f1e2ff4737b7b023113821f25c",
-    "current_sha256": "8abd6989a84fd1040b8f08be6748784694eca7644e06ccf263895ba4ed61c443",
+    "current_sha256": "cbdf65e130c8daad718526281b01cc43159ec70188bb85a5e7ab286a27786956",
     "byte_identical_to_original": false,
     "controlled_update_history": [
       {
@@ -405,28 +405,28 @@
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
-    "current_sha256": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
-    "byte_identical_to_original": true
+    "current_sha256": "c21f120c3f0f3b629b35808223c9b7f7eac4715a31dacdcfcf898c6a0321c265",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/masked_softmax.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "d4d500239df4261e19936961b41cd071d05307c5db0d611e3c6432df9da84101",
-    "current_sha256": "d4d500239df4261e19936961b41cd071d05307c5db0d611e3c6432df9da84101",
-    "byte_identical_to_original": true
+    "current_sha256": "7cbb16528f90e23885e18ecf9134987ab92ec75846c46e649db7fa47654d5f1b",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/mask_cache.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
-    "current_sha256": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
-    "byte_identical_to_original": true
+    "current_sha256": "007d0c4db4a7caa20f2340218c629e82a306611d9f75e25dd27530e0a683895b",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/rope_pair.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "bae3de861351b2f544c97ac0c03cb127be2d942385dfc7894696059b08f1052c",
-    "current_sha256": "c15c70aaf3a0d3df675fec6da5f4d43699834f2bf8023434a48f980fde240bb8",
+    "current_sha256": "481980550b2e80d5bd329688c7b0b9965c5705e2df6ccb1b7015ab196c838ba6",
     "byte_identical_to_original": false,
     "controlled_update_history": [
       {
@@ -440,14 +440,14 @@
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "61f24db8d7e4dbf6b6a8570239ad1e07365d4e8542747f752206cc8bba48b7a2",
-    "current_sha256": "61f24db8d7e4dbf6b6a8570239ad1e07365d4e8542747f752206cc8bba48b7a2",
-    "byte_identical_to_original": true
+    "current_sha256": "423c88c8173f62cda4dddd683e95d0b2f228d32fd2aa4f5d84d6587ec7a2104c",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/__init__.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "a391091b496588ac5069fdc525897c8d166a14b6c6663fc21f03772a9a5f047f",
-    "current_sha256": "b0f37acdd3d9251dc9c1eb296fb00707e8b1fba76aa8a01fe78d9aa2223532f3",
+    "current_sha256": "97fc524754c7298c7f9497ca486c60d656486a6516e15f4b900433d45aa2b00f",
     "byte_identical_to_original": false,
     "controlled_update_history": [
       {
@@ -461,42 +461,42 @@
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "b455942c7281bb9b022c161c65c757f8e4d7f8d93403bd95ec75b47e6c295de0",
-    "current_sha256": "b455942c7281bb9b022c161c65c757f8e4d7f8d93403bd95ec75b47e6c295de0",
-    "byte_identical_to_original": true
+    "current_sha256": "6b9009d16d154fa23a78c4a3b8bdac8b7bcd1de5168bd17af5a961e6efa3d0c8",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/decoder_cat.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "42f3dddf617ed23c2be3209ee1070f37ba4f99a66432492651c58132a010f43b",
-    "current_sha256": "42f3dddf617ed23c2be3209ee1070f37ba4f99a66432492651c58132a010f43b",
-    "byte_identical_to_original": true
+    "current_sha256": "e0a96466fea662c8a1ed29beda45f4f6e30aa1a35ef73c56bddd7632496563d5",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/head_layout.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "58d3185182883a23e74f00c08e3256bd0ebc234fb7852792346b094365afc67a",
-    "current_sha256": "58d3185182883a23e74f00c08e3256bd0ebc234fb7852792346b094365afc67a",
-    "byte_identical_to_original": true
+    "current_sha256": "c4267c62f595a1a4deb15a0e315086d073c5673a96c4eced74ab7f438f498891",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/layout_opt.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "bd0f834040b77f823b21afd085c5ed1141b5a72d1c74e832b94880174d55fd7d",
-    "current_sha256": "bd0f834040b77f823b21afd085c5ed1141b5a72d1c74e832b94880174d55fd7d",
-    "byte_identical_to_original": true
+    "current_sha256": "9c60e9d1c70753f4ab70ca750ac45652439ded0e94960b679ce050e4be4814ce",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/norm_chain.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "8b531cf2e76332e1e4e98b6e3870423840a547cb711388b70767ae573785f1ac",
-    "current_sha256": "8b531cf2e76332e1e4e98b6e3870423840a547cb711388b70767ae573785f1ac",
-    "byte_identical_to_original": true
+    "current_sha256": "40b4c10f4c7c0c1f9beafb4715fa0e8a8af10dd09db3e83d1a3ef1719e021590",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/rope_scale.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "792ea8d8de18916c79c604b2d8c55bd5091076467b9ca0bbc96e292dc2fdc4cd",
-    "current_sha256": "ebfe29e295a35999b2bb94ce3a7c407a121ac66b46413f6037feed1a8f813604",
+    "current_sha256": "0bcf43e0417d193ab6c32feeb9d8362f6e49bb656b2dfb859c09e40dcb9d6dd2",
     "byte_identical_to_original": false,
     "controlled_update_history": [
       {
@@ -510,139 +510,139 @@
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "7184abce4db7c2167d9bdccf04c9e788551adbf4c8862e09016c11ee5bae741f",
-    "current_sha256": "7184abce4db7c2167d9bdccf04c9e788551adbf4c8862e09016c11ee5bae741f",
-    "byte_identical_to_original": true
+    "current_sha256": "b60921bdd814f3b3fe95f2fb2a0e9ae83e91a51cfbd8866ee1b4ffd71ccb2256",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/surface_layout.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "0b1a25eee755fdf380605645ccd129ce3a6af46848b7d02480b6003b60f8acce",
-    "current_sha256": "0b1a25eee755fdf380605645ccd129ce3a6af46848b7d02480b6003b60f8acce",
-    "byte_identical_to_original": true
+    "current_sha256": "44f2749e4a1312add0f4d9bcf5f50facd2892662f1b11ec01912bfd02eb1a23a",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/unused_mean.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "ccfb31acc5d982a9f27d229d671e37be1cfb7262e214498b84e0ffef81773b02",
-    "current_sha256": "ccfb31acc5d982a9f27d229d671e37be1cfb7262e214498b84e0ffef81773b02",
-    "byte_identical_to_original": true
+    "current_sha256": "9f8b7b7e93485d3c3c324dec5867188851684b444c6e0b7163acbae4667c72b5",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/mthreads_infer_opt/round2/__init__.py": {
     "origin": "mthreads current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "3a45c56be5a5428f00dcd992dbd9f18f0362bd8dd6d2f86f9c6e4848fa90dc04",
-    "current_sha256": "3a45c56be5a5428f00dcd992dbd9f18f0362bd8dd6d2f86f9c6e4848fa90dc04",
-    "byte_identical_to_original": true
+    "current_sha256": "0148b103dfc771bd0759ace4aeb321915d64f4b330438251e154e1c215769076",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/cold_start.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "5a99527c669e00de2540c74410ff0b07e8e6a6aa9ab6a5702166ddf15e169074",
-    "current_sha256": "5a99527c669e00de2540c74410ff0b07e8e6a6aa9ab6a5702166ddf15e169074",
-    "byte_identical_to_original": true
+    "current_sha256": "923dd8d57fa7c433d65f96e821a12cff27541a1ccd451a6086434dca2e7877b7",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/contract.json": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "241fb2d7cf5eeea43c943f6c04f93301e1e0a3fbf5dc3cede3b60f175d8e543c",
-    "current_sha256": "94cec4b0d912cb0462360ac58fc014c550ce5486e781281aa8eb541d6842f569",
+    "current_sha256": "2bf62de72e76de2b008e9a47eebd5eccf2ee5e86ad8c9fde8c67752a64440023",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/state.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "215bcc70cb50cb08538a27401bd4194c6eee2e585373b11e6eeca9abbac549f2",
-    "current_sha256": "215bcc70cb50cb08538a27401bd4194c6eee2e585373b11e6eeca9abbac549f2",
-    "byte_identical_to_original": true
+    "current_sha256": "406943bd892f1222ec28c7b09f3c2ed9efe5b051144c0c441add388ab4ef2496",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/train_pyramid_layout.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "0783aa277258f75527c440ae183ff14f98acde71eab8343ab81b116d92e80780",
-    "current_sha256": "0783aa277258f75527c440ae183ff14f98acde71eab8343ab81b116d92e80780",
-    "byte_identical_to_original": true
+    "current_sha256": "0f6b9a283dbbfe9d3a01c909e7788723934196b2eaeeb1cfdd018b5cdc4743bf",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/train_rope_rn.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "e23fbc58dac17b0016bf6c0d338312eff8d97d1fc1ef95ddda97d8b58cfeb086",
-    "current_sha256": "440f4bbab86ce1a841614979b7d9db6521bf784b118ef1a2eb827dac860d17b5",
+    "current_sha256": "b4f9905a2b06de24d6c825a7271acbd544c037aa9e2e160f6c572d4536e5de35",
     "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/train_static_rope.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "bbf2a72abfb574c43411e9e4fcc5421cdfdd5ccab40c24742476a4154f9ccf72",
-    "current_sha256": "bbf2a72abfb574c43411e9e4fcc5421cdfdd5ccab40c24742476a4154f9ccf72",
-    "byte_identical_to_original": true
+    "current_sha256": "a6f9e43dfe11db737490987670b2b710e864fbd76ac29b4be79c9f3065c700b9",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/train_window.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "42edfc75eb7dc75dbb95455ce1e832140c3735892735f03adab725936ccec5f0",
-    "current_sha256": "42edfc75eb7dc75dbb95455ce1e832140c3735892735f03adab725936ccec5f0",
-    "byte_identical_to_original": true
+    "current_sha256": "3480e8434ce8c219e4551f8ac379dbfcfe8a91ec2b166bea360d201472b073f9",
+    "byte_identical_to_original": false
   },
   "FengWu_train/utils/thead_train_opt/__init__.py": {
     "origin": "thead current accepted train package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "7caff822a8636d392431d5f230feb3413f68b978256b9d01c82236434eee660e",
-    "current_sha256": "7b99867cfd737ccd9c9bb21cc2385755363d8a45bedf8855fdeeba6bece877eb",
+    "current_sha256": "9fa890d32bdcb47fb0f856a3017d4931af3dfddc7acaef5c0bdef3918602e853",
     "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/contract.json": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "1b88f288b8fe6247bb4d9ffbaf7611177cf3b9664f9e52a841e9c76ab7d6c489",
-    "current_sha256": "f2d55ab81d0da73ac19439b97d77aa5fe85bcf63624a1efcb683704d97b3c8e3",
+    "current_sha256": "a6e59a031a1c775005e43c672d2577903ad8b1440fb29831427dbac7072d2a72",
     "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/denorm_candidate.py": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
-    "current_sha256": "313cb77c1d72a23e24127a1d337263d6b21e73563b1a61eb265e67307b8ccf5f",
-    "byte_identical_to_original": true
+    "current_sha256": "c21f120c3f0f3b629b35808223c9b7f7eac4715a31dacdcfcf898c6a0321c265",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/masked_softmax.py": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "d4d500239df4261e19936961b41cd071d05307c5db0d611e3c6432df9da84101",
-    "current_sha256": "d4d500239df4261e19936961b41cd071d05307c5db0d611e3c6432df9da84101",
-    "byte_identical_to_original": true
+    "current_sha256": "7cbb16528f90e23885e18ecf9134987ab92ec75846c46e649db7fa47654d5f1b",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/mask_cache.py": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
-    "current_sha256": "079b49cb886c119ec98f2dec44eddcabaeb58fc115642abe7057984c6e146c05",
-    "byte_identical_to_original": true
+    "current_sha256": "007d0c4db4a7caa20f2340218c629e82a306611d9f75e25dd27530e0a683895b",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/rope_pair.py": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "ae43158376869118d0310201a591466043fdd278a2be57b2c7dd2be4de9bf828",
-    "current_sha256": "ae43158376869118d0310201a591466043fdd278a2be57b2c7dd2be4de9bf828",
-    "byte_identical_to_original": true
+    "current_sha256": "d7060825d113a04976d4d2f387962404dc7238b54a962249d74207e459067480",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/window_fused.py": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "565e477c8025bc46fcc99517dfe2bb2ba9939057275b10352b5e7fe939a72b68",
-    "current_sha256": "565e477c8025bc46fcc99517dfe2bb2ba9939057275b10352b5e7fe939a72b68",
-    "byte_identical_to_original": true
+    "current_sha256": "9bc49028acc14f009c56ab54aa3990830298670a3e67fdf2b403f76209c05392",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/thead_infer_opt/__init__.py": {
     "origin": "thead current accepted infer package",
     "role": "qualified legacy kernel or lifecycle; retain byte provenance",
     "original_sha256": "20160f0737813232bf2a5748e0878d49c73026d484112c86c5ebb7ec2f0aec66",
-    "current_sha256": "20160f0737813232bf2a5748e0878d49c73026d484112c86c5ebb7ec2f0aec66",
-    "byte_identical_to_original": true
+    "current_sha256": "5a9f841078e3dca0525ebfe373a501afd854ee6c1ce899a1777097fb96a82dc7",
+    "byte_identical_to_original": false
   },
   "FengWu/networks/utils/h100_infer_opt.py": {
     "origin": "historically audited native H100 Inductor adapter, 2026-10-19; original Torch/H100/FP32 admission retained",
     "original_sha256": "a12ba86f7396a0c656d77bfe574ed59a1d8ffdcc0f001a6667625c9b9dfec4a3",
-    "current_sha256": "a12ba86f7396a0c656d77bfe574ed59a1d8ffdcc0f001a6667625c9b9dfec4a3",
-    "byte_identical_to_original": true
+    "current_sha256": "4573f0dc4ddf6a8787e062f1b012a9e676c440ccefa5697b69a713254abc0914",
+    "byte_identical_to_original": false
   }
 }

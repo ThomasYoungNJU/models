@@ -1,5 +1,4 @@
 import logging
-from typing import List, Tuple, Union
 
 import torch
 import triton
@@ -13,7 +12,7 @@ def _is_float8_e8m0fnu(dtype: torch.dtype) -> bool:
 
 
 def _should_use_uint8_view_path(
-    A: Union[Tuple[torch.Tensor, ...], List[torch.Tensor]],
+    A: tuple[torch.Tensor, ...] | list[torch.Tensor],
 ) -> bool:
     if len(A) == 0:
         return False
@@ -29,7 +28,7 @@ def _should_use_uint8_view_path(
 
 
 def _cat_build_working_list_uint8_view(
-    A: Union[Tuple[torch.Tensor, ...], List[torch.Tensor]],
+    A: tuple[torch.Tensor, ...] | list[torch.Tensor],
     dim: int,
 ):
     original_dtype = A[0].dtype
@@ -96,9 +95,7 @@ def cat_copy_func_kernel_4(
     post_idx = idx % dim_prod_post
 
     out_idx = (
-        pre_idx * dim_size_out * dim_prod_post
-        + (dim_idx + dim_offset) * dim_prod_post
-        + post_idx
+        pre_idx * dim_size_out * dim_prod_post + (dim_idx + dim_offset) * dim_prod_post + post_idx
     )
 
     data = tl.load(in_ptr + idx, mask=mask)
@@ -106,9 +103,9 @@ def cat_copy_func_kernel_4(
 
 
 def _cat_run_kernel(
-    A: List[torch.Tensor],
+    A: list[torch.Tensor],
     dim: int,
-    out_shape: List[int],
+    out_shape: list[int],
     out: torch.Tensor,
 ):
     BLOCK = 1024
@@ -191,9 +188,7 @@ def _cat_run_kernel(
         i += num_tensors_in_batch
 
 
-def _cat_build_working_list(
-    A: Union[Tuple[torch.Tensor, ...], List[torch.Tensor]], dim: int
-):
+def _cat_build_working_list(A: tuple[torch.Tensor, ...] | list[torch.Tensor], dim: int):
     """Returns (mode, payload) where mode is 'single'|'empty'|'multi'."""
     if len(A) == 0:
         raise RuntimeError("torch.cat(): expected a non-empty list of Tensors")
@@ -222,7 +217,7 @@ def _cat_build_working_list(
                 f"Tensors must have same number of dimensions: got {len(inp0_shape)} and {len(s)}"
             )
     for tensor_idx, inp_shape in enumerate(inp_shapes):
-        for idx, (common_length, length) in enumerate(zip(inp0_shape, inp_shape)):
+        for idx, (common_length, length) in enumerate(zip(inp0_shape, inp_shape, strict=False)):
             if idx != dim and length != common_length:
                 raise RuntimeError(
                     f"Sizes of tensors must match except in dimension {dim}. "
@@ -244,7 +239,7 @@ def _cat_build_working_list(
 
 
 def cat_out(
-    A: Union[Tuple[torch.Tensor, ...], List[torch.Tensor]],
+    A: tuple[torch.Tensor, ...] | list[torch.Tensor],
     dim: int = 0,
     *,
     out: torch.Tensor,
@@ -269,9 +264,7 @@ def cat_out(
 
         A_u8, dim, out_shape, _, _ = payload
         if out.dtype != original_dtype:
-            raise RuntimeError(
-                f"cat.out: expected out dtype {original_dtype}, got {out.dtype}"
-            )
+            raise RuntimeError(f"cat.out: expected out dtype {original_dtype}, got {out.dtype}")
         if list(out.shape) != out_shape:
             out.resize_(out_shape)
         out_u8 = out.view(torch.uint8)
@@ -302,9 +295,7 @@ def cat_out(
     return out
 
 
-def cat(
-    A: Union[Tuple[torch.Tensor, ...], List[torch.Tensor]], dim: int = 0
-) -> torch.Tensor:
+def cat(A: tuple[torch.Tensor, ...] | list[torch.Tensor], dim: int = 0) -> torch.Tensor:
     logger.debug("GEMS CAT")
     A = list(A)
     if _should_use_uint8_view_path(A):
@@ -330,10 +321,15 @@ def cat(
     _cat_run_kernel(A, dim, out_shape, out)
     return out
 
+
 # Personal deep optimization; prior implementation remains fallback.
 from flag_gems.fengwu_dispatch import kg_deep_eligible
 from flag_gems.fengwu_operators import kg_deep_cat_forward
-_kgd_prior_cat=cat
-def cat(tensors,dim=0):
-    if kg_deep_eligible('cat',*tensors,dim=dim):return kg_deep_cat_forward(tensors,dim=dim)
-    return _kgd_prior_cat(tensors,dim=dim)
+
+_kgd_prior_cat = cat
+
+
+def cat(tensors, dim=0):
+    if kg_deep_eligible("cat", *tensors, dim=dim):
+        return kg_deep_cat_forward(tensors, dim=dim)
+    return _kgd_prior_cat(tensors, dim=dim)

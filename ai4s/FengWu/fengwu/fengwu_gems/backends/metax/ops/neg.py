@@ -1,4 +1,4 @@
-from flag_gems.fengwu_dispatch import kg_eligible,kg_variant
+from flag_gems.fengwu_dispatch import kg_eligible, kg_variant
 from flag_gems.fengwu_operators import kg_neg_forward
 import logging
 

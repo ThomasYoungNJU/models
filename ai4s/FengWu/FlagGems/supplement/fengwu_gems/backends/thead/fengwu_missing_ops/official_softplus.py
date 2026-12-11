@@ -32,9 +32,7 @@ def softplus_forward(x, beta, threshold):
     return out
 
 
-@pointwise_dynamic(
-    is_tensor=[True, True, False, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, True, False, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def softplus_backward_kernel(grad_output, x, beta, threshold):
     x_fp = x.to(tl.float32)

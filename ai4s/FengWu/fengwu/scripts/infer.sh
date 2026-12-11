@@ -72,6 +72,12 @@ if [[ ! "${INIT_TIME}" =~ ^[0-9]{10}$ ]]; then
   exit 2
 fi
 
+if ! "$PYTHON_BIN" -c 'from datetime import datetime; import sys
+datetime.strptime(sys.argv[1], "%Y%m%d%H")' "$INIT_TIME" 2>/dev/null; then
+  echo "ERROR: invalid --init-time $INIT_TIME or unavailable Python interpreter $PYTHON_BIN" >&2
+  exit 2
+fi
+
 configure_fengwu_runtime "${PLATFORM}" "${DEVICE}"
 export FENGWU_FLAGGEMS="${FENGWU_FLAGGEMS:-auto}"
 export FENGWU_MODEL_PATH="${MODEL_DIR}"
@@ -85,6 +91,7 @@ echo "Platform : ${FENGWU_SELECTED_PLATFORM}"
 echo "Device   : physical=${FENGWU_PHYSICAL_DEVICE}, logical=${FENGWU_LOGICAL_DEVICE}"
 echo "Model    : ${MODEL_DIR}"
 echo "Output   : ${OUTPUT_DIR}"
+echo "Input    : ${MODEL_DIR}/2023010200_fengwu_inpt.npy (init-time=${INIT_TIME})"
 echo "Steps    : ${STEPS}"
 echo "FlagGems : ${FENGWU_FLAGGEMS}"
 
@@ -119,4 +126,3 @@ if [[ "${BACKGROUND}" == "1" ]]; then
 else
   exec "${COMMAND[@]}"
 fi
-

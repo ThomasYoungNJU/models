@@ -11,9 +11,7 @@ from flag_gems.runtime import torch_device_fn
 from flag_gems.utils import broadcastable_to, libentry, libtuner
 from flag_gems.utils import triton_lang_extension as ext
 
-logger = logging.getLogger(
-    f'flag_gems.runtime.backend._mthreads.ops.{__name__.split(".")[-1]}'
-)
+logger = logging.getLogger(f"flag_gems.runtime.backend._mthreads.ops.{__name__.split('.')[-1]}")
 
 
 EXPAND_CONFIG_FILENAME = os.path.normpath(
@@ -22,9 +20,7 @@ EXPAND_CONFIG_FILENAME = os.path.normpath(
 
 
 def is_supported_sqmma_layout(tensor):
-    return tensor.is_contiguous() or (
-        tensor.stride(0) == 1 and tensor.stride(1) == tensor.shape[0]
-    )
+    return tensor.is_contiguous() or (tensor.stride(0) == 1 and tensor.stride(1) == tensor.shape[0])
 
 
 def is_sqmma_compatible(a, b, N, K):
@@ -82,7 +78,7 @@ def addmm_kernel(
         accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float64)
     else:
         accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
-    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):
+    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):  # noqa: B007 - Triton reduction index
         a = tl.load(
             a_ptrs,
             mask=(offs_am[:, None] < M) & (offs_k[None, :] < K - k * BLOCK_SIZE_K),
@@ -115,9 +111,7 @@ def addmm_kernel(
 def addmm_fma(bias, mat1, mat2, *, beta=1, alpha=1):
     logger.debug("GEMS_MTHREADS ADDMM(FMA)")
     assert mat1.shape[1] == mat2.shape[0], "Incompatible dimensions"
-    assert broadcastable_to(
-        bias.shape, (mat1.shape[0], mat2.shape[1])
-    ), "Incompatible input shape"
+    assert broadcastable_to(bias.shape, (mat1.shape[0], mat2.shape[1])), "Incompatible input shape"
     M, K = mat1.shape
     _, N = mat2.shape
 
@@ -178,7 +172,7 @@ def addmm_sqmma_kernel(
     offs_k = 0
     offs_k = offs_k.to(tl.int32)
     accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
-    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):
+    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):  # noqa: B007 - Triton reduction index
         a = tl.load_tensor_descriptor(a_desc, [offs_am, offs_k])
         b = tl.load_tensor_descriptor(b_desc, [offs_k, offs_bn])
         accumulator = tl.dot(a, b, acc=accumulator)
@@ -200,9 +194,7 @@ def get_triton_type(elem_type):
 def addmm_sqmma(mat1, mat2, bias, elem_type, alpha, beta, M, N, K):
     logger.debug("GEMS_MTHREADS ADDMM(SQMMA)")
     device = mat1.device
-    assert broadcastable_to(
-        bias.shape, (mat1.shape[0], mat2.shape[1])
-    ), "Incompatible input shape"
+    assert broadcastable_to(bias.shape, (mat1.shape[0], mat2.shape[1])), "Incompatible input shape"
     if not mat1.is_contiguous():
         mat1 = mat1.contiguous()
     if not mat2.is_contiguous():
@@ -282,18 +274,12 @@ def addmm_dtype_out(bias, mat1, mat2, out_dtype, *, beta=1, alpha=1, out):
             f"mat1 and mat2 must have the same dtype, but got {mat1.dtype} and {mat2.dtype}"
         )
     if out.dtype != out_dtype:
-        raise RuntimeError(
-            "out_dtype must be the same as the dtype of the provided out tensor"
-        )
+        raise RuntimeError("out_dtype must be the same as the dtype of the provided out tensor")
     if not (
         out_dtype == mat1.dtype
-        or (
-            out_dtype == torch.float32 and mat1.dtype in (torch.float16, torch.bfloat16)
-        )
+        or (out_dtype == torch.float32 and mat1.dtype in (torch.float16, torch.bfloat16))
     ):
-        raise RuntimeError(
-            "out_dtype must be the same as input dtype or fp32 for fp16/bf16 inputs"
-        )
+        raise RuntimeError("out_dtype must be the same as input dtype or fp32 for fp16/bf16 inputs")
     if bias.dtype != out_dtype and bias.dtype != mat1.dtype:
         raise RuntimeError("self dtype must match either out_dtype or mat1 dtype")
 

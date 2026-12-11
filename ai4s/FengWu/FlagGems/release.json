@@ -2,50 +2,50 @@
   "bundle_version": "1.0.10",
   "revision": "fengwu-FlagGems-pinned-multiplatform-20261030",
   "single_upstream_commit": false,
-  "model_release_manifest_sha256": "7e9da6b01a12bada4ea3ad4bbe1070178cfc02abc8ad1636bb1b26fc2f1960aa",
+  "model_release_manifest_sha256": "e2a205c9eb2c03b2e058a701a0ae6c9591a1a51166e2a45a3c14a64c5ba2858f",
   "components": {
     "base_ascend": {
       "root": "bases/ascend",
       "manifest": "manifests/base_ascend.json",
-      "manifest_sha256": "e5f3af3689b8bef2cb2294230d08791a442b21dbba538f7ecd7e090ca40ee803"
+      "manifest_sha256": "3d57bb5149c57d33db426ec08dd34405f7261aa0af00f73fb1841f883cc2db54"
     },
     "base_metax": {
       "root": "bases/metax",
       "manifest": "manifests/base_metax.json",
-      "manifest_sha256": "370dfeacb06a93827d5e816f3fc23a5464bd0f80b88506cfb0f661baed30da91"
+      "manifest_sha256": "c04750abf774e94680e09f558749b1022b6d28c9a619c6e3f8e5c7824c1eb63c"
     },
     "base_mthreads": {
       "root": "bases/mthreads",
       "manifest": "manifests/base_mthreads.json",
-      "manifest_sha256": "74715874cbb06497ab610e04ccc55526e1ab47f8d2cda0beeebfb09875c92729"
+      "manifest_sha256": "c968d60928676567ac0865ebb19834cba309e44144ff21b6f73fbd6f5e10fe67"
     },
     "base_thead": {
       "root": "bases/thead",
       "manifest": "manifests/base_thead.json",
-      "manifest_sha256": "557b9d51d9f5702e90d5006fbe1d4228902a16fa1ff9e3708c2ebefb52823427"
+      "manifest_sha256": "693faa3afe32e6e07e3ed993a6925d3f6f5c7d944a511f6cf147500f963915e1"
     },
     "base_hcu": {
       "root": "bases/hcu",
       "manifest": "manifests/base_hcu.json",
-      "manifest_sha256": "1c574a087991203270b5626b28e2824abc872af162b74f4046e23fab5f71cbc7"
+      "manifest_sha256": "e859f6fc44de94fb38f12c343584b916ae8be5e134b75f01fdd1ea7e4c8cf3cc"
     },
     "supplement": {
       "root": "supplement",
       "manifest": "manifests/supplement.json",
-      "manifest_sha256": "f24756b0b4e99f0879662e8d8f03cdbcfee5a94d5f517dbfada2f193ac3a452c"
+      "manifest_sha256": "ba756dfae483317d0d9d54cae22dfbbf2ca9b63a1e31946221a4206239785077"
     },
     "reproduction": {
       "root": "reproduction",
       "manifest": "manifests/reproduction.json",
-      "manifest_sha256": "4b088448ec3da4b1c8e51f9a7a0549c5012aef74d8c15ab10b3de3b4aea2dc1c"
+      "manifest_sha256": "e36ce91f6ac470dd47d44260a6818ebdcee5efd7b8a05b6efb772b9b35b2f32a"
     }
   },
   "control_files": {
-    ".gitattributes": "006424427573c8abf22265b6e1e57f30c44fce58e9bdc7fc8b0ef0bcc9dec526",
+    ".gitattributes": "e653a680b7c43250c8cf3b4bb7cabc1f8d8708fe32911c5df49a116da44c070e",
     "NOTICE.md": "46e34c404e1951165b1d4c48c3ee1a9791ed8cf7c49d1bc48ab6662ea854734e",
-    "platforms.lock.json": "8d6b310f35ef969f0ee808ef3347b9b3b8d124aadae849941c9025d5fd4d9519",
-    "README.md": "36681bfacb1603715d63b3a05d522e27342d7069c8d27234b73ed4014d1240f9",
-    "scripts/export_platform.py": "7f0dbd072cfa27027277a2e9b3459ffa83dbc99b22e25f39cee474fc259bea2e",
-    "scripts/verify_bundle.py": "15fea4f9ba642c8695c5681114e2bbfbe19ec906b6db9d5922d83e5430e535fd"
+    "platforms.lock.json": "ac4983dd40b4034dd2a78dab64caee153e535c5f4720ba02f5b437ca9be8c98b",
+    "README.md": "db7f05f79a8626f8ea97238f9805d60c191885e3dbbec6cb0d46ea6f3625379a",
+    "scripts/export_platform.py": "d013bbcb8bc93df7633c7c27c6d5f3d684bca75bd6aa0eb640001ae2907f102f",
+    "scripts/verify_bundle.py": "f8b55b98a2a6ffaa50e8fc23c19c5859a43f1c5f9a61d5d63cf51ef551cfe374"
   }
 }

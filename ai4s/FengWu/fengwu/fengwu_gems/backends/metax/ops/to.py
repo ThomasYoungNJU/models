@@ -8,9 +8,7 @@ from flag_gems.utils import pointwise_dynamic
 
 logger = logging.getLogger(__name__)
 
-_FALLBACK_KEYSET = torch._C.DispatchKeySet(
-    torch._C.DispatchKey.CompositeExplicitAutograd
-)
+_FALLBACK_KEYSET = torch._C.DispatchKeySet(torch._C.DispatchKey.CompositeExplicitAutograd)
 
 # Check if float8_e8m0fnu dtype is available in current PyTorch version
 _FLOAT8_E8M0FNU = getattr(torch, "float8_e8m0fnu", None)
@@ -27,7 +25,7 @@ def _to_copy_func(x):
     return x
 
 
-def _resolve_dtype(x: torch.Tensor, dtype: Optional[torch.dtype]) -> torch.dtype:
+def _resolve_dtype(x: torch.Tensor, dtype: torch.dtype | None) -> torch.dtype:
     if dtype is None:
         return x.dtype
     if isinstance(dtype, torch.dtype):
@@ -35,14 +33,14 @@ def _resolve_dtype(x: torch.Tensor, dtype: Optional[torch.dtype]) -> torch.dtype
     raise TypeError(f"Unsupported dtype argument type: {type(dtype)!r}")
 
 
-def _resolve_device(x: torch.Tensor, device: Optional[torch.device]) -> torch.device:
+def _resolve_device(x: torch.Tensor, device: torch.device | None) -> torch.device:
     if device is None:
         return x.device
     return torch.device(device)
 
 
 def _normalize_memory_format(
-    memory_format: Optional[torch.memory_format],
+    memory_format: torch.memory_format | None,
 ) -> torch.memory_format:
     if memory_format is None:
         return torch.preserve_format
@@ -71,17 +69,11 @@ def to_copy(
 ):
     # We only implement the dense strided kernel today; all other layouts fall back to PyTorch.
     if (layout is not None and layout != torch.strided) or x.layout != torch.strided:
-        raise NotImplementedError(
-            "FlagGems to_copy currently supports strided tensors only."
-        )
+        raise NotImplementedError("FlagGems to_copy currently supports strided tensors only.")
     if pin_memory is not None:
-        raise NotImplementedError(
-            "FlagGems to_copy does not yet support pin_memory=True."
-        )
+        raise NotImplementedError("FlagGems to_copy does not yet support pin_memory=True.")
     if x.is_quantized:
-        raise NotImplementedError(
-            "Quantized tensors are not supported in FlagGems to_copy yet."
-        )
+        raise NotImplementedError("Quantized tensors are not supported in FlagGems to_copy yet.")
 
     target_dtype = _resolve_dtype(x, dtype)
     target_device = _resolve_device(x, device)
@@ -115,9 +107,7 @@ def to_copy(
             memory_format=target_memory_format,
         )
 
-    if target_device != x.device or (
-        x.device.type == "cpu" and target_device.type == "cpu"
-    ):
+    if target_device != x.device or (x.device.type == "cpu" and target_device.type == "cpu"):
         # Device transfer (d2h/h2d etc.) relies on PyTorch's implementation.
         return torch.ops.aten._to_copy.default.redispatch(
             _FALLBACK_KEYSET,
@@ -140,12 +130,32 @@ def to_copy(
 
     return _to_copy_func(x, out0=out)
 
+
 # Personal supplementary hotspot hook; unmatched inputs preserve prior FG.
 from flag_gems.fengwu_dispatch import kg_extra_eligible
 from flag_gems.fengwu_operators import kg_extra_to_copy_forward
-_kgx_prior_to_copy=to_copy
 
-def to_copy(x,*,dtype=None,layout=None,device=None,pin_memory=None,non_blocking=False,memory_format=None):
-    kwargs=dict(dtype=dtype,layout=layout,device=device,pin_memory=pin_memory,non_blocking=non_blocking,memory_format=memory_format)
-    if kg_extra_eligible('_to_copy',x,**kwargs):return kg_extra_to_copy_forward(x,**kwargs)
-    return _kgx_prior_to_copy(x,**kwargs)
+_kgx_prior_to_copy = to_copy
+
+
+def to_copy(
+    x,
+    *,
+    dtype=None,
+    layout=None,
+    device=None,
+    pin_memory=None,
+    non_blocking=False,
+    memory_format=None,
+):
+    kwargs = {
+        "dtype": dtype,
+        "layout": layout,
+        "device": device,
+        "pin_memory": pin_memory,
+        "non_blocking": non_blocking,
+        "memory_format": memory_format,
+    }
+    if kg_extra_eligible("_to_copy", x, **kwargs):
+        return kg_extra_to_copy_forward(x, **kwargs)
+    return _kgx_prior_to_copy(x, **kwargs)

@@ -3,8 +3,26 @@ import torch
 import triton
 import triton.language as tl
 
+
 @triton.jit
-def _kgx_mm_fengwu_mm_kernel(A_ptr, B_ptr, C_ptr, M, N, K, stride_am, stride_ak, stride_bk, stride_bn, stride_cm, stride_cn, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr, GROUP_M: tl.constexpr):
+def _kgx_mm_fengwu_mm_kernel(
+    A_ptr,
+    B_ptr,
+    C_ptr,
+    M,
+    N,
+    K,
+    stride_am,
+    stride_ak,
+    stride_bk,
+    stride_bn,
+    stride_cm,
+    stride_cn,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+    BLOCK_K: tl.constexpr,
+    GROUP_M: tl.constexpr,
+):
     pid = tl.program_id(0)
     num_pid_m = tl.cdiv(M, BLOCK_M)
     num_pid_n = tl.cdiv(N, BLOCK_N)
@@ -34,10 +52,30 @@ def _kgx_mm_fengwu_mm_kernel(A_ptr, B_ptr, C_ptr, M, N, K, stride_am, stride_ak,
     mask_c = mask_m[:, None] & mask_n[None, :]
     tl.store(c_ptrs, acc, mask=mask_c)
 
+
 def _kgx_mmrun(A, B):
     M, K = A.shape
     N = B.shape[1]
     BN, NW, NS = (128, 8, 3) if M == 259200 else (64, 4, 4)
     out = torch.empty((M, N), device=A.device, dtype=A.dtype)
-    _kgx_mm_fengwu_mm_kernel[triton.cdiv(M, 128) * triton.cdiv(N, BN),](A, B, out, M, N, K, A.stride(0), A.stride(1), B.stride(0), B.stride(1), out.stride(0), out.stride(1), BLOCK_M=128, BLOCK_N=BN, BLOCK_K=32, GROUP_M=8, num_warps=NW, num_stages=NS)
+    _kgx_mm_fengwu_mm_kernel[triton.cdiv(M, 128) * triton.cdiv(N, BN),](
+        A,
+        B,
+        out,
+        M,
+        N,
+        K,
+        A.stride(0),
+        A.stride(1),
+        B.stride(0),
+        B.stride(1),
+        out.stride(0),
+        out.stride(1),
+        BLOCK_M=128,
+        BLOCK_N=BN,
+        BLOCK_K=32,
+        GROUP_M=8,
+        num_warps=NW,
+        num_stages=NS,
+    )
     return out

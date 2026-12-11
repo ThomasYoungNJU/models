@@ -77,9 +77,7 @@ def bmm_kernel(
 
         group_id = pid // num_CTA_per_group
         inner_group_id = pid % num_CTA_per_group
-        GROUP_SIZE = tl.where(
-            (group_id * GROUP_M + GROUP_M) > gridx, gridx % GROUP_M, GROUP_M
-        )
+        GROUP_SIZE = tl.where((group_id * GROUP_M + GROUP_M) > gridx, gridx % GROUP_M, GROUP_M)
         pid_m = group_id * GROUP_M + inner_group_id % GROUP_SIZE
         pid_n = inner_group_id // GROUP_SIZE
 
@@ -212,11 +210,15 @@ def bmm_out(A, B, out):
 
 
 # Personal range-guarded TF32-RNE equivalent path; unmatched bmm stays original.
-_hcut_prior_bmm=bmm
-def bmm(A,B):
+_hcut_prior_bmm = bmm
+
+
+def bmm(A, B):
     from flag_gems.fengwu_dispatch import hcu_tf32_plan
-    tile=hcu_tf32_plan('bmm',A,B)
+
+    tile = hcu_tf32_plan("bmm", A, B)
     if tile is not None:
         from flag_gems.fengwu_hcu_tf32 import bmm as run
-        return run(A,B,tile=tile)
-    return _hcut_prior_bmm(A,B)
+
+        return run(A, B, tile=tile)
+    return _hcut_prior_bmm(A, B)

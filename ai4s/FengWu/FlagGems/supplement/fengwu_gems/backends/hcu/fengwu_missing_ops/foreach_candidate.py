@@ -1,4 +1,5 @@
 """Correct bounded segmentation seed for KernelGen; not installed."""
+
 import struct
 import torch
 import triton
@@ -27,7 +28,7 @@ def _compute(T, META, TOTAL: tl.constexpr, NT: tl.constexpr, OP: tl.constexpr, B
         v = tl.load(row + 6).to(tl.int32).to(tl.float32, bitcast=True)
         i = (bid - begin).to(tl.int32) * B + tl.arange(0, B)
         m = i < n.to(tl.int32)
-        x = tl.load(xp + i, mask=m, other=0., eviction_policy='evict_last')
+        x = tl.load(xp + i, mask=m, other=0.0, eviction_policy="evict_last")
         if OP == 0:
             r = x + v
         elif OP == 1:
@@ -35,23 +36,23 @@ def _compute(T, META, TOTAL: tl.constexpr, NT: tl.constexpr, OP: tl.constexpr, B
         elif OP == 2:
             r = x / v
         elif OP == 3:
-            y = tl.load(yp + i, mask=m, other=0., eviction_policy='evict_last')
-            r = tl.where(v < .5, x + v * (y - x), y - (1. - v) * (y - x))
+            y = tl.load(yp + i, mask=m, other=0.0, eviction_policy="evict_last")
+            r = tl.where(v < 0.5, x + v * (y - x), y - (1.0 - v) * (y - x))
         elif OP == 4:
-            y = tl.load(yp + i, mask=m, other=0., eviction_policy='evict_last')
-            z = tl.load(zp + i, mask=m, other=1., eviction_policy='evict_last')
+            y = tl.load(yp + i, mask=m, other=0.0, eviction_policy="evict_last")
+            z = tl.load(zp + i, mask=m, other=1.0, eviction_policy="evict_last")
             r = x + v * (y * z)
         elif OP == 5:
-            y = tl.load(yp + i, mask=m, other=0., eviction_policy='evict_last')
-            z = tl.load(zp + i, mask=m, other=1., eviction_policy='evict_last')
+            y = tl.load(yp + i, mask=m, other=0.0, eviction_policy="evict_last")
+            z = tl.load(zp + i, mask=m, other=1.0, eviction_policy="evict_last")
             r = x + v * (y / z)
         else:
             r = tl.sqrt(x)
-        tl.store(op + i, r, mask=m, eviction_policy='evict_last')
+        tl.store(op + i, r, mask=m, eviction_policy="evict_last")
 
 
-def run(op, tensors, other=None, third=None, scalar=1., values=None, alpha=1.):
-    code = {'add': 0, 'mul': 1, 'div': 2, 'lerp': 3, 'addcmul': 4, 'addcdiv': 5, 'sqrt': 6}[op]
+def run(op, tensors, other=None, third=None, scalar=1.0, values=None, alpha=1.0):
+    code = {"add": 0, "mul": 1, "div": 2, "lerp": 3, "addcmul": 4, "addcdiv": 5, "sqrt": 6}[op]
     if not tensors:
         return [] if code == 6 else None
     outputs = [torch.empty_like(x) for x in tensors] if code == 6 else tensors
@@ -61,14 +62,34 @@ def run(op, tensors, other=None, third=None, scalar=1., values=None, alpha=1.):
     for j, x in enumerate(tensors):
         y = other[j] if other is not None else x
         z = third[j] if third is not None else x
-        assert all(t.dtype == torch.float32 and t.device == x.device and t.is_contiguous() and t.shape == x.shape for t in (x, y, z)) and x.device.type != 'cpu'
+        assert (
+            all(
+                t.dtype == torch.float32
+                and t.device == x.device
+                and t.is_contiguous()
+                and t.shape == x.shape
+                for t in (x, y, z)
+            )
+            and x.device.type != "cpu"
+        )
         v = values[j] if values is not None else scalar
-        bits = struct.unpack('<I', struct.pack('<f', float(v)))[0]
-        rows.append([x.data_ptr(), y.data_ptr(), z.data_ptr(), outputs[j].data_ptr(), x.numel(), blocks, bits])
+        bits = struct.unpack("<I", struct.pack("<f", float(v)))[0]
+        rows.append(
+            [
+                x.data_ptr(),
+                y.data_ptr(),
+                z.data_ptr(),
+                outputs[j].data_ptr(),
+                x.numel(),
+                blocks,
+                bits,
+            ]
+        )
         blocks += triton.cdiv(x.numel(), B)
     meta = torch.tensor(rows, device=tensors[0].device, dtype=torch.int64)
     grid = max(1, min(65535, blocks))
     num_warps = 4 if code in (0, 1, 2, 6) else 8
-    _compute[(grid,)](tensors[0], meta, blocks, len(tensors), code, B,
-                      num_warps=num_warps, enable_fp_fusion=False)
+    _compute[(grid,)](
+        tensors[0], meta, blocks, len(tensors), code, B, num_warps=num_warps, enable_fp_fusion=False
+    )
     return outputs if code == 6 else None

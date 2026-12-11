@@ -63,12 +63,16 @@ def mul_(A, B):
 
 # Personal FengWu cross-platform fast path; original implementation remains fallback.
 _fengwu_original_mul = mul
+
+
 def mul(A, B):
     from flag_gems.fengwu_dispatch import enabled, select_mul
+
     selection = select_mul(A, B)
     if selection is not None:
         _, left, right = selection
-        if enabled('mul', left, right):
+        if enabled("mul", left, right):
             from flag_gems.fengwu_operators import fengwu_mul_forward
+
             return fengwu_mul_forward(selection)
     return _fengwu_original_mul(A, B)

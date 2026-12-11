@@ -3,7 +3,7 @@
   "bundle_name": "FengWu FlagGems multi-platform source bundle",
   "single_upstream_commit": false,
   "project_supplement_version": "1.0.10",
-  "model_release_manifest_sha256": "92c347649b98ad370d7cc21b2dcdc2c63d01c7fd40c057a4a92d23dc7c2b0ec8",
+  "model_release_manifest_sha256": "e2a205c9eb2c03b2e058a701a0ae6c9591a1a51166e2a45a3c14a64c5ba2858f",
   "platforms": {
     "ascend": {
       "upstream_version": "5.3.0rc2",

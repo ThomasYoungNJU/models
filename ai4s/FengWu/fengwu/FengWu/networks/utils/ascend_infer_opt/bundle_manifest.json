@@ -36,14 +36,14 @@
     "scope": "Explicit full40 v7; rejected later micros NOT used; no training"
   },
   "files": {
-    "__init__.py": "ebcb002471bdb4bdbfff6712d3d45e700ba5cdab54e77db55ecdd5cc220fd3c8",
-    "attention_fused.py": "42ca70437777b02758f2bcf77e86842950135d09f726359faa2ddcb1fdcc2d15",
+    "__init__.py": "a2c92578ab8e7937b208379d7f13dbb220ca29950831d039c436131d9ff7bd75",
+    "attention_fused.py": "17227910054d30a6f6e053258b9792f958377339c9f623f73bd1f47f939157e9",
     "host_denorm.cpp": "54ca182119469da490ef4957389c541e4e5640fbb175b0651060e14d6070ba59",
     "host_denorm.so": "1df467c7345a534a99f07368824f0b6033198e85cd80433d526d87c13716588e",
-    "linear_expanded.py": "8776f304a09cfdbc2ad551c54619d983b28c136bfafded88e4081700c0d21a33",
-    "linear_selected.py": "cdda459c5b1811d7e1231afbc810b141b72283d99334eaaaf32ac1983338192f",
-    "policy.json": "d6d7a4f5c09e66858b5730692bee8ad57c0793b6ba13505db2c098a12969b10d",
-    "rope_qk.py": "97538cb557e87a506d24a128951c3bf0d8140e3773ac0ec7744c7f5634c536f0",
-    "rope_tiled.py": "7ab530e12303a7bb49e35a214e6138b34705757b1b596dbd2aba024b17b6952a"
+    "linear_expanded.py": "14b71eb0531f3e65e54a6243060770748f58c6ec2984c9fba7c6d117e63c08b5",
+    "linear_selected.py": "27646b2183211034535e50ea641663e86d37732c808e657f47f38716c8e06c8c",
+    "policy.json": "9beaa91be8a3885660e13440c0e065146783b39f9f794274c0f9db71cd83658f",
+    "rope_qk.py": "126319256ffec039e6ac06eada23a5a064f2f72c58d0ee1f248cf977cb8b0b9d",
+    "rope_tiled.py": "e6d08c04afd2075ca94e4642e6db4cce07682ea0ba972e84e4c9aee4e0f45e8f"
   }
 }

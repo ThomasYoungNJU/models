@@ -8,9 +8,7 @@ from flag_gems.utils import pointwise_dynamic
 
 logger = logging.getLogger(__name__)
 
-_FALLBACK_KEYSET = torch._C.DispatchKeySet(
-    torch._C.DispatchKey.CompositeExplicitAutograd
-)
+_FALLBACK_KEYSET = torch._C.DispatchKeySet(torch._C.DispatchKey.CompositeExplicitAutograd)
 
 _FLOAT8_E8M0FNU = getattr(torch, "float8_e8m0fnu", None)
 
@@ -46,9 +44,7 @@ def _expand_like(src: torch.Tensor, target_shape: torch.Size) -> torch.Tensor:
     return src.expand(target_shape)
 
 
-def copy(
-    template: torch.Tensor, src: torch.Tensor, *, non_blocking: Optional[bool] = False
-):
+def copy(template: torch.Tensor, src: torch.Tensor, *, non_blocking: bool | None = False):
     logger.debug("GEMS COPY (functional)")
     out = torch.empty_strided(
         template.size(), template.stride(), dtype=template.dtype, device=template.device
@@ -58,7 +54,7 @@ def copy(
 
 
 def copy_(dst: torch.Tensor, src: torch.Tensor, non_blocking: bool = False):
-    if isinstance(src, (int, float, bool)):
+    if isinstance(src, int | float | bool):
         src = torch.tensor(src, device=dst.device)
     elif not isinstance(src, torch.Tensor):
         raise TypeError("unsupport src type for copy_: ", type(src))
@@ -82,30 +78,20 @@ def copy_(dst: torch.Tensor, src: torch.Tensor, non_blocking: bool = False):
         ):
             return dst
         # Otherwise defer to PyTorch for well-defined semantics on overlapping writes.
-        return torch.ops.aten.copy_.default.redispatch(
-            _FALLBACK_KEYSET, dst, src, non_blocking
-        )
+        return torch.ops.aten.copy_.default.redispatch(_FALLBACK_KEYSET, dst, src, non_blocking)
 
     if src.dtype == torch.float8_e8m0fnu or dst.dtype == torch.float8_e8m0fnu:
-        return torch.ops.aten.copy_.default.redispatch(
-            _FALLBACK_KEYSET, dst, src, non_blocking
-        )
+        return torch.ops.aten.copy_.default.redispatch(_FALLBACK_KEYSET, dst, src, non_blocking)
 
     if src.numel() > 2**31 - 1 or dst.numel() > 2**31 - 1:
-        return torch.ops.aten.copy_.default.redispatch(
-            _FALLBACK_KEYSET, dst, src, non_blocking
-        )
+        return torch.ops.aten.copy_.default.redispatch(_FALLBACK_KEYSET, dst, src, non_blocking)
 
     if not _can_use_triton(dst, src):
-        return torch.ops.aten.copy_.default.redispatch(
-            _FALLBACK_KEYSET, dst, src, non_blocking
-        )
+        return torch.ops.aten.copy_.default.redispatch(_FALLBACK_KEYSET, dst, src, non_blocking)
 
     if dst.numel() == 0:
         # Respect PyTorch behaviour: empty tensors should still validate broadcast.
-        return torch.ops.aten.copy_.default.redispatch(
-            _FALLBACK_KEYSET, dst, src, non_blocking
-        )
+        return torch.ops.aten.copy_.default.redispatch(_FALLBACK_KEYSET, dst, src, non_blocking)
 
     logger.debug("GEMS COPY_")
 

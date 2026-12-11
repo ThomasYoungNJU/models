@@ -11,9 +11,7 @@ from flag_gems.runtime import torch_device_fn
 from flag_gems.utils import libentry, libtuner
 from flag_gems.utils import triton_lang_extension as ext
 
-logger = logging.getLogger(
-    f'flag_gems.runtime.backend._mthreads.ops.{__name__.split(".")[-1]}'
-)
+logger = logging.getLogger(f"flag_gems.runtime.backend._mthreads.ops.{__name__.split('.')[-1]}")
 
 EXPAND_CONFIG_FILENAME = os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "bmm_mthreads_expand.yaml")
@@ -21,9 +19,7 @@ EXPAND_CONFIG_FILENAME = os.path.normpath(
 
 
 def is_supported_sqmma_layout(tensor):
-    return tensor.is_contiguous() or (
-        tensor.stride(0) == 1 and tensor.stride(1) == tensor.shape[0]
-    )
+    return tensor.is_contiguous() or (tensor.stride(0) == 1 and tensor.stride(1) == tensor.shape[0])
 
 
 def is_sqmma_compatible(a, b, N, K):
@@ -82,9 +78,7 @@ def bmm_kernel(
 
         group_id = pid // num_CTA_per_group
         inner_group_id = pid % num_CTA_per_group
-        GROUP_SIZE = tl.where(
-            (group_id * GROUP_M + GROUP_M) > gridx, gridx % GROUP_M, GROUP_M
-        )
+        GROUP_SIZE = tl.where((group_id * GROUP_M + GROUP_M) > gridx, gridx % GROUP_M, GROUP_M)
         pid_m = group_id * GROUP_M + inner_group_id % GROUP_SIZE
         pid_n = inner_group_id // GROUP_SIZE
 
@@ -189,7 +183,7 @@ def bmm_sqmma_kernel(
     offs_ak = offs_ak.to(tl.int32)
     offs_bk = (batch_index * K).to(tl.int32)
     accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
-    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):
+    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):  # noqa: B007 - Triton reduction index
         a = tl.load_tensor_descriptor(a_desc, [offs_am, offs_ak])
         b = tl.load_tensor_descriptor(b_desc, [offs_bk, offs_bn])
         accumulator = tl.dot(a, b, acc=accumulator)
@@ -214,15 +208,9 @@ def bmm_sqmma(A, B, elem_type, batch, M, N, K):
     BLOCK_SIZE_M = 128
     BLOCK_SIZE_N = 128
     BLOCK_SIZE_K = 64
-    desc_a = TensorDescriptor.from_tensor(
-        A.reshape(batch * M, K), [BLOCK_SIZE_M, BLOCK_SIZE_K]
-    )
-    desc_b = TensorDescriptor.from_tensor(
-        B.reshape(batch * K, N), [BLOCK_SIZE_K, BLOCK_SIZE_N]
-    )
-    desc_c = TensorDescriptor.from_tensor(
-        C.reshape(batch * M, N), [BLOCK_SIZE_M, BLOCK_SIZE_N]
-    )
+    desc_a = TensorDescriptor.from_tensor(A.reshape(batch * M, K), [BLOCK_SIZE_M, BLOCK_SIZE_K])
+    desc_b = TensorDescriptor.from_tensor(B.reshape(batch * K, N), [BLOCK_SIZE_K, BLOCK_SIZE_N])
+    desc_c = TensorDescriptor.from_tensor(C.reshape(batch * M, N), [BLOCK_SIZE_M, BLOCK_SIZE_N])
     grid = lambda META: (
         triton.cdiv(M, BLOCK_SIZE_M) * triton.cdiv(N, BLOCK_SIZE_N),
         batch,

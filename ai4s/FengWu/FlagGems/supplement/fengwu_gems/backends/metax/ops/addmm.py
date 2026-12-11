@@ -58,7 +58,7 @@ def addmm_kernel(
         accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float64)
     else:
         accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
-    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):
+    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):  # noqa: B007 - Triton reduction index
         a = tl.load(
             a_ptrs,
             mask=(offs_am[:, None] < M) & (offs_k[None, :] < K - k * BLOCK_SIZE_K),
@@ -90,9 +90,7 @@ def addmm_kernel(
 
 def addmm(bias, mat1, mat2, *, beta=1, alpha=1):
     assert mat1.shape[1] == mat2.shape[0], "Incompatible dimensions"
-    assert broadcastable_to(
-        bias.shape, (mat1.shape[0], mat2.shape[1])
-    ), "Incompatible input shape"
+    assert broadcastable_to(bias.shape, (mat1.shape[0], mat2.shape[1])), "Incompatible input shape"
     M, K = mat1.shape
     _, N = mat2.shape
 
@@ -141,9 +139,7 @@ def addmm(bias, mat1, mat2, *, beta=1, alpha=1):
 
 def addmm_out(bias, mat1, mat2, *, beta=1, alpha=1, out=None):
     assert mat1.shape[1] == mat2.shape[0], "Incompatible dimensions"
-    assert broadcastable_to(
-        bias.shape, (mat1.shape[0], mat2.shape[1])
-    ), "Incompatible input shape"
+    assert broadcastable_to(bias.shape, (mat1.shape[0], mat2.shape[1])), "Incompatible input shape"
     M, K = mat1.shape
     _, N = mat2.shape
     if out is None:
@@ -208,18 +204,12 @@ def addmm_dtype_out(bias, mat1, mat2, out_dtype, *, beta=1, alpha=1, out):
             f"mat1 and mat2 must have the same dtype, but got {mat1.dtype} and {mat2.dtype}"
         )
     if out.dtype != out_dtype:
-        raise RuntimeError(
-            "out_dtype must be the same as the dtype of the provided out tensor"
-        )
+        raise RuntimeError("out_dtype must be the same as the dtype of the provided out tensor")
     if not (
         out_dtype == mat1.dtype
-        or (
-            out_dtype == torch.float32 and mat1.dtype in (torch.float16, torch.bfloat16)
-        )
+        or (out_dtype == torch.float32 and mat1.dtype in (torch.float16, torch.bfloat16))
     ):
-        raise RuntimeError(
-            "out_dtype must be the same as input dtype or fp32 for fp16/bf16 inputs"
-        )
+        raise RuntimeError("out_dtype must be the same as input dtype or fp32 for fp16/bf16 inputs")
     if bias.dtype != out_dtype and bias.dtype != mat1.dtype:
         raise RuntimeError("self dtype must match either out_dtype or mat1 dtype")
 
@@ -229,10 +219,14 @@ def addmm_dtype_out(bias, mat1, mat2, out_dtype, *, beta=1, alpha=1, out):
 
 # Personal FengWu cross-platform fast path; original implementation remains fallback.
 _fengwu_original_addmm = addmm
+
+
 def addmm(bias, mat1, mat2, *, beta=1, alpha=1):
     from flag_gems.fengwu_dispatch import enabled, use_addmm
-    if use_addmm(bias, mat1, mat2, alpha, beta) and enabled('addmm', mat1, mat2, bias):
+
+    if use_addmm(bias, mat1, mat2, alpha, beta) and enabled("addmm", mat1, mat2, bias):
         from flag_gems.fengwu_operators import _launch_addmm
+
         out = torch.empty((mat1.shape[0], mat2.shape[1]), dtype=mat1.dtype, device=mat1.device)
         return _launch_addmm(bias, mat1, mat2, out, alpha, beta)
     return _fengwu_original_addmm(bias, mat1, mat2, beta=beta, alpha=alpha)

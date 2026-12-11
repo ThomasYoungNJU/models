@@ -12,9 +12,7 @@ from flag_gems.utils import triton_lang_extension as tle
 
 from .utils import create_tma_device_descriptor, should_enable_sqmma
 
-logger = logging.getLogger(
-    f'flag_gems.runtime.backend._mthreads.ops.{__name__.split(".")[-1]}'
-)
+logger = logging.getLogger(f"flag_gems.runtime.backend._mthreads.ops.{__name__.split('.')[-1]}")
 
 
 @libentry()
@@ -55,7 +53,7 @@ def addmm_kernel(
     b_ptrs = b_ptr + (offs_k[:, None] * stride_bk + offs_bn[None, :] * stride_bn)
 
     accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
-    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):
+    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):  # noqa: B007 - Triton reduction index
         a = tl.load(
             a_ptrs,
             mask=(offs_am[:, None] < M) & (offs_k[None, :] < K - k * BLOCK_SIZE_K),
@@ -85,9 +83,7 @@ def addmm_kernel(
 def addmm_fma(bias, mat1, mat2, *, beta=1, alpha=1):
     logger.debug("GEMS_MTHREADS ADDMM(FMA)")
     assert mat1.shape[1] == mat2.shape[0], "Incompatible dimensions"
-    assert broadcastable_to(
-        bias.shape, (mat1.shape[0], mat2.shape[1])
-    ), "Incompatible input shape"
+    assert broadcastable_to(bias.shape, (mat1.shape[0], mat2.shape[1])), "Incompatible input shape"
     M, K = mat1.shape
     _, N = mat2.shape
 
@@ -152,7 +148,7 @@ def addmm_sqmma_kernel(
     input_type = ab_type
     output_type = c_type
     accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
-    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):
+    for k in range(0, tl.cdiv(K, BLOCK_SIZE_K)):  # noqa: B007 - Triton reduction index
         a = tl._experimental_descriptor_load(
             a_desc_ptr,
             [offs_am, offs_k],
@@ -172,9 +168,7 @@ def addmm_sqmma_kernel(
     bias = tl._experimental_descriptor_load(
         bias_desc_ptr, [offs_am, offs_bn], [BLOCK_SIZE_M, BLOCK_SIZE_N], input_type
     )
-    result = (alpha * accumulator.to(output_type) + beta * bias.to(output_type)).to(
-        output_type
-    )
+    result = (alpha * accumulator.to(output_type) + beta * bias.to(output_type)).to(output_type)
     tl._experimental_descriptor_store(c_desc_ptr, result, [offs_am, offs_bn])
 
 
@@ -205,9 +199,7 @@ def addmm_sqmma(
 ):
     logger.debug("GEMS_MTHREADS ADDMM(SQMMA)")
     device = "musa"
-    assert broadcastable_to(
-        Bias.shape, (A.shape[0], B.shape[1])
-    ), "Incompatible input shape"
+    assert broadcastable_to(Bias.shape, (A.shape[0], B.shape[1])), "Incompatible input shape"
     # handle non-contiguous inputs if necessary
     is_transpose_a = False
     is_transpose_b = False
@@ -294,19 +286,27 @@ def addmm(bias, mat1, mat2, *, beta=1, alpha=1):
 
 # Personal FengWu cross-platform fast path; original implementation remains fallback.
 _fengwu_original_addmm = addmm
+
+
 def addmm(bias, mat1, mat2, *, beta=1, alpha=1):
     from flag_gems.fengwu_dispatch import enabled, use_addmm
-    if use_addmm(bias, mat1, mat2, alpha, beta) and enabled('addmm', mat1, mat2, bias):
+
+    if use_addmm(bias, mat1, mat2, alpha, beta) and enabled("addmm", mat1, mat2, bias):
         from flag_gems.fengwu_operators import _launch_addmm
+
         out = torch.empty((mat1.shape[0], mat2.shape[1]), dtype=mat1.dtype, device=mat1.device)
         return _launch_addmm(bias, mat1, mat2, out, alpha, beta)
     return _fengwu_original_addmm(bias, mat1, mat2, beta=beta, alpha=alpha)
 
+
 # Personal supplementary hotspot hook; unmatched inputs preserve prior FG.
 from flag_gems.fengwu_dispatch import kg_extra_eligible
 from flag_gems.fengwu_operators import kg_extra_addmm_forward
-_kgx_prior_addmm=addmm
 
-def addmm(bias,mat1,mat2,*,beta=1,alpha=1):
-    if kg_extra_eligible('addmm',bias,mat1,mat2,alpha=alpha,beta=beta):return kg_extra_addmm_forward(bias,mat1,mat2,beta=beta,alpha=alpha)
-    return _kgx_prior_addmm(bias,mat1,mat2,beta=beta,alpha=alpha)
+_kgx_prior_addmm = addmm
+
+
+def addmm(bias, mat1, mat2, *, beta=1, alpha=1):
+    if kg_extra_eligible("addmm", bias, mat1, mat2, alpha=alpha, beta=beta):
+        return kg_extra_addmm_forward(bias, mat1, mat2, beta=beta, alpha=alpha)
+    return _kgx_prior_addmm(bias, mat1, mat2, beta=beta, alpha=alpha)

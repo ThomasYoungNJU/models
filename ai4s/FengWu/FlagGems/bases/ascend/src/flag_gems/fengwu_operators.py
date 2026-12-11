@@ -3222,4 +3222,3 @@ def kg_mean_forward(x):
     out=torch.empty((m,h,w),device=x.device,dtype=x.dtype)
     kg_mean_mean_dim_non_inner_contiguous_kernel[lambda meta:(m,triton.cdiv(k,meta['BLOCK_K']))](x,out,k,N=n)
     return out
-

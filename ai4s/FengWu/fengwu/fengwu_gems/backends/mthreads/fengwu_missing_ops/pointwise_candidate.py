@@ -64,9 +64,7 @@ def _flat_fp32_ok(*tensors):
 # ---------------------------------------------------------------------------
 
 
-@pointwise_dynamic(
-    is_tensor=[True, True, True, False], promotion_methods=[(0, 1, 2, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, True, True, False], promotion_methods=[(0, 1, 2, "DEFAULT")])
 @triton.jit
 def addcdiv_kernel(x, t1, t2, value):
     return x + value * (t1 / t2)
@@ -184,9 +182,7 @@ def softplus_forward(x, beta, threshold):
     return out
 
 
-@pointwise_dynamic(
-    is_tensor=[True, True, False, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, True, False, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def softplus_backward_kernel(grad_output, x, beta, threshold):
     x_fp = x.to(tl.float32)
@@ -201,18 +197,10 @@ def softplus_backward_kernel(grad_output, x, beta, threshold):
 # autotune space is safe for the dense fp32 fast path.
 @triton.autotune(
     configs=[
-        triton.Config(
-            {"BLOCK_SIZE": 1024, "UNROLL": 1}, num_warps=4, num_stages=2
-        ),
-        triton.Config(
-            {"BLOCK_SIZE": 1024, "UNROLL": 4}, num_warps=4, num_stages=3
-        ),
-        triton.Config(
-            {"BLOCK_SIZE": 2048, "UNROLL": 2}, num_warps=8, num_stages=2
-        ),
-        triton.Config(
-            {"BLOCK_SIZE": 2048, "UNROLL": 4}, num_warps=8, num_stages=3
-        ),
+        triton.Config({"BLOCK_SIZE": 1024, "UNROLL": 1}, num_warps=4, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 1024, "UNROLL": 4}, num_warps=4, num_stages=3),
+        triton.Config({"BLOCK_SIZE": 2048, "UNROLL": 2}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 2048, "UNROLL": 4}, num_warps=8, num_stages=3),
     ],
     key=["n_elements"],
 )

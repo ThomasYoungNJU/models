@@ -15,4 +15,3 @@ The baseline configuration is `config/fengwu_single_sample.yaml`. Dataset
 preparation is documented in
 [docs/data-and-checkpoints.md](../docs/data-and-checkpoints.md), and accelerator
 details are documented in [docs/platforms.md](../docs/platforms.md).
-

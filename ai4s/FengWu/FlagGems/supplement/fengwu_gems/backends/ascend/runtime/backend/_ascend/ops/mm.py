@@ -11,7 +11,7 @@ from flag_gems.runtime import torch_device_fn
 from flag_gems.runtime.backend._ascend import heuristics_config_utils as _hcu
 from flag_gems.utils import libentry, libtuner
 
-logger = logging.getLogger(f'flag_gems.runtime._ascend.ops.{__name__.split(".")[-1]}')
+logger = logging.getLogger(f"flag_gems.runtime._ascend.ops.{__name__.split('.')[-1]}")
 
 
 @libentry()
@@ -110,7 +110,7 @@ def get_higher_dtype(a, b):
 def mm(a, b):
     # Personal validated KernelGen whitelist; generic fallback unchanged.
     if kg_eligible("mm", a, b):
-        return kg_mm_forward(a,b)
+        return kg_mm_forward(a, b)
     logger.debug("GEMS_ASCEND MM")
     device = a.device
     # handle non-contiguous inputs if necessary

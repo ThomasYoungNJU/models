@@ -15,7 +15,7 @@ from flag_gems.utils import triton_lang_extension as ext
 from flag_gems.fengwu_dispatch import mean_dim_plan
 from flag_gems.fengwu_operators import mean_dim_forward, mean_dim_non_inner_contiguous_kernel
 
-logger = logging.getLogger(f'flag_gems.runtime._ascend.ops.{__name__.split(".")[-1]}')
+logger = logging.getLogger(f"flag_gems.runtime._ascend.ops.{__name__.split('.')[-1]}")
 
 
 @libentry()

@@ -46,6 +46,12 @@ The checked-in `config/fengwu_single_sample.yaml` expects:
 FengWu_train/fengwu_era5/
 ```
 
+Keep `era5.data_dir` at `./fengwu_era5` in the platform templates. Mount the
+data there or link that directory to the absolute ERA5 root as shown in the
+[run guide](../../docs/fengwu-ai4s-usage-20261210.md). The platform checks
+include the dataset configuration. The training statistics are supplied in
+`FengWu_train/datasets/mean_std.json` and `mean_std_single.json`.
+
 It uses the following variables:
 
 - surface: `u10`, `v10`, `t2m`, `msl`;

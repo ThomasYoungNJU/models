@@ -1,4 +1,5 @@
 """Compatibility shim; active personal implementation is centralized."""
+
 from flag_gems.fengwu_dispatch import (
     TOP1_X_LAYOUT_STRIDES as TOP1_X_LAYOUT_STRIDES,
     TOP1_X_SHAPE as TOP1_X_SHAPE,

@@ -1,4 +1,4 @@
-from flag_gems.fengwu_dispatch import kg_eligible,kg_variant
+from flag_gems.fengwu_dispatch import kg_eligible, kg_variant
 from flag_gems.fengwu_operators import kg_sub_forward
 import logging
 
@@ -17,17 +17,13 @@ def sub_func(x, y, alpha):
     return x - y * alpha
 
 
-@pointwise_dynamic(
-    is_tensor=[True, False, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, False, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def sub_func_tensor_scalar(x, y, alpha):
     return x - y * alpha
 
 
-@pointwise_dynamic(
-    is_tensor=[False, True, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[False, True, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def sub_func_scalar_tensor(x, y, alpha):
     return x - y * alpha
@@ -45,15 +41,11 @@ sub_func_scalar_tensor.register_complex(
 
 def sub(A, B, *, alpha=1):
     # Only locally measured exact contracts; original implementation below.
-    if kg_eligible('sub', A, B, alpha=alpha):
-        return kg_sub_forward(A,B,alpha)
+    if kg_eligible("sub", A, B, alpha=alpha):
+        return kg_sub_forward(A, B, alpha)
     logger.debug("GEMS SUB")
-    A_is_complex = (isinstance(A, torch.Tensor) and A.is_complex()) or isinstance(
-        A, complex
-    )
-    B_is_complex = (isinstance(B, torch.Tensor) and B.is_complex()) or isinstance(
-        B, complex
-    )
+    A_is_complex = (isinstance(A, torch.Tensor) and A.is_complex()) or isinstance(A, complex)
+    B_is_complex = (isinstance(B, torch.Tensor) and B.is_complex()) or isinstance(B, complex)
     if A_is_complex or B_is_complex:
         if A_is_complex and B_is_complex:
             Ar = torch.view_as_real(A)

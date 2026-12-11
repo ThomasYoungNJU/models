@@ -1,33 +1,31 @@
 """Qualified HCU training exact-index windows and inverse first-order VJPs."""
-import hashlib
-
-import inspect
-
-import pathlib
-
-import pickle
-
-import random
-
-import textwrap
-
-import types
 
 import torch
-
+import triton
+import triton.language as tl
 from torch.autograd.function import once_differentiable
 
-import triton
+CHECKPOINT_SHA = "6af600d8d82af89dc2ebcd667d4f83e85ae9312c1b367fbdb69cba8e4c669967"
 
-import triton.language as tl
-
-CHECKPOINT_SHA = "fedde22c5fba7f461314920a7a880b5bd33767d240e61fe35a7daca3fbc6f309"
 
 @triton.jit
-def _pack(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
-          WH: tl.constexpr, WW: tl.constexpr, DH: tl.constexpr, DW: tl.constexpr,
-          SH: tl.constexpr, SW: tl.constexpr,
-          S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr, TILE: tl.constexpr):
+def _pack(
+    X,
+    Y,
+    H: tl.constexpr,
+    W: tl.constexpr,
+    C: tl.constexpr,
+    WH: tl.constexpr,
+    WW: tl.constexpr,
+    DH: tl.constexpr,
+    DW: tl.constexpr,
+    SH: tl.constexpr,
+    SW: tl.constexpr,
+    S0: tl.constexpr,
+    S1: tl.constexpr,
+    S2: tl.constexpr,
+    TILE: tl.constexpr,
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < H * W * C
     channel = i % C
@@ -41,11 +39,25 @@ def _pack(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
     value = tl.load(X + h * S0 + w * S1 + channel * S2, ok, other=0)
     tl.store(Y + i, value, ok)
 
+
 @triton.jit
-def _pack_vjp(G, DX, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
-              WH: tl.constexpr, WW: tl.constexpr, DH: tl.constexpr, DW: tl.constexpr,
-              SH: tl.constexpr, SW: tl.constexpr,
-              S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr, TILE: tl.constexpr):
+def _pack_vjp(
+    G,
+    DX,
+    H: tl.constexpr,
+    W: tl.constexpr,
+    C: tl.constexpr,
+    WH: tl.constexpr,
+    WW: tl.constexpr,
+    DH: tl.constexpr,
+    DW: tl.constexpr,
+    SH: tl.constexpr,
+    SW: tl.constexpr,
+    S0: tl.constexpr,
+    S1: tl.constexpr,
+    S2: tl.constexpr,
+    TILE: tl.constexpr,
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < H * W * C
     channel = i % C
@@ -60,12 +72,27 @@ def _pack_vjp(G, DX, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
     value = tl.load(G + window * S0 + token * S1 + channel * S2, ok, other=0)
     tl.store(DX + i, value, ok)
 
+
 @triton.jit
-def _unpack(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
-            WH: tl.constexpr, WW: tl.constexpr, DH: tl.constexpr, DW: tl.constexpr,
-            SH: tl.constexpr, SW: tl.constexpr, NH: tl.constexpr,
-            S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr,
-            S3: tl.constexpr, TILE: tl.constexpr):
+def _unpack(
+    X,
+    Y,
+    H: tl.constexpr,
+    W: tl.constexpr,
+    C: tl.constexpr,
+    WH: tl.constexpr,
+    WW: tl.constexpr,
+    DH: tl.constexpr,
+    DW: tl.constexpr,
+    SH: tl.constexpr,
+    SW: tl.constexpr,
+    NH: tl.constexpr,
+    S0: tl.constexpr,
+    S1: tl.constexpr,
+    S2: tl.constexpr,
+    S3: tl.constexpr,
+    TILE: tl.constexpr,
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < H * W * C
     channel = i % C
@@ -81,12 +108,26 @@ def _unpack(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
     source = window * S0 + (channel // width) * S1 + token * S2 + (channel % width) * S3
     tl.store(Y + i, tl.load(X + source, ok, other=0), ok)
 
+
 @triton.jit
-def _unpack_vjp(G, DX, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
-                WH: tl.constexpr, WW: tl.constexpr, DH: tl.constexpr, DW: tl.constexpr,
-                SH: tl.constexpr, SW: tl.constexpr, NH: tl.constexpr,
-                S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr,
-                TILE: tl.constexpr):
+def _unpack_vjp(
+    G,
+    DX,
+    H: tl.constexpr,
+    W: tl.constexpr,
+    C: tl.constexpr,
+    WH: tl.constexpr,
+    WW: tl.constexpr,
+    DH: tl.constexpr,
+    DW: tl.constexpr,
+    SH: tl.constexpr,
+    SW: tl.constexpr,
+    NH: tl.constexpr,
+    S0: tl.constexpr,
+    S1: tl.constexpr,
+    S2: tl.constexpr,
+    TILE: tl.constexpr,
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < H * W * C
     width: tl.constexpr = C // NH
@@ -102,12 +143,14 @@ def _unpack_vjp(G, DX, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr,
     value = tl.load(G + h * S0 + w * S1 + channel * S2, ok, other=0)
     tl.store(DX + i, value, ok)
 
+
 def geometry(module, height, width):
     assert len(module.window_size) == len(module.dilated_size) == 2
     wh, ww = tuple(module.window_size)
     dh, dw = tuple(module.dilated_size)
-    assert len(module.shift_size) == 2 or (len(module.shift_size) == 3 and not any(module.shift_size)), \
-        "Only the original two-dimensional shift or all-zero default is audited"
+    assert len(module.shift_size) == 2 or (
+        len(module.shift_size) == 3 and not any(module.shift_size)
+    ), "Only the original two-dimensional shift or all-zero default is audited"
     sh, sw = tuple(module.shift_size[-2:])
     assert all(type(value) is int and value > 0 for value in (height, width, wh, ww, dh, dw))
     assert height % (wh * dh) == width % (ww * dw) == 0
@@ -115,9 +158,11 @@ def geometry(module, height, width):
     assert (sh == 0) == (sw == 0), "Audited forward/reverse shift predicates differ otherwise"
     return height, width, wh, ww, dh, dw, sh, sw
 
+
 def _tensor(tensor, rank):
     assert tensor.ndim == rank and tensor.dtype == torch.float32 and tensor.device.type == "cuda"
     assert all(stride >= 0 for stride in tensor.stride())
+
 
 class PackWindows(torch.autograd.Function):
     @staticmethod
@@ -129,7 +174,8 @@ class PackWindows(torch.autograd.Function):
         c = x.shape[-1]
         out = torch.empty((h * w // (wh * ww), wh * ww, c), device=x.device, dtype=x.dtype)
         _pack[(triton.cdiv(x.numel(), 1024),)](
-            x, out, h, w, c, wh, ww, dh, dw, sh, sw, *x.stride()[1:], 1024, num_warps=4)
+            x, out, h, w, c, wh, ww, dh, dw, sh, sw, *x.stride()[1:], 1024, num_warps=4
+        )
         ctx.spec, ctx.channels, ctx.device = spec, c, x.device
         ctx.set_materialize_grads(False)
         return out
@@ -146,8 +192,10 @@ class PackWindows(torch.autograd.Function):
         assert grad.device == ctx.device
         out = torch.empty((1, h, w, c), device=grad.device, dtype=grad.dtype)
         _pack_vjp[(triton.cdiv(out.numel(), 1024),)](
-            grad, out, h, w, c, wh, ww, dh, dw, sh, sw, *grad.stride(), 1024, num_warps=4)
+            grad, out, h, w, c, wh, ww, dh, dw, sh, sw, *grad.stride(), 1024, num_warps=4
+        )
         return out, None
+
 
 class UnpackWindows(torch.autograd.Function):
     @staticmethod
@@ -159,8 +207,22 @@ class UnpackWindows(torch.autograd.Function):
         c = heads * width
         out = torch.empty((1, h, w, c), device=product.device, dtype=product.dtype)
         _unpack[(triton.cdiv(out.numel(), 1024),)](
-            product, out, h, w, c, wh, ww, dh, dw, sh, sw, heads,
-            *product.stride(), 1024, num_warps=4)
+            product,
+            out,
+            h,
+            w,
+            c,
+            wh,
+            ww,
+            dh,
+            dw,
+            sh,
+            sw,
+            heads,
+            *product.stride(),
+            1024,
+            num_warps=4,
+        )
         ctx.spec, ctx.heads, ctx.device, ctx.channels = spec, heads, product.device, c
         ctx.set_materialize_grads(False)
         return out
@@ -174,24 +236,18 @@ class UnpackWindows(torch.autograd.Function):
         h, w, wh, ww, dh, dw, sh, sw = ctx.spec
         heads, c = ctx.heads, ctx.channels
         assert tuple(grad.shape) == (1, h, w, c) and grad.device == ctx.device
-        out = torch.empty((h * w // (wh * ww), heads, wh * ww, c // heads),
-                          device=grad.device, dtype=grad.dtype)
+        out = torch.empty(
+            (h * w // (wh * ww), heads, wh * ww, c // heads), device=grad.device, dtype=grad.dtype
+        )
         _unpack_vjp[(triton.cdiv(out.numel(), 1024),)](
-            grad, out, h, w, c, wh, ww, dh, dw, sh, sw, heads,
-            *grad.stride()[1:], 1024, num_warps=4)
+            grad, out, h, w, c, wh, ww, dh, dw, sh, sw, heads, *grad.stride()[1:], 1024, num_warps=4
+        )
         return out, None
+
 
 def pack(x, module):
     return PackWindows.apply(x, geometry(module, *x.shape[1:3]))
 
+
 def unpack(product, x, module):
     return UnpackWindows.apply(product, geometry(module, *x.shape[1:3]))
-
-
-
-
-
-
-
-
-

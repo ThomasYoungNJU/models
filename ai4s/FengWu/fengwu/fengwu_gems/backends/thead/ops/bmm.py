@@ -75,9 +75,7 @@ def bmm_kernel(
 
         group_id = pid // num_CTA_per_group
         inner_group_id = pid % num_CTA_per_group
-        GROUP_SIZE = tl.where(
-            (group_id * GROUP_M + GROUP_M) > gridx, gridx % GROUP_M, GROUP_M
-        )
+        GROUP_SIZE = tl.where((group_id * GROUP_M + GROUP_M) > gridx, gridx % GROUP_M, GROUP_M)
         pid_m = group_id * GROUP_M + inner_group_id % GROUP_SIZE
         pid_n = inner_group_id // GROUP_SIZE
 
@@ -208,11 +206,15 @@ def bmm_out(A, B, out):
         )
     return out
 
+
 # Personal supplementary hotspot hook; unmatched inputs preserve prior FG.
 from flag_gems.fengwu_dispatch import kg_extra_eligible
 from flag_gems.fengwu_operators import kg_extra_bmm_forward
-_kgx_prior_bmm=bmm
 
-def bmm(A,B):
-    if kg_extra_eligible('bmm',A,B):return kg_extra_bmm_forward(A,B)
-    return _kgx_prior_bmm(A,B)
+_kgx_prior_bmm = bmm
+
+
+def bmm(A, B):
+    if kg_extra_eligible("bmm", A, B):
+        return kg_extra_bmm_forward(A, B)
+    return _kgx_prior_bmm(A, B)

@@ -96,9 +96,7 @@ def layer_norm_persistent_kernel_multiline(
     n_mask = n_offsets < N
     mask = m_mask[:, None] & n_mask
 
-    x = tl.load(in_ptr + m_offsets[:, None] * N + n_offsets, mask, other=0.0).to(
-        tl.float32
-    )
+    x = tl.load(in_ptr + m_offsets[:, None] * N + n_offsets, mask, other=0.0).to(tl.float32)
     m = tl.sum(x, axis=1) / N
     d = x - m[:, None]  # deviation
     s = tl.where(mask, d * d, 0)
@@ -143,9 +141,7 @@ def layer_norm_fengwu_hcu_n192_kernel(
     row_mask = rows < M
     col_mask = cols < 192
     mask = row_mask[:, None] & col_mask[None, :]
-    x = tl.load(
-        in_ptr + rows[:, None] * 192 + cols[None, :], mask=mask, other=0.0
-    ).to(tl.float32)
+    x = tl.load(in_ptr + rows[:, None] * 192 + cols[None, :], mask=mask, other=0.0).to(tl.float32)
     mean = tl.sum(x, axis=1) / 192
     centered = tl.where(mask, x - mean[:, None], 0.0)
     var = tl.sum(centered * centered, axis=1) / 192
@@ -240,9 +236,7 @@ def layer_norm_loop_kernel(
 
     for start_n in range(TILE_N, N, TILE_N):
         n_offsets = (prev_multiple - start_n) + tl.arange(0, TILE_N)
-        x = tl.load(in_ptr + pid * N + n_offsets, eviction_policy="evict_first").to(
-            tl.float32
-        )
+        x = tl.load(in_ptr + pid * N + n_offsets, eviction_policy="evict_first").to(tl.float32)
         if weight_ptr is None:
             w = 1
         else:
@@ -480,9 +474,7 @@ def layer_norm_backward(
         in_grad = torch.empty_like(input)
         grid = lambda meta: (triton.cdiv(M, meta["BLOCK_ROW_SIZE"]), 1, 1)
         with torch_device_fn.device(input.device):
-            layer_norm_backward_kernel[grid](
-                grad_out, input, weight, mean, rstd, in_grad, M, N
-            )
+            layer_norm_backward_kernel[grid](grad_out, input, weight, mean, rstd, in_grad, M, N)
     else:
         in_grad = None
 
@@ -493,19 +485,27 @@ def layer_norm_backward(
     weight_grad = torch.empty_like(weight) if output_mask[1] else None
     bias_grad = torch.empty_like(bias) if output_mask[2] else None
     with torch_device_fn.device(input.device):
-        weight_bias_backward_kernel[grid](
-            grad_out, input, mean, rstd, weight_grad, bias_grad, M, N
-        )
+        weight_bias_backward_kernel[grid](grad_out, input, mean, rstd, weight_grad, bias_grad, M, N)
     return in_grad, weight_grad, bias_grad
 
 
 # Personal FengWu cross-platform fast path; original implementation remains fallback.
 _fengwu_original_layer_norm = layer_norm
+
+
 def layer_norm(input, normalized_shape, weight=None, bias=None, eps=1e-5):
     from flag_gems.fengwu_dispatch import enabled, layer_norm_plan
+
     plan = layer_norm_plan(input, normalized_shape, weight, bias)
-    if plan is not None and input.is_contiguous() and weight.is_contiguous() and bias.is_contiguous() and enabled('layer_norm', input):
+    if (
+        plan is not None
+        and input.is_contiguous()
+        and weight.is_contiguous()
+        and bias.is_contiguous()
+        and enabled("layer_norm", input)
+    ):
         from flag_gems.fengwu_operators import layer_norm_forward
+
         M, N = input.numel() // input.shape[-1], input.shape[-1]
         y = torch.empty_like(input)
         mean = torch.empty(M, dtype=input.dtype, device=input.device)

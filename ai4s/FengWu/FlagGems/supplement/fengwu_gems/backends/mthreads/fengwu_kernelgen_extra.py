@@ -10,15 +10,56 @@ Requirements honoured:
   * no torch/native matmul fallback, no CPU compute, no monkey patching
   * only three tuning configs
 """
+
 import torch
 import triton
 import triton.language as tl
-_kgx_addmm_MAX_BLOCK_K = 64
-_kgx_addmm_INT32_MAX = 2 ** 31 - 1
 
-@triton.autotune(configs=[triton.Config({'BLOCK_M': 64, 'BLOCK_N': 64, 'BLOCK_K': 32, 'GROUP_M': 8}, num_warps=4, num_stages=2), triton.Config({'BLOCK_M': 128, 'BLOCK_N': 32, 'BLOCK_K': 32, 'GROUP_M': 8}, num_warps=4, num_stages=2), triton.Config({'BLOCK_M': 32, 'BLOCK_N': 64, 'BLOCK_K': 32, 'GROUP_M': 8}, num_warps=4, num_stages=2)], key=['M', 'N', 'K'])
+_kgx_addmm_MAX_BLOCK_K = 64
+_kgx_addmm_INT32_MAX = 2**31 - 1
+
+
+@triton.autotune(
+    configs=[
+        triton.Config(
+            {"BLOCK_M": 64, "BLOCK_N": 64, "BLOCK_K": 32, "GROUP_M": 8}, num_warps=4, num_stages=2
+        ),
+        triton.Config(
+            {"BLOCK_M": 128, "BLOCK_N": 32, "BLOCK_K": 32, "GROUP_M": 8}, num_warps=4, num_stages=2
+        ),
+        triton.Config(
+            {"BLOCK_M": 32, "BLOCK_N": 64, "BLOCK_K": 32, "GROUP_M": 8}, num_warps=4, num_stages=2
+        ),
+    ],
+    key=["M", "N", "K"],
+)
 @triton.jit
-def _kgx_addmm_addmm_kernel(a_ptr, b_ptr, bias_ptr, c_ptr, alpha, beta, M, N, K, stride_am, stride_ak, stride_bk, stride_bn, stride_im, stride_in, stride_cm, stride_cn, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr, GROUP_M: tl.constexpr, EVEN_K: tl.constexpr, BIAS_MODE: tl.constexpr, USE_INT64: tl.constexpr):
+def _kgx_addmm_addmm_kernel(
+    a_ptr,
+    b_ptr,
+    bias_ptr,
+    c_ptr,
+    alpha,
+    beta,
+    M,
+    N,
+    K,
+    stride_am,
+    stride_ak,
+    stride_bk,
+    stride_bn,
+    stride_im,
+    stride_in,
+    stride_cm,
+    stride_cn,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+    BLOCK_K: tl.constexpr,
+    GROUP_M: tl.constexpr,
+    EVEN_K: tl.constexpr,
+    BIAS_MODE: tl.constexpr,
+    USE_INT64: tl.constexpr,
+):
     pid = tl.program_id(0)
     num_pid_m = tl.cdiv(M, BLOCK_M)
     num_pid_n = tl.cdiv(N, BLOCK_N)
@@ -42,12 +83,19 @@ def _kgx_addmm_addmm_kernel(a_ptr, b_ptr, bias_ptr, c_ptr, alpha, beta, M, N, K,
     acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
     for k in range(0, tl.cdiv(K, BLOCK_K)):
         if EVEN_K:
-            a = tl.load(a_ptrs, mask=a_mask, other=0.0, eviction_policy='evict_first')
-            b = tl.load(b_ptrs, mask=b_mask, other=0.0, eviction_policy='evict_last')
+            a = tl.load(a_ptrs, mask=a_mask, other=0.0, eviction_policy="evict_first")
+            b = tl.load(b_ptrs, mask=b_mask, other=0.0, eviction_policy="evict_last")
         else:
             k_rem = K - k * BLOCK_K
-            a = tl.load(a_ptrs, mask=a_mask & (rk < k_rem)[None, :], other=0.0, eviction_policy='evict_first')
-            b = tl.load(b_ptrs, mask=(rk < k_rem)[:, None] & b_mask, other=0.0, eviction_policy='evict_last')
+            a = tl.load(
+                a_ptrs,
+                mask=a_mask & (rk < k_rem)[None, :],
+                other=0.0,
+                eviction_policy="evict_first",
+            )
+            b = tl.load(
+                b_ptrs, mask=(rk < k_rem)[:, None] & b_mask, other=0.0, eviction_policy="evict_last"
+            )
         acc = tl.dot(a, b, acc=acc, allow_tf32=False, out_dtype=tl.float32)
         a_ptrs += BLOCK_K * stride_ak
         b_ptrs += BLOCK_K * stride_bk
@@ -68,6 +116,7 @@ def _kgx_addmm_addmm_kernel(a_ptr, b_ptr, bias_ptr, c_ptr, alpha, beta, M, N, K,
         acc = acc * alpha + bias_val * beta
     tl.store(c_ptrs, acc.to(c_ptr.dtype.element_ty), mask=c_mask)
 
+
 def _kgx_addmm_bias_mode(bias_expanded):
     """Classify the (already broadcast) bias by its effective strides."""
     s_m = bias_expanded.stride(0)
@@ -80,25 +129,31 @@ def _kgx_addmm_bias_mode(bias_expanded):
         return (2, s_m, s_n)
     return (3, s_m, s_n)
 
-def _kgx_addmm_needs_int64(mat1, mat2, bias_expanded, out):
 
+def _kgx_addmm_needs_int64(mat1, mat2, bias_expanded, out):
     def bound(t):
         s0, s1 = (t.stride(0), t.stride(1))
         return (t.shape[0] - 1) * abs(s0) + (t.shape[1] - 1) * abs(s1)
+
     return max(bound(mat1), bound(mat2), bound(bias_expanded), bound(out)) >= _kgx_addmm_INT32_MAX
+
 
 def _kgx_addmmrun(bias, mat1, mat2, *, beta=1, alpha=1):
     """Standalone entry: out = beta * bias + alpha * (mat1 @ mat2)."""
     if mat1.dim() != 2 or mat2.dim() != 2:
-        raise RuntimeError('addmm expects 2-D mat1 and mat2')
+        raise RuntimeError("addmm expects 2-D mat1 and mat2")
     M, K = mat1.shape
     K2, N = mat2.shape
     if K != K2:
-        raise RuntimeError(f'Incompatible dimensions: mat1 is {tuple(mat1.shape)}, mat2 is {tuple(mat2.shape)}')
+        raise RuntimeError(
+            f"Incompatible dimensions: mat1 is {tuple(mat1.shape)}, mat2 is {tuple(mat2.shape)}"
+        )
     if mat1.dtype != mat2.dtype:
-        raise RuntimeError(f'mat1 and mat2 must have the same dtype, but got {mat1.dtype} and {mat2.dtype}')
+        raise RuntimeError(
+            f"mat1 and mat2 must have the same dtype, but got {mat1.dtype} and {mat2.dtype}"
+        )
     if mat1.dtype not in (torch.float32, torch.float16, torch.bfloat16):
-        raise NotImplementedError(f'addmm Triton kernel supports fp32/fp16/bf16, got {mat1.dtype}')
+        raise NotImplementedError(f"addmm Triton kernel supports fp32/fp16/bf16, got {mat1.dtype}")
     out = torch.empty((M, N), device=mat1.device, dtype=mat1.dtype)
     if M == 0 or N == 0:
         return out
@@ -107,14 +162,30 @@ def _kgx_addmmrun(bias, mat1, mat2, *, beta=1, alpha=1):
     use_int64 = _kgx_addmm_needs_int64(mat1, mat2, bias_e, out)
     alpha_f = float(alpha)
     beta_f = float(beta)
-    grid = lambda META: (triton.cdiv(M, META['BLOCK_M']) * triton.cdiv(N, META['BLOCK_N']),)
-    kwargs = dict(stride_am=mat1.stride(0), stride_ak=mat1.stride(1), stride_bk=mat2.stride(0), stride_bn=mat2.stride(1), stride_im=stride_im, stride_in=stride_in, stride_cm=out.stride(0), stride_cn=out.stride(1), EVEN_K=K % _kgx_addmm_MAX_BLOCK_K == 0, BIAS_MODE=mode, USE_INT64=use_int64)
+    grid = lambda META: (triton.cdiv(M, META["BLOCK_M"]) * triton.cdiv(N, META["BLOCK_N"]),)
+    kwargs = {
+        "stride_am": mat1.stride(0),
+        "stride_ak": mat1.stride(1),
+        "stride_bk": mat2.stride(0),
+        "stride_bn": mat2.stride(1),
+        "stride_im": stride_im,
+        "stride_in": stride_in,
+        "stride_cm": out.stride(0),
+        "stride_cn": out.stride(1),
+        "EVEN_K": K % _kgx_addmm_MAX_BLOCK_K == 0,
+        "BIAS_MODE": mode,
+        "USE_INT64": use_int64,
+    }
     if mat1.is_cuda:
         with torch.cuda.device(mat1.device):
-            _kgx_addmm_addmm_kernel[grid](mat1, mat2, bias_e, out, alpha_f, beta_f, M, N, K, **kwargs)
+            _kgx_addmm_addmm_kernel[grid](
+                mat1, mat2, bias_e, out, alpha_f, beta_f, M, N, K, **kwargs
+            )
     else:
         _kgx_addmm_addmm_kernel[grid](mat1, mat2, bias_e, out, alpha_f, beta_f, M, N, K, **kwargs)
     return out
+
+
 _kgx_addmmaddmm = _kgx_addmmrun
 
 """Local batch extension of the validated KernelGen addmm tile, not a fresh service result."""
@@ -122,9 +193,34 @@ import torch
 import triton
 import triton.language as tl
 
-@triton.autotune(configs=[triton.Config({'BM': 64, 'BN': 64, 'BK': 32, 'GROUP': 8}, num_warps=4, num_stages=2), triton.Config({'BM': 128, 'BN': 32, 'BK': 32, 'GROUP': 8}, num_warps=4, num_stages=2), triton.Config({'BM': 32, 'BN': 64, 'BK': 32, 'GROUP': 8}, num_warps=4, num_stages=2)], key=['M', 'N', 'K', 'sab', 'sam', 'sak', 'sbb', 'sbk', 'sbn'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BM": 64, "BN": 64, "BK": 32, "GROUP": 8}, num_warps=4, num_stages=2),
+        triton.Config({"BM": 128, "BN": 32, "BK": 32, "GROUP": 8}, num_warps=4, num_stages=2),
+        triton.Config({"BM": 32, "BN": 64, "BK": 32, "GROUP": 8}, num_warps=4, num_stages=2),
+    ],
+    key=["M", "N", "K", "sab", "sam", "sak", "sbb", "sbk", "sbn"],
+)
 @triton.jit
-def _kgx_bmmbatch_tile(A, B, C, M, N, K, sab, sam, sak, sbb, sbk, sbn, BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr, GROUP: tl.constexpr):
+def _kgx_bmmbatch_tile(
+    A,
+    B,
+    C,
+    M,
+    N,
+    K,
+    sab,
+    sam,
+    sak,
+    sbb,
+    sbk,
+    sbn,
+    BM: tl.constexpr,
+    BN: tl.constexpr,
+    BK: tl.constexpr,
+    GROUP: tl.constexpr,
+):
     pid = tl.program_id(0)
     batch = tl.program_id(1)
     nm = tl.cdiv(M, BM)
@@ -149,6 +245,7 @@ def _kgx_bmmbatch_tile(A, B, C, M, N, K, sab, sam, sak, sbb, sbk, sbn, BM: tl.co
     out = C + batch.to(tl.int64) * M * N + rows[:, None].to(tl.int64) * N + cols[None, :]
     tl.store(out, acc, mask=(rows[:, None] < M) & (cols[None, :] < N))
 
+
 def _kgx_bmmrun(A, B):
     assert A.ndim == B.ndim == 3 and A.shape[0] == B.shape[0] and (A.shape[2] == B.shape[1])
     assert A.dtype == B.dtype == torch.float32 and A.device == B.device
@@ -157,7 +254,7 @@ def _kgx_bmmrun(A, B):
     out = torch.empty((batch, M, N), dtype=A.dtype, device=A.device)
     if not batch or not M or (not N):
         return out
-    grid = lambda meta: (triton.cdiv(M, meta['BM']) * triton.cdiv(N, meta['BN']), batch)
+    grid = lambda meta: (triton.cdiv(M, meta["BM"]) * triton.cdiv(N, meta["BN"]), batch)
     with getattr(torch, A.device.type).device(A.device):
         _kgx_bmmbatch_tile[grid](A, B, out, M, N, K, *A.stride(), *B.stride())
     return out

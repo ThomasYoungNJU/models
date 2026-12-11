@@ -27,4 +27,3 @@ __pycache__/
 # Keep the small normalization metadata tracked.
 !FengWu_train/datasets/mean_std.json
 !FengWu_train/datasets/mean_std_single.json
-

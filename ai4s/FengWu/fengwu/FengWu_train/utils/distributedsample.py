@@ -1,20 +1,24 @@
 import math
-from typing import TypeVar, Optional, Iterator
+from collections.abc import Iterator
+from typing import TypeVar
 
 import torch
-from torch.utils.data.distributed import Sampler, Dataset
 import torch.distributed as dist
+from torch.utils.data.distributed import Dataset, Sampler
 
-
-T_co = TypeVar('T_co', covariant=True)
-
+T_co = TypeVar("T_co", covariant=True)
 
 
 class Distributed_replay_Sampler(Sampler[T_co]):
-
-    def __init__(self, dataset: Dataset, num_replicas: Optional[int] = None,
-                 rank: Optional[int] = None, shuffle: bool = True,
-                 seed: int = 0, drop_last: bool = False) -> None:
+    def __init__(
+        self,
+        dataset: Dataset,
+        num_replicas: int | None = None,
+        rank: int | None = None,
+        shuffle: bool = True,
+        seed: int = 0,
+        drop_last: bool = False,
+    ) -> None:
         if num_replicas is None:
             if not dist.is_available():
                 raise RuntimeError("Requires distributed package to be available")
@@ -25,8 +29,8 @@ class Distributed_replay_Sampler(Sampler[T_co]):
             rank = dist.get_rank()
         if rank >= num_replicas or rank < 0:
             raise ValueError(
-                "Invalid rank {}, rank should be in the interval"
-                " [0, {}]".format(rank, num_replicas - 1))
+                f"Invalid rank {rank}, rank should be in the interval [0, {num_replicas - 1}]"
+            )
         self.dataset = dataset
         self.num_replicas = num_replicas
         self.rank = rank
@@ -37,7 +41,7 @@ class Distributed_replay_Sampler(Sampler[T_co]):
         else:
             self.replay_buff_rate = 0
 
-        if self.drop_last and len(self.dataset) % self.num_replicas != 0:  
+        if self.drop_last and len(self.dataset) % self.num_replicas != 0:
             self.num_samples = math.ceil(
                 (len(self.dataset) - self.num_replicas) / self.num_replicas  # type: ignore[arg-type]
             )
@@ -64,10 +68,14 @@ class Distributed_replay_Sampler(Sampler[T_co]):
                 indices += (indices * math.ceil(padding_size / len(indices)))[:padding_size]
         else:
             # remove tail of data to make it evenly divisible.
-            indices = indices[:self.total_size]
+            indices = indices[: self.total_size]
         assert len(indices) == self.total_size
 
-        indices = indices[self.rank*self.total_size//self.num_replicas:(self.rank+1)*self.total_size//self.num_replicas]
+        indices = indices[
+            self.rank * self.total_size // self.num_replicas : (self.rank + 1)
+            * self.total_size
+            // self.num_replicas
+        ]
 
         assert len(indices) == self.num_samples
 
@@ -82,7 +90,6 @@ class Distributed_replay_Sampler(Sampler[T_co]):
                 out_indices.append(indices[i])
                 out_indices = out_indices + [-1 for j in range(self.replay_buff_rate)]
 
-
         return iter(out_indices)
 
     def __len__(self) -> int:
@@ -90,7 +97,6 @@ class Distributed_replay_Sampler(Sampler[T_co]):
             return self.num_samples + (self.num_samples - 50) * self.replay_buff_rate
         else:
             return self.num_samples * (self.replay_buff_rate + 1)
-
 
     def set_epoch(self, epoch: int) -> None:
         r"""
@@ -102,7 +108,3 @@ class Distributed_replay_Sampler(Sampler[T_co]):
             epoch (int): Epoch number.
         """
         self.epoch = epoch
-
-
-
-

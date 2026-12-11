@@ -1,4 +1,5 @@
 """Compatibility shim; active personal implementation is centralized."""
+
 from flag_gems.fengwu_operators import (
     _mul_stage2_block4_variants_BLOCK_I as _BLOCK_I,
     _mul_stage2_block4_variants_BLOCK_J as _BLOCK_J,

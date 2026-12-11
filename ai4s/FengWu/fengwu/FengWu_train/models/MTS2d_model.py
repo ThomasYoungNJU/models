@@ -1,10 +1,10 @@
-import os
 import time
+
 import torch
-from models.model import basemodel
 from utils.accelerator import get_accelerator
 from utils.compute_time import ComputeWindow
 
+from models.model import basemodel
 
 _ACCELERATOR = get_accelerator()
 
@@ -15,6 +15,7 @@ class MTS2d_model(basemodel):
 
     def data_preprocess(self, data):
         from fengwu_runtime.resident_data import PreparedBatch
+
         if isinstance(data, PreparedBatch):
             return data.inp, data.target
         # print(len(data))
@@ -22,15 +23,13 @@ class MTS2d_model(basemodel):
         if isinstance(data[0], list):
             data = data[0]
         inp = [data[0]]
-        for i in range(1, len(data)-1):
+        for i in range(1, len(data) - 1):
             inp.append(data[i])
         inp = torch.cat(inp, dim=1).float().to(self.device, non_blocking=True)
 
         tar_step1 = data[-1].float().to(self.device, non_blocking=True)
 
         return inp, tar_step1
-    
-
 
     def train_one_step(self, batch_data, step):
         timing_enabled = getattr(self, "timing_enabled", False)
@@ -104,7 +103,8 @@ class MTS2d_model(basemodel):
             value = float("nan")
             if events_ready:
                 elapsed = _ACCELERATOR.event_elapsed_seconds(
-                    cuda_events[index], cuda_events[index + 1])
+                    cuda_events[index], cuda_events[index + 1]
+                )
                 if elapsed is not None:
                     value = elapsed
             # Keep the historical key name for existing H100 log parsers.
@@ -115,10 +115,11 @@ class MTS2d_model(basemodel):
 
         return {self.loss_type: loss_value}
 
-
-
     def test_one_step(self, batch_data):
-        inp, tar_step1,  = self.data_preprocess(batch_data)
+        (
+            inp,
+            tar_step1,
+        ) = self.data_preprocess(batch_data)
         compute = ComputeWindow(_ACCELERATOR)
 
         predict = self.model[list(self.model.keys())[0]](inp)
@@ -128,4 +129,3 @@ class MTS2d_model(basemodel):
         loss = step_one_loss
         self.last_validation_compute_timing = compute.finish()
         return {self.loss_type: loss.item()}
-

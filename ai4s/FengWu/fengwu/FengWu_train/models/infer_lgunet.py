@@ -1,8 +1,6 @@
 import torch
-
 from networks.infer_lgunet import infer_lgunet
 from utils.accelerator import get_accelerator
-
 
 _ACCELERATOR = get_accelerator()
 

@@ -5,19 +5,17 @@ from collections import OrderedDict
 
 import numpy as np
 import torch
+import utils.misc as utils
 import yaml
-
+from utils.accelerator import get_accelerator
 from utils.builder import ConfigBuilder
 from utils.logger import get_logger
-from utils.accelerator import get_accelerator
-import utils.misc as utils
-
 
 _ACCELERATOR = get_accelerator()
 
 
 def load_config(cfg_path):
-    with open(cfg_path, "r") as f:
+    with open(cfg_path) as f:
         cfg_params = yaml.load(f, Loader=yaml.FullLoader)
     if "model" not in cfg_params or "dataset" not in cfg_params:
         raise ValueError(f"Invalid config file: {cfg_path}")
@@ -59,20 +57,23 @@ def strip_module_prefix(state_dict):
 
 def load_model_checkpoint(model, checkpoint_path, strict=True):
     checkpoint = torch.load(checkpoint_path, map_location=torch.device("cpu"))
-    checkpoint_model = checkpoint.get("model", checkpoint) if isinstance(checkpoint, dict) else checkpoint
+    checkpoint_model = (
+        checkpoint.get("model", checkpoint) if isinstance(checkpoint, dict) else checkpoint
+    )
 
     if not isinstance(checkpoint_model, dict):
         raise ValueError(f"Unsupported checkpoint format: {checkpoint_path}")
 
-    has_named_submodels = (
-        len(checkpoint_model) > 0
-        and all(isinstance(value, dict) for value in checkpoint_model.values())
+    has_named_submodels = len(checkpoint_model) > 0 and all(
+        isinstance(value, dict) for value in checkpoint_model.values()
     )
 
     load_report = {}
     for model_key, sub_model in model.model.items():
         if has_named_submodels:
-            checkpoint_key = model_key if model_key in checkpoint_model else next(iter(checkpoint_model))
+            checkpoint_key = (
+                model_key if model_key in checkpoint_model else next(iter(checkpoint_model))
+            )
             state_dict = checkpoint_model[checkpoint_key]
         else:
             checkpoint_key = "<root>"
@@ -147,7 +148,9 @@ def split_prediction(prediction, frame_channels, constants_len):
         dynamic_prediction = prediction[:, constants_len:] if constants_len > 0 else prediction
     elif pred_channels == frame_channels * 2:
         state_prediction = prediction[:, :frame_channels]
-        dynamic_prediction = state_prediction[:, constants_len:] if constants_len > 0 else state_prediction
+        dynamic_prediction = (
+            state_prediction[:, constants_len:] if constants_len > 0 else state_prediction
+        )
     elif pred_channels > dynamic_channels:
         dynamic_prediction = prediction[:, :dynamic_channels]
     else:
@@ -228,7 +231,9 @@ def run_autoregressive_inference(args, cfg_params, logger):
         logger.warning("No checkpoint found; running with the model initialization from config.")
     else:
         logger.info(f"Loading checkpoint: {checkpoint_path}")
-        load_report = load_model_checkpoint(model, checkpoint_path, strict=not args.checkpoint_not_strict)
+        load_report = load_model_checkpoint(
+            model, checkpoint_path, strict=not args.checkpoint_not_strict
+        )
         for key, report in load_report.items():
             logger.info(
                 f"Loaded {key} from {report['checkpoint_key']} "
@@ -264,7 +269,9 @@ def run_autoregressive_inference(args, cfg_params, logger):
             for offset, sample_index in enumerate(sample_indices)
             if offset % args.shard_count == args.shard_id
         ]
-    sample_indices = [sample_index for sample_index in sample_indices if sample_index < len(dataset)]
+    sample_indices = [
+        sample_index for sample_index in sample_indices if sample_index < len(dataset)
+    ]
     if len(sample_indices) == 0:
         raise ValueError("No samples selected for inference")
     metadata = {
@@ -301,20 +308,19 @@ def run_autoregressive_inference(args, cfg_params, logger):
 
         logger.info(f"Running sample index {sample_index} ...")
         frames = unpack_sample(dataset[sample_index])
-        #print("frames", len(frames), args.input_len)
+        # print("frames", len(frames), args.input_len)
         if len(frames) < args.input_len:
             raise ValueError(f"Sample has {len(frames)} frames, needs input_len={args.input_len}")
 
         state = [
-            frame.float().to(model.device, non_blocking=True)
-            for frame in frames[: args.input_len]
+            frame.float().to(model.device, non_blocking=True) for frame in frames[: args.input_len]
         ]
         frame_channels = state[-1].shape[1]
 
         for lead_step in range(1, args.pred_len + 1):
-            #print("state", len(state))
+            # print("state", len(state))
             model_input = torch.cat(state[-args.input_len :], dim=1)
-            #print("input", model_input.shape)
+            # print("input", model_input.shape)
             prediction = sub_model(model_input)
             dynamic_prediction = split_prediction(
                 prediction,

@@ -1,5 +1,9 @@
-from flag_gems.fengwu_dispatch import kg_eligible,kg_variant
-from flag_gems.fengwu_operators import kg_gelu_backward_forward,kg_gelu_backward_nofma_forward,kg_gelu_forward
+from flag_gems.fengwu_dispatch import kg_eligible, kg_variant
+from flag_gems.fengwu_operators import (
+    kg_gelu_backward_forward,
+    kg_gelu_backward_nofma_forward,
+    kg_gelu_forward,
+)
 # This custom op requires musa device capability >= 31.
 # We determine whether to enable this op by distinguish the op registration for different arch.
 
@@ -11,9 +15,7 @@ import triton.language as tl
 
 from flag_gems.utils import pointwise_dynamic, tl_extra_shim
 
-logger = logging.getLogger(
-    f'flag_gems.runtime.backend._mthreads.ops.{__name__.split(".")[-1]}'
-)
+logger = logging.getLogger(f"flag_gems.runtime.backend._mthreads.ops.{__name__.split('.')[-1]}")
 erf = tl_extra_shim.erf
 exp = tl_extra_shim.exp
 pow = tl_extra_shim.pow
@@ -30,11 +32,7 @@ def gelu_none(x):
 @pointwise_dynamic(promotion_methods=[(0, "DEFAULT")])
 @triton.jit
 def gelu_tanh(x):
-    output = (
-        0.5
-        * x
-        * (1 + fast_tanh(x * 0.79788456 * (1 + 0.044715 * pow(x.to(tl.float32), 2))))
-    )
+    output = 0.5 * x * (1 + fast_tanh(x * 0.79788456 * (1 + 0.044715 * pow(x.to(tl.float32), 2))))
     return output
 
 
@@ -44,11 +42,7 @@ def gelu_backward_none(x, dy):
     scale1: tl.constexpr = 0.7071067811  # 1 / math.sqrt(2)
     scale2: tl.constexpr = 0.3989422803  # 1 / math.sqrt(2 * math.pi)
     x_fp32 = x.to(tl.float32)
-    dydx = (
-        scale2 * x_fp32 * exp(-pow(scale1 * x_fp32, 2))
-        + 0.5 * erf(scale1 * x_fp32)
-        + 0.5
-    )
+    dydx = scale2 * x_fp32 * exp(-pow(scale1 * x_fp32, 2)) + 0.5 * erf(scale1 * x_fp32) + 0.5
     dx = dydx * dy
     return dx
 
@@ -73,8 +67,8 @@ class Gelu(torch.autograd.Function):
         if approximate == "tanh":
             out = gelu_tanh(A)
         else:
-            if kg_eligible("gelu",A,approximate=approximate):
-                out=kg_gelu_forward(A)
+            if kg_eligible("gelu", A, approximate=approximate):
+                out = kg_gelu_forward(A)
             else:
                 out = gelu_none(A)
         ctx.save_for_backward(A)
@@ -89,8 +83,12 @@ class Gelu(torch.autograd.Function):
         if approximate == "tanh":
             in_grad = gelu_backward_tanh(inp, out_grad)
         else:
-            if kg_eligible("gelu_backward",out_grad,inp,approximate=approximate):
-                in_grad=(kg_gelu_backward_nofma_forward if kg_variant("gelu_backward",out_grad,inp)=="nofma" else kg_gelu_backward_forward)(out_grad,inp)
+            if kg_eligible("gelu_backward", out_grad, inp, approximate=approximate):
+                in_grad = (
+                    kg_gelu_backward_nofma_forward
+                    if kg_variant("gelu_backward", out_grad, inp) == "nofma"
+                    else kg_gelu_backward_forward
+                )(out_grad, inp)
             else:
                 in_grad = gelu_backward_none(inp, out_grad)
         return in_grad, None

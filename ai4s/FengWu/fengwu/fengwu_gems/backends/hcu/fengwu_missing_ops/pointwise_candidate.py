@@ -32,9 +32,7 @@ except Exception:  # pragma: no cover - fallback for plain CUDA builds
 # ---------------------------------------------------------------------------
 # generic (reference) paths, kept as the correctness fallback
 # ---------------------------------------------------------------------------
-@pointwise_dynamic(
-    is_tensor=[True, True, True, False], promotion_methods=[(0, 1, 2, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, True, True, False], promotion_methods=[(0, 1, 2, "DEFAULT")])
 @triton.jit
 def addcdiv_kernel(x, t1, t2, value):
     return x + value * (t1 / t2)
@@ -72,9 +70,7 @@ def _addcdiv_fast_kernel(
             x = tl.load(x_ptr + offs, eviction_policy="evict_first")
             a = tl.load(t1_ptr + offs, eviction_policy="evict_first")
             b = tl.load(t2_ptr + offs, eviction_policy="evict_first")
-            tl.store(
-                out_ptr + offs, x + value * (a / b), eviction_policy="evict_first"
-            )
+            tl.store(out_ptr + offs, x + value * (a / b), eviction_policy="evict_first")
     else:
         for i in tl.static_range(UNROLL):
             offs = base + i * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
@@ -100,7 +96,7 @@ def _is_fp32_dense(t):
 
 
 def _addcdiv_fast_ready(inp, tensor1, tensor2, out, value):
-    if isinstance(value, torch.Tensor) or not isinstance(value, (int, float)):
+    if isinstance(value, torch.Tensor) or not isinstance(value, int | float):
         return False
     shape = tuple(inp.shape) if isinstance(inp, torch.Tensor) else None
     if shape is None:
@@ -184,9 +180,7 @@ def softplus_forward(x, beta, threshold):
     return out
 
 
-@pointwise_dynamic(
-    is_tensor=[True, True, False, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, True, False, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def softplus_backward_kernel(grad_output, x, beta, threshold):
     x_fp = x.to(tl.float32)
@@ -236,15 +230,13 @@ def _softplus_backward_fast_kernel(
             x = tl.load(x_ptr + offs, mask=mask, eviction_policy="evict_first")
             z = x * beta
             dydx = tl.where(z > threshold, 1.0, tl.sigmoid(z))
-            tl.store(
-                out_ptr + offs, g * dydx, mask=mask, eviction_policy="evict_first"
-            )
+            tl.store(out_ptr + offs, g * dydx, mask=mask, eviction_policy="evict_first")
 
 
 def _softplus_bwd_fast_ready(grad_output, self, beta, threshold):
     if isinstance(beta, torch.Tensor) or isinstance(threshold, torch.Tensor):
         return False
-    if not isinstance(beta, (int, float)) or not isinstance(threshold, (int, float)):
+    if not isinstance(beta, int | float) or not isinstance(threshold, int | float):
         return False
     if float(beta) == 0.0:
         return False

@@ -27,20 +27,32 @@ import textwrap
 import types
 
 import torch
-from torch.autograd.function import once_differentiable
 import triton
 import triton.language as tl
-
+from torch.autograd.function import once_differentiable
 
 STATUS = "offline prototype; NOT device-validated or deployment-qualified"
-ATTENTION_SHA256 = "013206e54812ec2252059bba1f6e4754a0de1a16118b294109d872f47bde6d63"
-POSITION_SHA256 = "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c"
+ATTENTION_SHA256 = "150f6386eca76f3e55dad89b7bc6302fe683c5b49ca814272bf7ec1aa30aba1b"
+POSITION_SHA256 = "6f202d59d9cfc4690b2e4f77ba890ad2aa381cb72ee4e746e2743fc19852b6db"
 
 
 @triton.jit
-def _forward(QKV, Q, K, V, S1, C1, S2, C2, SCALE,
-             B: tl.constexpr, NH: tl.constexpr, N: tl.constexpr,
-             D: tl.constexpr, TILE: tl.constexpr):
+def _forward(
+    QKV,
+    Q,
+    K,
+    V,
+    S1,
+    C1,
+    S2,
+    C2,
+    SCALE,
+    B: tl.constexpr,
+    NH: tl.constexpr,
+    N: tl.constexpr,
+    D: tl.constexpr,
+    TILE: tl.constexpr,
+):
     z = tl.program_id(0) * TILE + tl.arange(0, TILE)
     quarter: tl.constexpr = D // 4
     valid = z < B * NH * N * quarter
@@ -80,23 +92,43 @@ def _forward(QKV, Q, K, V, S1, C1, S2, C2, SCALE,
     # Same V values, packed contiguously; full-model GEMM numerics still need AB.
     vsrc = src + 2 * NH * D
     tl.store(V + dst, tl.load(QKV + vsrc, valid, other=0), valid)
-    tl.store(V + dst + quarter,
-             tl.load(QKV + vsrc + quarter, valid, other=0), valid)
-    tl.store(V + dst + 2 * quarter,
-             tl.load(QKV + vsrc + 2 * quarter, valid, other=0), valid)
-    tl.store(V + dst + 3 * quarter,
-             tl.load(QKV + vsrc + 3 * quarter, valid, other=0), valid)
+    tl.store(V + dst + quarter, tl.load(QKV + vsrc + quarter, valid, other=0), valid)
+    tl.store(V + dst + 2 * quarter, tl.load(QKV + vsrc + 2 * quarter, valid, other=0), valid)
+    tl.store(V + dst + 3 * quarter, tl.load(QKV + vsrc + 3 * quarter, valid, other=0), valid)
 
 
 @triton.jit
-def _backward(GQ, GK, GV, DX, S1, C1, S2, C2, SCALE,
-              B: tl.constexpr, NH: tl.constexpr, N: tl.constexpr,
-              D: tl.constexpr, HAS_Q: tl.constexpr, HAS_K: tl.constexpr,
-              HAS_V: tl.constexpr,
-              Q0: tl.constexpr, Q1: tl.constexpr, Q2: tl.constexpr, Q3: tl.constexpr,
-              K0: tl.constexpr, K1: tl.constexpr, K2: tl.constexpr, K3: tl.constexpr,
-              V0: tl.constexpr, V1: tl.constexpr, V2: tl.constexpr, V3: tl.constexpr,
-              TILE: tl.constexpr):
+def _backward(
+    GQ,
+    GK,
+    GV,
+    DX,
+    S1,
+    C1,
+    S2,
+    C2,
+    SCALE,
+    B: tl.constexpr,
+    NH: tl.constexpr,
+    N: tl.constexpr,
+    D: tl.constexpr,
+    HAS_Q: tl.constexpr,
+    HAS_K: tl.constexpr,
+    HAS_V: tl.constexpr,
+    Q0: tl.constexpr,
+    Q1: tl.constexpr,
+    Q2: tl.constexpr,
+    Q3: tl.constexpr,
+    K0: tl.constexpr,
+    K1: tl.constexpr,
+    K2: tl.constexpr,
+    K3: tl.constexpr,
+    V0: tl.constexpr,
+    V1: tl.constexpr,
+    V2: tl.constexpr,
+    V3: tl.constexpr,
+    TILE: tl.constexpr,
+):
     z = tl.program_id(0) * TILE + tl.arange(0, TILE)
     quarter: tl.constexpr = D // 4
     valid = z < B * NH * N * quarter
@@ -177,8 +209,13 @@ def _validate(qkv, coefficients, scale):
     _, batch, heads, tokens, width = qkv.shape
     assert batch > 0 and heads > 0 and tokens > 0 and width % 4 == 0
     assert qkv.dtype == torch.float32 and qkv.device.type == "musa"
-    assert tuple(qkv.stride()) == (heads * width, tokens * 3 * heads * width,
-                                   width, 3 * heads * width, 1)
+    assert tuple(qkv.stride()) == (
+        heads * width,
+        tokens * 3 * heads * width,
+        width,
+        3 * heads * width,
+        1,
+    )
     for tensor in coefficients:
         assert tensor.dtype == torch.float32 and tensor.device == qkv.device
         assert tensor.is_contiguous() and tensor.numel() == tokens * (width // 4)
@@ -200,9 +237,23 @@ class PairedRoPE(torch.autograd.Function):
         k = torch.empty_like(q)
         v = torch.empty_like(q)
         _forward[(triton.cdiv(batch * heads * tokens * (width // 4), 512),)](
-            qkv, q, k, v, sin1, cos1, sin2, cos2, scale,
-            batch, heads, tokens, width, 512,
-            num_warps=4, enable_fp_fusion=False)
+            qkv,
+            q,
+            k,
+            v,
+            sin1,
+            cos1,
+            sin2,
+            cos2,
+            scale,
+            batch,
+            heads,
+            tokens,
+            width,
+            512,
+            num_warps=4,
+            enable_fp_fusion=False,
+        )
         ctx.save_for_backward(sin1, cos1, sin2, cos2, scale)
         ctx.dimensions = (batch, heads, tokens, width)
         ctx.set_materialize_grads(False)
@@ -215,8 +266,9 @@ class PairedRoPE(torch.autograd.Function):
         batch, heads, tokens, width = ctx.dimensions
         # Physical [B,N,3,H,D] allocation: the logical returned view has the
         # input strides, avoiding a transpose-then-clone before qkv Linear VJP.
-        storage = torch.empty((batch, tokens, 3, heads, width),
-                              dtype=sin1.dtype, device=sin1.device)
+        storage = torch.empty(
+            (batch, tokens, 3, heads, width), dtype=sin1.dtype, device=sin1.device
+        )
         grad_input = storage.permute(2, 0, 3, 1, 4)
         incoming = (grad_q, grad_k, grad_v)
         for grad in incoming:
@@ -225,13 +277,29 @@ class PairedRoPE(torch.autograd.Function):
                 assert grad.dtype == torch.float32 and grad.device == sin1.device
                 assert all(stride >= 0 for stride in grad.stride())
         pointers = tuple(grad if grad is not None else sin1 for grad in incoming)
-        strides = tuple(value for grad in incoming
-                        for value in (grad.stride() if grad is not None else (0, 0, 0, 0)))
+        strides = tuple(
+            value
+            for grad in incoming
+            for value in (grad.stride() if grad is not None else (0, 0, 0, 0))
+        )
         _backward[(triton.cdiv(batch * heads * tokens * (width // 4), 512),)](
-            *pointers, storage, sin1, cos1, sin2, cos2, scale,
-            batch, heads, tokens, width,
-            *(grad is not None for grad in incoming), *strides, 512,
-            num_warps=4, enable_fp_fusion=False)
+            *pointers,
+            storage,
+            sin1,
+            cos1,
+            sin2,
+            cos2,
+            scale,
+            batch,
+            heads,
+            tokens,
+            width,
+            *(grad is not None for grad in incoming),
+            *strides,
+            512,
+            num_warps=4,
+            enable_fp_fusion=False,
+        )
         return grad_input, None, None, None, None, None
 
 
@@ -243,8 +311,7 @@ def _tensors(attention, qkv):
         setattr(position, name, tensor.to(qkv))
     assert position.dim1_size == position.dim2_size == qkv.shape[-1] // 4
     assert tuple(position.sin1.shape[:2]) == tuple(attention.window_size)
-    coefficients = tuple(getattr(position, name)
-                         for name in ("sin1", "cos1", "sin2", "cos2"))
+    coefficients = tuple(getattr(position, name) for name in ("sin1", "cos1", "sin2", "cos2"))
     return coefficients, attention.scale.to(qkv)
 
 
@@ -259,9 +326,11 @@ def reference(attention, qkv):
     _, batch, heads, _, width = qkv.shape
     q, k, v = qkv.unbind(0)
     q = attention.position_enc(q.reshape(-1, *attention.window_size, width)).reshape(
-        batch, heads, -1, width)
+        batch, heads, -1, width
+    )
     k = attention.position_enc(k.reshape(-1, *attention.window_size, width)).reshape(
-        batch, heads, -1, width)
+        batch, heads, -1, width
+    )
     return q * attention.scale.to(q), k, v
 
 
@@ -269,9 +338,11 @@ def _identity(model):
     return {
         "parameters": tuple((name, id(param)) for name, param in model.named_parameters()),
         "state_dict_keys": tuple(model.state_dict()),
-        "checkpoint_wrappers": tuple((name, id(module), id(module.module))
-                                     for name, module in model.named_modules()
-                                     if type(module).__name__ == "checkpoint_wrapper"),
+        "checkpoint_wrappers": tuple(
+            (name, id(module), id(module.module))
+            for name, module in model.named_modules()
+            if type(module).__name__ == "checkpoint_wrapper"
+        ),
     }
 
 
@@ -282,8 +353,11 @@ def install(model):
     The caller must verify optimizer parameter identities against the same model
     after installation and perform an independent actual FG coverage audit.
     """
-    modules = [(name, module) for name, module in model.named_modules()
-               if type(module).__name__ == "SD_attn"]
+    modules = [
+        (name, module)
+        for name, module in model.named_modules()
+        if type(module).__name__ == "SD_attn"
+    ]
     assert modules, "No FengWu SD_attn modules found"
     before = _identity(model)
     forwards = []
@@ -316,11 +390,16 @@ def install(model):
         attention._train_rope_original_forward = original
         attention.forward = types.MethodType(candidate, attention)
     assert _identity(model) == before, "Parameters/state_dict/checkpoint identity changed"
-    return {"status": STATUS, "strategy": "first-order paired RoPE/Q-scale/V-layout VJP",
-            "modules": [name for name, _, _, _ in forwards],
-            "parameter_identity_preserved": True, "checkpoint_boundaries_preserved": True,
-            "rng_calls_added": 0, "FlagGems_credit": False,
-            "note": "V packing may alter native GEMM layout selection; full-model AB required"}
+    return {
+        "status": STATUS,
+        "strategy": "first-order paired RoPE/Q-scale/V-layout VJP",
+        "modules": [name for name, _, _, _ in forwards],
+        "parameter_identity_preserved": True,
+        "checkpoint_boundaries_preserved": True,
+        "rng_calls_added": 0,
+        "FlagGems_credit": False,
+        "note": "V packing may alter native GEMM layout selection; full-model AB required",
+    }
 
 
 def uninstall(model):
@@ -345,8 +424,7 @@ def _compare(actual, expected):
     }
 
 
-def component_test(attention, qkv, grad_outputs=None, require_exact=True,
-                   check_partial=True):
+def component_test(attention, qkv, grad_outputs=None, require_exact=True, check_partial=True):
     """Test real qkv shape/stride with no RNG; separate from performance runs.
 
     The default deterministic upstream gradients vary over token/channel and
@@ -359,13 +437,21 @@ def component_test(attention, qkv, grad_outputs=None, require_exact=True,
     _, batch, heads, tokens, width = qkv.shape
     shape = (batch, heads, tokens, width)
     if grad_outputs is None:
-        pattern = (torch.arange(tokens * width, device=qkv.device, dtype=torch.int64)
-                   .remainder(17).to(torch.float32) - 8.0) / 16.0
-        grad_outputs = tuple((pattern + branch / 32.0).view(1, 1, tokens, width)
-                             .expand(shape) for branch in (1, 2, 3))
+        pattern = (
+            torch.arange(tokens * width, device=qkv.device, dtype=torch.int64)
+            .remainder(17)
+            .to(torch.float32)
+            - 8.0
+        ) / 16.0
+        grad_outputs = tuple(
+            (pattern + branch / 32.0).view(1, 1, tokens, width).expand(shape)
+            for branch in (1, 2, 3)
+        )
     assert len(grad_outputs) == 3
-    assert all(tuple(grad.shape) == shape and grad.dtype == torch.float32 and
-               grad.device == qkv.device for grad in grad_outputs)
+    assert all(
+        tuple(grad.shape) == shape and grad.dtype == torch.float32 and grad.device == qkv.device
+        for grad in grad_outputs
+    )
     selections = ((0, 1, 2), (0,), (1,), (2,)) if check_partial else ((0, 1, 2),)
     reports = []
     physical = qkv.detach().permute(1, 3, 0, 2, 4).contiguous()
@@ -375,17 +461,24 @@ def component_test(attention, qkv, grad_outputs=None, require_exact=True,
         ref = reference(attention, reference_input.permute(2, 0, 3, 1, 4))
         out = run(attention, candidate_input.permute(2, 0, 3, 1, 4))
         upstream = tuple(grad_outputs[index] for index in selection)
-        grad_ref, = torch.autograd.grad(tuple(ref[index] for index in selection),
-                                        reference_input, upstream)
-        grad_out, = torch.autograd.grad(tuple(out[index] for index in selection),
-                                        candidate_input, upstream)
-        values = [_compare(actual, expected) for actual, expected in zip(out, ref)]
+        (grad_ref,) = torch.autograd.grad(
+            tuple(ref[index] for index in selection), reference_input, upstream
+        )
+        (grad_out,) = torch.autograd.grad(
+            tuple(out[index] for index in selection), candidate_input, upstream
+        )
+        values = [_compare(actual, expected) for actual, expected in zip(out, ref, strict=False)]
         gradient = _compare(grad_out, grad_ref)
         report = {"selection": list(selection), "outputs": values, "gradient": gradient}
         reports.append(report)
         assert all(item["finite"] for item in values) and gradient["finite"], report
         if require_exact:
             assert all(item["exact"] for item in values) and gradient["exact"], report
-    return {"status": "component only; full training/device acceptance still pending",
-            "qkv_shape": list(qkv.shape), "qkv_stride": list(qkv.stride()),
-            "reports": reports, "rng_calls": 0, "require_exact": require_exact}
+    return {
+        "status": "component only; full training/device acceptance still pending",
+        "qkv_shape": list(qkv.shape),
+        "qkv_stride": list(qkv.stride()),
+        "reports": reports,
+        "rng_calls": 0,
+        "require_exact": require_exact,
+    }

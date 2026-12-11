@@ -1,4 +1,4 @@
-from flag_gems.fengwu_dispatch import kg_eligible,kg_variant
+from flag_gems.fengwu_dispatch import kg_eligible, kg_variant
 from flag_gems.fengwu_operators import kg_mean_forward
 import logging
 import math
@@ -95,9 +95,7 @@ def mean_dim_kernel_non_inner_vec(
 ):
     # Determine accumulation and load behavior
     input_dtype = input_ptr.dtype.element_ty
-    if tl.constexpr(input_dtype == tl.float16) or tl.constexpr(
-        input_dtype == tl.bfloat16
-    ):
+    if tl.constexpr(input_dtype == tl.float16) or tl.constexpr(input_dtype == tl.bfloat16):
         ACC_DTYPE = tl.float32
         # VEC_SIZE should be 4 or 8 for vectorization
     else:
@@ -110,9 +108,7 @@ def mean_dim_kernel_non_inner_vec(
     # Each thread handles VEC_SIZE consecutive elements
     k_base = pid_k * BLOCK_SIZE_K * VEC_SIZE
     k_offsets = (
-        k_base
-        + tl.arange(0, BLOCK_SIZE_K)[:, None] * VEC_SIZE
-        + tl.arange(0, VEC_SIZE)[None, :]
+        k_base + tl.arange(0, BLOCK_SIZE_K)[:, None] * VEC_SIZE + tl.arange(0, VEC_SIZE)[None, :]
     )
     # Shape: [BLOCK_SIZE_K, VEC_SIZE]
     k_mask = k_offsets < K
@@ -328,7 +324,7 @@ def mean_dim_comm(inp, dim=None, keepdim=False, *, dtype=None, out=None):
         except TypeError:
             raise TypeError(
                 f"dim must be an int, iterable of ints, or [], got {type(dim)}"
-            )
+            ) from None
 
     dim = [d % inp.ndim for d in dim]
     # -------------------------------------------------
@@ -428,17 +424,21 @@ def mean_dim(inp, dim=None, keepdim=False, *, dtype=None):
 
 # Personal FengWu cross-platform fast path; original implementation remains fallback.
 _fengwu_original_mean_dim = mean_dim
+
+
 def mean_dim(inp, dim=None, keepdim=False, *, dtype=None):
     # Only locally measured exact contracts; original implementation below.
-    if kg_eligible("mean",inp,dim=dim,keepdim=keepdim,dtype=dtype):
+    if kg_eligible("mean", inp, dim=dim, keepdim=keepdim, dtype=dtype):
         return kg_mean_forward(inp)
     from flag_gems.fengwu_dispatch import enabled, mean_dim_plan
+
     if dim is not None and inp.dtype == torch.float32 and dtype in (None, torch.float32):
         dims = [dim] if isinstance(dim, int) else list(dim)
         if inp.ndim and all(-inp.ndim <= d < inp.ndim for d in dims):
             dims = [d % inp.ndim for d in dims]
             plan = mean_dim_plan(inp, dims, list(inp.shape))
-            if plan is not None and dims == [1] and enabled('mean_dim', inp):
+            if plan is not None and dims == [1] and enabled("mean_dim", inp):
                 from flag_gems.fengwu_operators import mean_dim_forward
+
                 return mean_dim_forward(inp, plan, keepdim, dtype or inp.dtype)
     return _fengwu_original_mean_dim(inp, dim, keepdim, dtype=dtype)

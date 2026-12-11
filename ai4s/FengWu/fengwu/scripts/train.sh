@@ -49,7 +49,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --platform) PLATFORM="$2"; shift 2 ;;
     --device) DEVICE="$2"; shift 2 ;;
-    --config) CONFIG="$2"; shift 2 ;;
+    --config) CONFIG="${2:?--config requires a nonempty file path}"; shift 2 ;;
     --outdir) OUTDIR="$2"; shift 2 ;;
     --desc) DESC="$2"; shift 2 ;;
     --flaggems) export FENGWU_FLAGGEMS="$2"; shift 2 ;;
@@ -65,8 +65,18 @@ while [[ $# -gt 0 ]]; do
 done
 
 configure_fengwu_runtime "${PLATFORM}" "${DEVICE}"
-CONFIG="${CONFIG:-${TRAIN_ROOT}/config/platforms/${FENGWU_SELECTED_PLATFORM}.yaml}"
-[[ -f "$CONFIG" ]] || CONFIG="${TRAIN_ROOT}/config/fengwu_single_sample.yaml"
+if [[ -z "$CONFIG" ]]; then
+  case "$FENGWU_SELECTED_PLATFORM" in
+    nvidia|cpu) CONFIG="$TRAIN_ROOT/config/fengwu_single_sample.yaml" ;;
+    *) CONFIG="$TRAIN_ROOT/config/platforms/$FENGWU_SELECTED_PLATFORM.yaml" ;;
+  esac
+fi
+if [[ ! -f "$CONFIG" || ! -r "$CONFIG" ]]; then
+  echo "ERROR: training config not readable: $CONFIG" >&2
+  exit 2
+fi
+# run_train.sh changes directory before reading the YAML.
+[[ "$CONFIG" == /* ]] || CONFIG="$PWD/$CONFIG"
 export FENGWU_FLAGGEMS="${FENGWU_FLAGGEMS:-auto}"
 export FENGWU_TIMING="${FENGWU_TIMING:-1}"
 export FENGWU_CONFIG="${CONFIG}"
@@ -88,11 +98,6 @@ if [[ "${DRY_RUN}" == "1" ]]; then
   exit 0
 fi
 
-if [[ ! -f "${CONFIG}" ]]; then
-  echo "ERROR: training config not found: ${CONFIG}" >&2
-  exit 2
-fi
-
 if [[ "${BACKGROUND}" == "1" ]]; then
   mkdir -p "${MODEL_ROOT}/logs"
   LOG_FILE="${LOG_FILE:-${MODEL_ROOT}/logs/train_$(date +%Y%m%d_%H%M%S).log}"
@@ -103,4 +108,3 @@ if [[ "${BACKGROUND}" == "1" ]]; then
 else
   exec "${COMMAND[@]}"
 fi
-

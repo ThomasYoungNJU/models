@@ -1,0 +1,26 @@
+# Use the monorepo rules for FengWu, its runtime, operators, tests and packaging tools.
+# These three trees are upstream distributions and raw reconstruction inputs.
+# Their import order and source spelling are part of the vendor ABI. They are
+# checked against SHA-256 manifests by FlagGems/scripts/verify_bundle.py.
+extend = "../../pyproject.toml"
+extend-exclude = [
+    "FlagGems/bases",
+    "FlagGems/reproduction/fg",
+    "deployment/fengwu-1.0.10-20261026/fg",
+]
+
+# Keep the published constructor API (list-valued shapes and LayerNorm factory).
+# Entry points must finish platform initialization before importing tensor code.
+[lint.per-file-ignores]
+"fengwu/{FengWu,FengWu_train}/networks/{LGUnet_all,infer_lgunet}.py" = ["B006", "B008"]
+"fengwu/{FengWu,FengWu_train}/networks/utils/{Attention,positional_encodings,swinblock}.py" = ["B006"]
+"fengwu/FengWu_train/{models/model,replay/replay_buff}.py" = ["B006"]
+"fengwu/{FengWu/networks/run_fengwu,FengWu_train/train,scripts/site_launch,scripts/build_release}.py" = ["E402", "I001"]
+"fengwu/tests/{test_integration,test_launch_defaults}.py" = ["E402"]
+# Generated Triton overlays retain registration order, named launch lambdas,
+# exported aliases and vendor signatures. Apply formatting and all other rules.
+"**/fengwu_gems/backends/**/*.py" = ["I001", "E402", "F401", "F811", "E731", "E741"]
+"**/fengwu_gems/inference/hcu/branch_streams.py" = ["E402"]
+"fengwu/FengWu_train/utils/thead_train_opt/train_pyramid_layout.py" = ["E402"]
+"fengwu/FengWu_train/utils/thead_train_opt/train_static_rope.py" = ["E402"]
+"fengwu/FengWu_train/utils/thead_train_opt/train_window.py" = ["E402"]

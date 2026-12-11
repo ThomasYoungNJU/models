@@ -1,14 +1,67 @@
 """Portable forward optimizations derived from personal Huawei FengWu kernels."""
+
 from __future__ import annotations
 from typing import Any, Optional
-import math, os
+import math
+import os
 import torch
 import triton
 import triton.language as tl
 from flag_gems.runtime import torch_device_fn
 from flag_gems.utils import libentry
 from flag_gems.utils import triton_lang_extension as ext
-from flag_gems.fengwu_dispatch import TOP10_OUTPUT_STORAGE_OFFSET, TOP10_OUTPUT_STRIDE, TOP10_X_SHAPE, TOP11_OUTPUT_STORAGE_OFFSET, TOP11_OUTPUT_STRIDE, TOP11_X_SHAPE, TOP1_X_LAYOUT_STRIDES, TOP1_X_SHAPE, TOP1_Y_SHAPE, TOP1_Y_STRIDE, TOP2_BLOCK4_X_STRIDE, TOP2_OUTPUT_STRIDE, TOP2_PERMUTED_X_STRIDE, TOP2_X_SHAPE, TOP3_OUTPUT_STRIDE, TOP3_X_SHAPE, TOP4_OUTPUT_STRIDE, TOP4_X_SHAPE, TOP5_OUTPUT_STRIDE, TOP5_X_SHAPE, TOP6_OUTPUT_STORAGE_OFFSET, TOP6_OUTPUT_STRIDE, TOP6_X_SHAPE, TOP7_OUTPUT_STORAGE_OFFSET, TOP7_OUTPUT_STRIDE, TOP7_X_SHAPE, TOP8_OUTPUT_STORAGE_OFFSET, TOP8_OUTPUT_STRIDE, TOP8_X_SHAPE, TOP9_OUTPUT_STORAGE_OFFSET, TOP9_OUTPUT_STRIDE, TOP9_X_SHAPE, can_use_top1, can_use_top10, can_use_top11, can_use_top2, can_use_top3, can_use_top4, can_use_top5, can_use_top6, can_use_top7, can_use_top8, can_use_top9, prepare_addmm_inputs, top1_x_layout_name, top3_x_layout_name, top4_x_layout_name, top5_x_layout_name, get_addmm_tiles
+from flag_gems.fengwu_dispatch import (
+    TOP10_OUTPUT_STORAGE_OFFSET,
+    TOP10_OUTPUT_STRIDE,
+    TOP10_X_SHAPE,
+    TOP11_OUTPUT_STORAGE_OFFSET,
+    TOP11_OUTPUT_STRIDE,
+    TOP11_X_SHAPE,
+    TOP1_X_LAYOUT_STRIDES,
+    TOP1_X_SHAPE,
+    TOP1_Y_SHAPE,
+    TOP1_Y_STRIDE,
+    TOP2_BLOCK4_X_STRIDE,
+    TOP2_OUTPUT_STRIDE,
+    TOP2_PERMUTED_X_STRIDE,
+    TOP2_X_SHAPE,
+    TOP3_OUTPUT_STRIDE,
+    TOP3_X_SHAPE,
+    TOP4_OUTPUT_STRIDE,
+    TOP4_X_SHAPE,
+    TOP5_OUTPUT_STRIDE,
+    TOP5_X_SHAPE,
+    TOP6_OUTPUT_STORAGE_OFFSET,
+    TOP6_OUTPUT_STRIDE,
+    TOP6_X_SHAPE,
+    TOP7_OUTPUT_STORAGE_OFFSET,
+    TOP7_OUTPUT_STRIDE,
+    TOP7_X_SHAPE,
+    TOP8_OUTPUT_STORAGE_OFFSET,
+    TOP8_OUTPUT_STRIDE,
+    TOP8_X_SHAPE,
+    TOP9_OUTPUT_STORAGE_OFFSET,
+    TOP9_OUTPUT_STRIDE,
+    TOP9_X_SHAPE,
+    can_use_top1,
+    can_use_top10,
+    can_use_top11,
+    can_use_top2,
+    can_use_top3,
+    can_use_top4,
+    can_use_top5,
+    can_use_top6,
+    can_use_top7,
+    can_use_top8,
+    can_use_top9,
+    prepare_addmm_inputs,
+    top1_x_layout_name,
+    top3_x_layout_name,
+    top4_x_layout_name,
+    top5_x_layout_name,
+    get_addmm_tiles,
+)
+
 
 @libentry()
 @triton.jit
@@ -33,6 +86,7 @@ def mean_dim_non_inner_contiguous_kernel(
 
     tl.store(Mean + pid_m * K + k, acc / N, mask=k_mask)
 
+
 @libentry()
 @triton.jit
 def softmax_kernel_inner_72_batched_rows(
@@ -50,14 +104,13 @@ def softmax_kernel_inner_72_batched_rows(
     offsets = rows[:, None] * N + cols[None, :]
     mask = (rows[:, None] < M) & (cols[None, :] < N)
 
-    inp = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
-        tl.float32
-    )
+    inp = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(tl.float32)
     max_value = tl.max(inp, axis=1)
     numerator = tl.exp(inp - max_value[:, None])
     denominator = tl.sum(numerator, axis=1)
     out = numerator / denominator[:, None]
     tl.store(output_ptr + offsets, out, mask=mask)
+
 
 @libentry()
 @triton.jit(do_not_specialize=["eps"])
@@ -88,9 +141,7 @@ def layer_norm_fengwu_batched_rows_kernel(
     col_mask = cols < N
     mask = row_mask[:, None] & col_mask[None, :]
 
-    x = tl.load(
-        in_ptr + rows[:, None] * N + cols[None, :], mask=mask, other=0.0
-    ).to(tl.float32)
+    x = tl.load(in_ptr + rows[:, None] * N + cols[None, :], mask=mask, other=0.0).to(tl.float32)
     mean = tl.sum(x, axis=1) / N
     centered = tl.where(mask, x - mean[:, None], 0.0)
     var = tl.sum(centered * centered, axis=1) / N
@@ -103,6 +154,7 @@ def layer_norm_fengwu_batched_rows_kernel(
     tl.store(out_ptr + rows[:, None] * N + cols[None, :], out, mask=mask)
     tl.store(out_mean_ptr + rows, mean, mask=row_mask)
     tl.store(out_rstd_ptr + rows, rstd, mask=row_mask)
+
 
 @libentry()
 @triton.jit(do_not_specialize=["alpha", "beta"])
@@ -189,6 +241,7 @@ def addmm_kernel(
     acc = acc * alpha + bias_tile.to(acc.dtype) * beta
     tl.store(C, acc.to(C.dtype.element_ty), mask=mask)
 
+
 def mean_dim_forward(x, plan, keepdim, dtype):
     M, N, K, dim0 = plan
     out_shape = list(x.shape)
@@ -202,20 +255,27 @@ def mean_dim_forward(x, plan, keepdim, dtype):
         out = out.squeeze(dim0)
     return out
 
+
 def softmax_72_forward(out, x, M):
     block_m = 128  # Existing validated batched-row configuration.
     grid = (triton.cdiv(M, block_m), 1, 1)
     softmax_kernel_inner_72_batched_rows[grid](out, x, M, N=72, BLOCK_M=block_m, BLOCK_N=128)
 
+
 def layer_norm_forward(x, y, weight, bias, mean, rstd, M, N, eps, plan):
     BLOCK_M, BLOCK_N = plan
     grid = (triton.cdiv(M, BLOCK_M), 1, 1)
-    layer_norm_fengwu_batched_rows_kernel[grid](x, y, weight, bias, mean, rstd, M, N, eps, BLOCK_M=BLOCK_M, BLOCK_N=BLOCK_N)
+    layer_norm_fengwu_batched_rows_kernel[grid](
+        x, y, weight, bias, mean, rstd, M, N, eps, BLOCK_M=BLOCK_M, BLOCK_N=BLOCK_N
+    )
+
 
 def _launch_addmm(bias, mat1, mat2, out, alpha, beta):
     M, K = mat1.shape
     _, N = mat2.shape
-    bias, mat1, mat2, bias_stride_m, bias_stride_n, bias_is_vector, bias_is_scalar = prepare_addmm_inputs(bias, mat1, mat2, out.shape)
+    bias, mat1, mat2, bias_stride_m, bias_stride_n, bias_is_vector, bias_is_scalar = (
+        prepare_addmm_inputs(bias, mat1, mat2, out.shape)
+    )
     dot_out_dtype = tl.float32
     block_m, block_n, block_k = get_addmm_tiles(M, N, K)
     grid = lambda META: (
@@ -245,14 +305,21 @@ def _launch_addmm(bias, mat1, mat2, out, alpha, beta):
             GROUP_M=8,
             BIAS_IS_VECTOR=bias_is_vector,
             BIAS_IS_SCALAR=bias_is_scalar,
-            BLOCK_M=block_m, BLOCK_N=block_n, BLOCK_K=block_k,
-            SPLIT_K=1, EVEN_K=(K % block_k == 0), num_warps=4, num_stages=2,
+            BLOCK_M=block_m,
+            BLOCK_N=block_n,
+            BLOCK_K=block_k,
+            SPLIT_K=1,
+            EVEN_K=(K % block_k == 0),
+            num_warps=4,
+            num_stages=2,
         )
     return out
+
 
 _mul_stage2_block4_variants_TOP1_ROWS = 10800
 
 _mul_stage2_block4_variants_BLOCK_N = 8
+
 
 @triton.jit
 def top1_block4_exact_kernel(
@@ -283,6 +350,7 @@ def top1_block4_exact_kernel(
         x_value = tl.load(x_ptr + x_offset)
         tl.store(out_ptr + out_offset, x_value * y_value)
 
+
 def run_top1_block4_exact(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     """Run the exact fixed-size Top1 block4 kernel.
 
@@ -291,7 +359,9 @@ def run_top1_block4_exact(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     The caller's strict Top1 guard guarantees the fixed shape and strides.
     """
     out = torch.empty((10800, 6, 12, 8), device=x.device, dtype=x.dtype)
-    grid = (triton.cdiv(_mul_stage2_block4_variants_TOP1_ROWS, _mul_stage2_block4_variants_BLOCK_N),)
+    grid = (
+        triton.cdiv(_mul_stage2_block4_variants_TOP1_ROWS, _mul_stage2_block4_variants_BLOCK_N),
+    )
     top1_block4_exact_kernel[grid](
         x,
         y,
@@ -302,11 +372,13 @@ def run_top1_block4_exact(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     )
     return out
 
+
 _mul_stage2_row_variants_TOP1_ROWS = 10800
 
 _mul_stage2_row_variants_ROWS_PER_PROGRAM = 8
 
 _mul_stage2_row_variants_INNER_BLOCK = 576
+
 
 @triton.jit
 def top1_contig_rows_kernel(
@@ -329,6 +401,7 @@ def top1_contig_rows_kernel(
     x_value = tl.load(x_ptr + x_offsets, mask=mask, other=0.0)
     y_value = tl.load(y_ptr + y_offsets, mask=inner < 576, other=0.0)
     tl.store(out_ptr + x_offsets, x_value * y_value, mask=mask)
+
 
 @triton.jit
 def top1_block4_rows_kernel(
@@ -355,6 +428,7 @@ def top1_block4_rows_kernel(
     y_value = tl.load(y_ptr + y_offsets, mask=inner < 576, other=0.0)
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=mask)
 
+
 @triton.jit
 def top1_permuted_rows_kernel(
     x_ptr,
@@ -380,6 +454,7 @@ def top1_permuted_rows_kernel(
     y_value = tl.load(y_ptr + y_offsets, mask=inner < 576, other=0.0)
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=mask)
 
+
 def run_top1_rows(x, y, layout, rows_per_program=_mul_stage2_row_variants_ROWS_PER_PROGRAM):
     import torch
 
@@ -400,12 +475,16 @@ def run_top1_rows(x, y, layout, rows_per_program=_mul_stage2_row_variants_ROWS_P
     )
     return out
 
+
 _mul_stage2_vector_variants_TOP1_ROWS = 10800
 
 _mul_stage2_vector_variants_ROWS_PER_PROGRAM = 8
 
+
 @triton.jit
-def top1_block4_vector_kernel(x_ptr, y_ptr, out_ptr, ROWS: tl.constexpr, N_ROWS: tl.constexpr, ROW_OFFSET: tl.constexpr):
+def top1_block4_vector_kernel(
+    x_ptr, y_ptr, out_ptr, ROWS: tl.constexpr, N_ROWS: tl.constexpr, ROW_OFFSET: tl.constexpr
+):
     pid = tl.program_id(0)
     row_start = ROW_OFFSET + pid * ROWS
     row_group = tl.arange(0, ROWS * 72)[:, None]
@@ -420,8 +499,11 @@ def top1_block4_vector_kernel(x_ptr, y_ptr, out_ptr, ROWS: tl.constexpr, N_ROWS:
     out_offsets = (row_start + row) * 576 + group * 8 + lane
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=row_mask)
 
+
 @triton.jit
-def top1_permuted_vector_kernel(x_ptr, y_ptr, out_ptr, ROWS: tl.constexpr, N_ROWS: tl.constexpr, ROW_OFFSET: tl.constexpr):
+def top1_permuted_vector_kernel(
+    x_ptr, y_ptr, out_ptr, ROWS: tl.constexpr, N_ROWS: tl.constexpr, ROW_OFFSET: tl.constexpr
+):
     pid = tl.program_id(0)
     row_start = ROW_OFFSET + pid * ROWS
     row_lane = tl.arange(0, ROWS * 8)[:, None]
@@ -435,6 +517,7 @@ def top1_permuted_vector_kernel(x_ptr, y_ptr, out_ptr, ROWS: tl.constexpr, N_ROW
     y_value = tl.load(y_ptr + y_offsets)
     out_offsets = (row_start + row) * 576 + group * 8 + lane
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=row_mask)
+
 
 def run_top1_vector(x, y, layout, rows_per_program=_mul_stage2_vector_variants_ROWS_PER_PROGRAM):
     import torch
@@ -451,7 +534,14 @@ def run_top1_vector(x, y, layout, rows_per_program=_mul_stage2_vector_variants_R
         "stride_permuted_last": top1_permuted_vector_kernel,
     }[layout]
     if full_programs:
-        full_kernel[(full_programs,)](x, y, out, ROWS=rows_per_program, N_ROWS=_mul_stage2_vector_variants_TOP1_ROWS, ROW_OFFSET=0)
+        full_kernel[(full_programs,)](
+            x,
+            y,
+            out,
+            ROWS=rows_per_program,
+            N_ROWS=_mul_stage2_vector_variants_TOP1_ROWS,
+            ROW_OFFSET=0,
+        )
     if tail_rows:
         tail_kernel[(1,)](
             x,
@@ -463,11 +553,15 @@ def run_top1_vector(x, y, layout, rows_per_program=_mul_stage2_vector_variants_R
         )
     return out
 
+
 _mul_top10_TOP10_NUMEL = 1 * 6 * 16200 * 192
 
 _mul_top10_TOP10_BLOCK = 8192
 
-_mul_top10_TOP10_TILES = (_mul_top10_TOP10_NUMEL + _mul_top10_TOP10_BLOCK - 1) // _mul_top10_TOP10_BLOCK
+_mul_top10_TOP10_TILES = (
+    _mul_top10_TOP10_NUMEL + _mul_top10_TOP10_BLOCK - 1
+) // _mul_top10_TOP10_BLOCK
+
 
 @triton.jit
 def top10_forward_kernel(
@@ -485,6 +579,7 @@ def top10_forward_kernel(
     scale = tl.load(y_ptr)
     x_value = tl.load(x_ptr + offsets, mask=mask, other=0.0)
     tl.store(out_ptr + offsets, x_value * scale, mask=mask)
+
 
 def top10_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top10(x, y):
@@ -518,11 +613,15 @@ def top10_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         )
     return out
 
+
 _mul_top11_TOP11_NUMEL = 225 * 6 * 72 * 64
 
 _mul_top11_TOP11_BLOCK = 8192
 
-_mul_top11_TOP11_TILES = (_mul_top11_TOP11_NUMEL + _mul_top11_TOP11_BLOCK - 1) // _mul_top11_TOP11_BLOCK
+_mul_top11_TOP11_TILES = (
+    _mul_top11_TOP11_NUMEL + _mul_top11_TOP11_BLOCK - 1
+) // _mul_top11_TOP11_BLOCK
+
 
 @triton.jit
 def top11_forward_kernel(
@@ -540,6 +639,7 @@ def top11_forward_kernel(
     scale = tl.load(y_ptr)
     x_value = tl.load(x_ptr + offsets, mask=mask, other=0.0)
     tl.store(out_ptr + offsets, x_value * scale, mask=mask)
+
 
 def top11_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top11(x, y):
@@ -573,9 +673,11 @@ def top11_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         )
     return out
 
+
 _mul_top1_STAGE2_CONTIG_ROWS = 16
 
 _mul_top1_STAGE2_PERMUTED_ROWS = 8
+
 
 def top1_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top1(x, y):
@@ -607,6 +709,7 @@ def top1_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         rows_per_program=_mul_top1_STAGE2_PERMUTED_ROWS,
     )
 
+
 _mul_top2_TOP2_N = 5400
 
 _mul_top2_TOP2_I = 6
@@ -620,6 +723,7 @@ _mul_top2_BLOCK_N = 5
 _mul_top2_PERMUTED_VECTOR_ROWS = 16
 
 _mul_top2_CONTIGUOUS_BLOCK_N = 15
+
 
 @triton.jit
 def top2_block4_exact_kernel(
@@ -645,6 +749,7 @@ def top2_block4_exact_kernel(
         x_value = tl.load(x_ptr + x_offset)
         tl.store(out_ptr + out_offset, x_value * y_value)
 
+
 @triton.jit
 def top2_permuted_vector_kernel(
     x_ptr,
@@ -667,6 +772,7 @@ def top2_permuted_vector_kernel(
     x_value = tl.load(x_ptr + x_offsets, mask=row_mask, other=0.0)
     y_value = tl.load(y_ptr + y_offsets)
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=row_mask)
+
 
 @triton.jit
 def top2_contiguous_exact_kernel(
@@ -691,6 +797,7 @@ def top2_contiguous_exact_kernel(
         x_value = tl.load(x_ptr + offset)
         tl.store(out_ptr + offset, x_value * y_value)
 
+
 def top2_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top2(x, y):
         raise ValueError(
@@ -705,7 +812,9 @@ def top2_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if x_stride == TOP2_BLOCK4_X_STRIDE:
         grid = (_mul_top2_TOP2_N // _mul_top2_BLOCK_N,)
         top2_block4_exact_kernel[grid](
-            x, y, out,
+            x,
+            y,
+            out,
             BLOCK_N=_mul_top2_BLOCK_N,
             BLOCK_I=_mul_top2_TOP2_I,
             BLOCK_J=_mul_top2_TOP2_J,
@@ -714,9 +823,15 @@ def top2_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
             num_stages=1,
         )
     elif x_stride == TOP2_PERMUTED_X_STRIDE:
-        grid = ((_mul_top2_TOP2_N + _mul_top2_PERMUTED_VECTOR_ROWS - 1) // _mul_top2_PERMUTED_VECTOR_ROWS,)
+        grid = (
+            (_mul_top2_TOP2_N + _mul_top2_PERMUTED_VECTOR_ROWS - 1)
+            // _mul_top2_PERMUTED_VECTOR_ROWS,
+        )
         top2_permuted_vector_kernel[grid](
-            x, y, out, _mul_top2_TOP2_N,
+            x,
+            y,
+            out,
+            _mul_top2_TOP2_N,
             ROWS=_mul_top2_PERMUTED_VECTOR_ROWS,
             num_warps=8,
             num_stages=1,
@@ -724,7 +839,9 @@ def top2_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     else:
         grid = (_mul_top2_TOP2_N // _mul_top2_CONTIGUOUS_BLOCK_N,)
         top2_contiguous_exact_kernel[grid](
-            x, y, out,
+            x,
+            y,
+            out,
             BLOCK_N=_mul_top2_CONTIGUOUS_BLOCK_N,
             BLOCK_I=_mul_top2_TOP2_I,
             BLOCK_J=_mul_top2_TOP2_J,
@@ -736,6 +853,7 @@ def top2_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         raise RuntimeError(f"unexpected Top2 output stride: {tuple(out.stride())}")
     return out
 
+
 _mul_top3_TOP3_N = 1350
 
 _mul_top3_BLOCK4_N = 30
@@ -743,6 +861,7 @@ _mul_top3_BLOCK4_N = 30
 _mul_top3_CONTIGUOUS_N = 15
 
 _mul_top3_FORWARD_ROWS = 8
+
 
 @triton.jit
 def top3_block4_exact_kernel(
@@ -765,6 +884,7 @@ def top3_block4_exact_kernel(
         x_value = tl.load(x_ptr + x_offset)
         tl.store(out_ptr + out_offset, x_value * y_value)
 
+
 @triton.jit
 def top3_contiguous_exact_kernel(
     x_ptr,
@@ -781,6 +901,7 @@ def top3_contiguous_exact_kernel(
         offset = n * 1152 + inner
         x_value = tl.load(x_ptr + offset)
         tl.store(out_ptr + offset, x_value * y_value)
+
 
 @triton.jit
 def top3_permuted_forward_kernel(
@@ -805,6 +926,7 @@ def top3_permuted_forward_kernel(
     x_value = tl.load(x_ptr + x_offsets, mask=mask, other=0.0)
     y_value = tl.load(y_ptr + y_offsets)
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=mask)
+
 
 def top3_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top3(x, y):
@@ -836,6 +958,7 @@ def top3_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         raise RuntimeError(f"unexpected Top3 output stride: {tuple(out.stride())}")
     return out
 
+
 _mul_top4_TOP4_N = 1350
 
 _mul_top4_BLOCK4_N = 10
@@ -843,6 +966,7 @@ _mul_top4_BLOCK4_N = 10
 _mul_top4_CONTIGUOUS_N = 30
 
 _mul_top4_PERMUTED_ROWS = 2
+
 
 @triton.jit
 def top4_block4_exact_kernel(
@@ -865,6 +989,7 @@ def top4_block4_exact_kernel(
         x_value = tl.load(x_ptr + x_offset)
         tl.store(out_ptr + out_offset, x_value * y_value)
 
+
 @triton.jit
 def top4_contiguous_exact_kernel(
     x_ptr,
@@ -881,6 +1006,7 @@ def top4_contiguous_exact_kernel(
         offset = n * 3456 + inner
         x_value = tl.load(x_ptr + offset)
         tl.store(out_ptr + offset, x_value * y_value)
+
 
 @triton.jit
 def top4_permuted_forward_kernel(
@@ -904,6 +1030,7 @@ def top4_permuted_forward_kernel(
     x_value = tl.load(x_ptr + x_offsets, mask=mask, other=0.0)
     y_value = tl.load(y_ptr + y_offsets)
     tl.store(out_ptr + out_offsets, x_value * y_value, mask=mask)
+
 
 def top4_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top4(x, y):
@@ -935,6 +1062,7 @@ def top4_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         raise RuntimeError(f"unexpected Top4 output stride: {tuple(out.stride())}")
     return out
 
+
 _mul_top5_TOP5_GROUPS = 90 * 180
 
 _mul_top5_TOP5_K = 48
@@ -943,11 +1071,16 @@ _mul_top5_TOP5_INNER = _mul_top5_TOP5_GROUPS * _mul_top5_TOP5_K
 
 _mul_top5_TOP5_FORWARD_GROUPS = 16
 
-_mul_top5_TOP5_GROUP_TILES = (_mul_top5_TOP5_GROUPS + _mul_top5_TOP5_FORWARD_GROUPS - 1) // _mul_top5_TOP5_FORWARD_GROUPS
+_mul_top5_TOP5_GROUP_TILES = (
+    _mul_top5_TOP5_GROUPS + _mul_top5_TOP5_FORWARD_GROUPS - 1
+) // _mul_top5_TOP5_FORWARD_GROUPS
 
 _mul_top5_TOP5_CONTIGUOUS_BLOCK = 8192
 
-_mul_top5_TOP5_CONTIGUOUS_TILES = (_mul_top5_TOP5_INNER + _mul_top5_TOP5_CONTIGUOUS_BLOCK - 1) // _mul_top5_TOP5_CONTIGUOUS_BLOCK
+_mul_top5_TOP5_CONTIGUOUS_TILES = (
+    _mul_top5_TOP5_INNER + _mul_top5_TOP5_CONTIGUOUS_BLOCK - 1
+) // _mul_top5_TOP5_CONTIGUOUS_BLOCK
+
 
 @triton.jit
 def top5_block4_a_exact_kernel(x_ptr, y_ptr, out_ptr):
@@ -966,6 +1099,7 @@ def top5_block4_a_exact_kernel(x_ptr, y_ptr, out_ptr):
     x_value = tl.load(x_ptr + x_offset, mask=valid, other=0.0)
     tl.store(out_ptr + out_offset, x_value * y_value, mask=valid)
 
+
 @triton.jit
 def top5_block4_b_exact_kernel(x_ptr, y_ptr, out_ptr):
     """Forward for x stride (3110400,34560,192,1)."""
@@ -983,6 +1117,7 @@ def top5_block4_b_exact_kernel(x_ptr, y_ptr, out_ptr):
     x_value = tl.load(x_ptr + x_offset, mask=valid, other=0.0)
     tl.store(out_ptr + out_offset, x_value * y_value, mask=valid)
 
+
 @triton.jit
 def top5_permuted_forward_kernel(x_ptr, y_ptr, out_ptr):
     """Forward for x stride (3110400,180,1,16200)."""
@@ -998,6 +1133,7 @@ def top5_permuted_forward_kernel(x_ptr, y_ptr, out_ptr):
     x_value = tl.load(x_ptr + x_offset, mask=valid, other=0.0)
     tl.store(out_ptr + out_offset, x_value * y_value, mask=valid)
 
+
 @triton.jit
 def top5_contiguous_rows_kernel(x_ptr, y_ptr, out_ptr):
     """Contiguous forward with a long inner tile and a small n loop."""
@@ -1009,6 +1145,7 @@ def top5_contiguous_rows_kernel(x_ptr, y_ptr, out_ptr):
         offset = n * 777600 + inner
         x_value = tl.load(x_ptr + offset, mask=valid, other=0.0)
         tl.store(out_ptr + offset, x_value * y_value, mask=valid)
+
 
 def top5_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top5(x, y):
@@ -1036,11 +1173,13 @@ def top5_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         raise RuntimeError(f"unexpected Top5 output layout: stride={tuple(out.stride())}")
     return out
 
+
 _mul_top6_TOP6_NUMEL = 3600 * 3 * 72 * 32
 
 _mul_top6_TOP6_BLOCK = 4096
 
 _mul_top6_TOP6_TILES = (_mul_top6_TOP6_NUMEL + _mul_top6_TOP6_BLOCK - 1) // _mul_top6_TOP6_BLOCK
+
 
 @triton.jit
 def top6_forward_kernel(
@@ -1058,6 +1197,7 @@ def top6_forward_kernel(
     scale = tl.load(y_ptr)
     x_value = tl.load(x_ptr + offsets, mask=mask, other=0.0)
     tl.store(out_ptr + offsets, x_value * scale, mask=mask)
+
 
 def top6_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top6(x, y):
@@ -1091,11 +1231,13 @@ def top6_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         )
     return out
 
+
 _mul_top7_TOP7_NUMEL = 900 * 6 * 72 * 32
 
 _mul_top7_TOP7_BLOCK = 8192
 
 _mul_top7_TOP7_TILES = (_mul_top7_TOP7_NUMEL + _mul_top7_TOP7_BLOCK - 1) // _mul_top7_TOP7_BLOCK
+
 
 @triton.jit
 def top7_forward_kernel(
@@ -1113,6 +1255,7 @@ def top7_forward_kernel(
     scale = tl.load(y_ptr)
     x_value = tl.load(x_ptr + offsets, mask=mask, other=0.0)
     tl.store(out_ptr + offsets, x_value * scale, mask=mask)
+
 
 def top7_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top7(x, y):
@@ -1146,11 +1289,13 @@ def top7_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         )
     return out
 
+
 _mul_top8_TOP8_NUMEL = 1 * 69 * 721 * 1440
 
 _mul_top8_TOP8_BLOCK = 8192
 
 _mul_top8_TOP8_TILES = (_mul_top8_TOP8_NUMEL + _mul_top8_TOP8_BLOCK - 1) // _mul_top8_TOP8_BLOCK
+
 
 @triton.jit
 def top8_forward_kernel(
@@ -1168,6 +1313,7 @@ def top8_forward_kernel(
     x_value = tl.load(x_ptr + offsets, mask=mask, other=0.0)
     y_value = tl.load(y_ptr + offsets, mask=mask, other=0.0)
     tl.store(out_ptr + offsets, x_value * y_value, mask=mask)
+
 
 def top8_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top8(x, y):
@@ -1201,11 +1347,13 @@ def top8_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         )
     return out
 
+
 _mul_top9_TOP9_NUMEL = 225 * 6 * 72 * 192
 
 _mul_top9_TOP9_BLOCK = 8192
 
 _mul_top9_TOP9_TILES = (_mul_top9_TOP9_NUMEL + _mul_top9_TOP9_BLOCK - 1) // _mul_top9_TOP9_BLOCK
+
 
 @triton.jit
 def top9_forward_kernel(
@@ -1223,6 +1371,7 @@ def top9_forward_kernel(
     scale = tl.load(y_ptr)
     x_value = tl.load(x_ptr + offsets, mask=mask, other=0.0)
     tl.store(out_ptr + offsets, x_value * scale, mask=mask)
+
 
 def top9_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     if not can_use_top9(x, y):
@@ -1256,6 +1405,7 @@ def top9_forward(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
         )
     return out
 
+
 _MUL_FORWARDS = {
     1: top1_forward,
     2: top2_forward,
@@ -1270,89 +1420,142 @@ _MUL_FORWARDS = {
     11: top11_forward,
 }
 
+
 def fengwu_mul_forward(selection):
     case, x, y = selection
     return _MUL_FORWARDS[case](x, y)
+
 
 # Ascend accepts non-power-of-two arange extents used by Top1-5. Other
 # Triton backends do not. Preserve exact strided address formulas through
 # a power-of-two linear tile; public shape/stride/offset guards are unchanged.
 @libentry()
 @triton.jit
-def mul_portable_layout_kernel(X, Y, O, NUMEL,
-        D0: tl.constexpr, D1: tl.constexpr, D2: tl.constexpr, D3: tl.constexpr,
-        X0: tl.constexpr, X1: tl.constexpr, X2: tl.constexpr, X3: tl.constexpr,
-        Y0: tl.constexpr, Y1: tl.constexpr, Y2: tl.constexpr, Y3: tl.constexpr,
-        BLOCK: tl.constexpr):
+def mul_portable_layout_kernel(
+    X,
+    Y,
+    O,
+    NUMEL,
+    D0: tl.constexpr,
+    D1: tl.constexpr,
+    D2: tl.constexpr,
+    D3: tl.constexpr,
+    X0: tl.constexpr,
+    X1: tl.constexpr,
+    X2: tl.constexpr,
+    X3: tl.constexpr,
+    Y0: tl.constexpr,
+    Y1: tl.constexpr,
+    Y2: tl.constexpr,
+    Y3: tl.constexpr,
+    BLOCK: tl.constexpr,
+):
     i = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
     c0 = i // (D1 * D2 * D3)
     c1 = i // (D2 * D3) % D1
     c2 = i // D3 % D2
     c3 = i % D3
-    x = tl.load(X + c0*X0 + c1*X1 + c2*X2 + c3*X3, mask=i<NUMEL, other=0.0)
-    y = tl.load(Y + c0*Y0 + c1*Y1 + c2*Y2 + c3*Y3, mask=i<NUMEL, other=0.0)
-    tl.store(O+i, x*y, mask=i<NUMEL)
+    x = tl.load(X + c0 * X0 + c1 * X1 + c2 * X2 + c3 * X3, mask=i < NUMEL, other=0.0)
+    y = tl.load(Y + c0 * Y0 + c1 * Y1 + c2 * Y2 + c3 * Y3, mask=i < NUMEL, other=0.0)
+    tl.store(O + i, x * y, mask=i < NUMEL)
+
 
 def mul_portable_layout_forward(x, y):
     out = torch.empty(x.shape, device=x.device, dtype=x.dtype)
-    yd = (1,) * (4-y.ndim) + tuple(y.shape)
-    ys = (0,) * (4-y.ndim) + tuple(y.stride())
-    ys = tuple(s if d > 1 else 0 for d,s in zip(yd,ys))
+    yd = (1,) * (4 - y.ndim) + tuple(y.shape)
+    ys = (0,) * (4 - y.ndim) + tuple(y.stride())
+    ys = tuple(s if d > 1 else 0 for d, s in zip(yd, ys, strict=False))
     with torch_device_fn.device(x.device):
         mul_portable_layout_kernel[(triton.cdiv(x.numel(), 1024),)](
-            x,y,out,x.numel(),*x.shape,*x.stride(),*ys,BLOCK=1024,num_warps=4)
+            x, y, out, x.numel(), *x.shape, *x.stride(), *ys, BLOCK=1024, num_warps=4
+        )
     return out
+
 
 def fengwu_mul_forward(selection):
     case, x, y = selection
     if case <= 5:
-        return mul_portable_layout_forward(x,y)
-    return _MUL_FORWARDS[case](x,y)
+        return mul_portable_layout_forward(x, y)
+    return _MUL_FORWARDS[case](x, y)
 
 
 # Locally verified KernelGen block kernels; original personal optimizations above are preserved.
-import torch, triton
+import torch
+import triton
 import triton.language as tl
 from flag_gems.utils import libentry, tl_extra_shim
 from flag_gems.runtime import torch_device_fn
-kg_erf=tl_extra_shim.erf
-kg_exp=tl_extra_shim.exp
-kg_pow=tl_extra_shim.pow
-@triton.autotune(configs=[triton.Config({'BLOCK_SIZE': 1024}, num_warps=4, num_stages=2), triton.Config({'BLOCK_SIZE': 2048}, num_warps=8, num_stages=2), triton.Config({'BLOCK_SIZE': 4096}, num_warps=8, num_stages=3), triton.Config({'BLOCK_SIZE': 512}, num_warps=2, num_stages=2), triton.Config({'BLOCK_SIZE': 8192}, num_warps=8, num_stages=4)], key=['n_elements'])
+
+kg_erf = tl_extra_shim.erf
+kg_exp = tl_extra_shim.exp
+kg_pow = tl_extra_shim.pow
+
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_SIZE": 1024}, num_warps=4, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 2048}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 4096}, num_warps=8, num_stages=3),
+        triton.Config({"BLOCK_SIZE": 512}, num_warps=2, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 8192}, num_warps=8, num_stages=4),
+    ],
+    key=["n_elements"],
+)
 @triton.jit
 def kg_gelu_gelu_kernel_exact(x_ptr, out_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
     pid = tl.program_id(axis=0)
     offsets = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
     mask = offsets < n_elements
-    x = tl.load(x_ptr + offsets, mask=mask, other=0.0, eviction_policy='evict_last')
+    x = tl.load(x_ptr + offsets, mask=mask, other=0.0, eviction_policy="evict_last")
     x_fp32 = x.to(tl.float32)
-    inv_sqrt2 = 0.7071067811865476
+    inv_sqrt2 = 0.7071067811865476  # noqa: F841 - retain the qualified Triton body
     result = 0.5 * x_fp32 * (1.0 + kg_erf(x_fp32 * 0.7071067811))
     tl.store(out_ptr + offsets, result, mask=mask)
 
-def kg_gelubw_get_autotune_configs():
-    return [triton.Config({'BLOCK_SIZE': 2048}, num_warps=8, num_stages=2), triton.Config({'BLOCK_SIZE': 4096}, num_warps=8, num_stages=3), triton.Config({'BLOCK_SIZE': 1024}, num_warps=4, num_stages=2)]
 
-@triton.autotune(configs=kg_gelubw_get_autotune_configs(), key=['n_elements'])
+def kg_gelubw_get_autotune_configs():
+    return [
+        triton.Config({"BLOCK_SIZE": 2048}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 4096}, num_warps=8, num_stages=3),
+        triton.Config({"BLOCK_SIZE": 1024}, num_warps=4, num_stages=2),
+    ]
+
+
+@triton.autotune(configs=kg_gelubw_get_autotune_configs(), key=["n_elements"])
 @triton.jit
-def kg_gelubw_gelu_backward_none_kernel(grad_output_ptr, input_ptr, grad_input_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
+def kg_gelubw_gelu_backward_none_kernel(
+    grad_output_ptr, input_ptr, grad_input_ptr, n_elements, BLOCK_SIZE: tl.constexpr
+):
     pid = tl.program_id(0)
     offsets = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
     offsets = offsets.to(tl.int64)
     mask = offsets < n_elements
-    grad_out = tl.load(grad_output_ptr + offsets, mask=mask, other=0.0, eviction_policy='evict_last')
-    x = tl.load(input_ptr + offsets, mask=mask, other=0.0, eviction_policy='evict_last')
+    grad_out = tl.load(
+        grad_output_ptr + offsets, mask=mask, other=0.0, eviction_policy="evict_last"
+    )
+    x = tl.load(input_ptr + offsets, mask=mask, other=0.0, eviction_policy="evict_last")
     x_fp32 = x.to(tl.float32)
     grad_out_fp32 = grad_out.to(tl.float32)
     scale1: tl.constexpr = 0.7071067811
     scale2: tl.constexpr = 0.3989422803
-    dydx = scale2 * x_fp32 * kg_exp(-kg_pow(scale1 * x_fp32, 2)) + 0.5 * kg_erf(scale1 * x_fp32) + 0.5
+    dydx = (
+        scale2 * x_fp32 * kg_exp(-kg_pow(scale1 * x_fp32, 2)) + 0.5 * kg_erf(scale1 * x_fp32) + 0.5
+    )
     grad_input = dydx * grad_out_fp32
-    tl.store(grad_input_ptr + offsets, grad_input, mask=mask, eviction_policy='evict_first')
+    tl.store(grad_input_ptr + offsets, grad_input, mask=mask, eviction_policy="evict_first")
 
-@triton.autotune(configs=[triton.Config({'BLOCK_M': 64, 'BLOCK_N': 128}, num_warps=4, num_stages=2), triton.Config({'BLOCK_M': 128, 'BLOCK_N': 128}, num_warps=4, num_stages=2)], key=['M', 'N'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_M": 64, "BLOCK_N": 128}, num_warps=4, num_stages=2),
+        triton.Config({"BLOCK_M": 128, "BLOCK_N": 128}, num_warps=4, num_stages=2),
+    ],
+    key=["M", "N"],
+)
 @triton.jit
-def kg_softbw_softmax_backward_kernel_small_n(out_ptr, out_grad_ptr, in_grad_ptr, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr):
+def kg_softbw_softmax_backward_kernel_small_n(
+    out_ptr, out_grad_ptr, in_grad_ptr, M, N, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr
+):
     pid_m = tl.program_id(0)
     m_offsets = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)
     n_offsets = tl.arange(0, BLOCK_N)
@@ -1364,50 +1567,83 @@ def kg_softbw_softmax_backward_kernel_small_n(out_ptr, out_grad_ptr, in_grad_ptr
     in_grad_tile = out_tile * (out_grad_tile - scale[:, None])
     tl.store(in_grad_ptr + offsets, in_grad_tile, mask=mask)
 
-@triton.autotune(configs=[triton.Config({'BLOCK_SIZE': 2048}, num_warps=8, num_stages=2), triton.Config({'BLOCK_SIZE': 4096}, num_warps=8, num_stages=3), triton.Config({'BLOCK_SIZE': 8192}, num_warps=8, num_stages=3)], key=['n_elements'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_SIZE": 2048}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 4096}, num_warps=8, num_stages=3),
+        triton.Config({"BLOCK_SIZE": 8192}, num_warps=8, num_stages=3),
+    ],
+    key=["n_elements"],
+)
 @triton.jit
-def kg_sub_sub_kernel_contiguous(x_ptr, y_ptr, out_ptr, alpha, n_elements, BLOCK_SIZE: tl.constexpr):
+def kg_sub_sub_kernel_contiguous(
+    x_ptr, y_ptr, out_ptr, alpha, n_elements, BLOCK_SIZE: tl.constexpr
+):
     pid = tl.program_id(0)
     offsets = (pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)).to(tl.int64)
     mask = offsets < n_elements
-    x = tl.load(x_ptr + offsets, mask=mask, eviction_policy='evict_last')
-    y = tl.load(y_ptr + offsets, mask=mask, eviction_policy='evict_last')
+    x = tl.load(x_ptr + offsets, mask=mask, eviction_policy="evict_last")
+    y = tl.load(y_ptr + offsets, mask=mask, eviction_policy="evict_last")
     result = x - y * alpha
     tl.store(out_ptr + offsets, result, mask=mask)
 
-@triton.autotune(configs=[triton.Config({'BLOCK_SIZE': 2048}, num_warps=4, num_stages=2), triton.Config({'BLOCK_SIZE': 4096}, num_warps=8, num_stages=2), triton.Config({'BLOCK_SIZE': 8192}, num_warps=8, num_stages=3), triton.Config({'BLOCK_SIZE': 16384}, num_warps=8, num_stages=4)], key=['n_elements'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_SIZE": 2048}, num_warps=4, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 4096}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 8192}, num_warps=8, num_stages=3),
+        triton.Config({"BLOCK_SIZE": 16384}, num_warps=8, num_stages=4),
+    ],
+    key=["n_elements"],
+)
 @triton.jit
-def kg_add_add_kernel_contiguous(a_ptr, b_ptr, out_ptr, n_elements, alpha, BLOCK_SIZE: tl.constexpr):
+def kg_add_add_kernel_contiguous(
+    a_ptr, b_ptr, out_ptr, n_elements, alpha, BLOCK_SIZE: tl.constexpr
+):
     pid = tl.program_id(0)
     block_start = pid * BLOCK_SIZE
     offsets = block_start + tl.arange(0, BLOCK_SIZE)
     mask = offsets < n_elements
     offsets_i64 = offsets.to(tl.int64)
-    a = tl.load(a_ptr + offsets_i64, mask=mask, eviction_policy='evict_last')
-    b = tl.load(b_ptr + offsets_i64, mask=mask, eviction_policy='evict_last')
+    a = tl.load(a_ptr + offsets_i64, mask=mask, eviction_policy="evict_last")
+    b = tl.load(b_ptr + offsets_i64, mask=mask, eviction_policy="evict_last")
     result = a + b * alpha
     tl.store(out_ptr + offsets_i64, result, mask=mask)
 
-@triton.autotune(configs=[triton.Config({'BLOCK_SIZE': 4096}, num_warps=8, num_stages=2), triton.Config({'BLOCK_SIZE': 8192}, num_warps=8, num_stages=2), triton.Config({'BLOCK_SIZE': 16384}, num_warps=8, num_stages=3)], key=['n_elements'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_SIZE": 4096}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 8192}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 16384}, num_warps=8, num_stages=3),
+    ],
+    key=["n_elements"],
+)
 @triton.jit
 def kg_neg_neg_contiguous_kernel(in_ptr, out_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
     pid = tl.program_id(0)
     offs = (pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)).to(tl.int64)
     mask = offs < n_elements
-    x = tl.load(in_ptr + offs, mask=mask, other=0.0, eviction_policy='evict_last')
+    x = tl.load(in_ptr + offs, mask=mask, other=0.0, eviction_policy="evict_last")
     tl.store(out_ptr + offs, -x, mask=mask)
 
+
 @triton.jit
-def kg_addinplace_add_inplace_compute_kernel(a_ptr, b_ptr, tmp_ptr, n_elements, alpha, BLOCK_SIZE: tl.constexpr):
+def kg_addinplace_add_inplace_compute_kernel(
+    a_ptr, b_ptr, tmp_ptr, n_elements, alpha, BLOCK_SIZE: tl.constexpr
+):
     pid = tl.program_id(axis=0)
     block_start = pid * BLOCK_SIZE
     offsets = block_start + tl.arange(0, BLOCK_SIZE)
     offsets = offsets.to(tl.int64)
     mask = offsets < n_elements
-    a = tl.load(a_ptr + offsets, mask=mask, other=0.0, eviction_policy='evict_last')
-    b = tl.load(b_ptr + offsets, mask=mask, other=0.0, eviction_policy='evict_last')
+    a = tl.load(a_ptr + offsets, mask=mask, other=0.0, eviction_policy="evict_last")
+    b = tl.load(b_ptr + offsets, mask=mask, other=0.0, eviction_policy="evict_last")
     result = a + b * alpha
     tl.store(tmp_ptr + offsets, result, mask=mask)
+
 
 @triton.jit
 def kg_addinplace_add_inplace_copy_kernel(tmp_ptr, a_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
@@ -1416,10 +1652,18 @@ def kg_addinplace_add_inplace_copy_kernel(tmp_ptr, a_ptr, n_elements, BLOCK_SIZE
     offsets = block_start + tl.arange(0, BLOCK_SIZE)
     offsets = offsets.to(tl.int64)
     mask = offsets < n_elements
-    val = tl.load(tmp_ptr + offsets, mask=mask, other=0.0, eviction_policy='evict_last')
+    val = tl.load(tmp_ptr + offsets, mask=mask, other=0.0, eviction_policy="evict_last")
     tl.store(a_ptr + offsets, val, mask=mask)
 
-@triton.autotune(configs=[triton.Config({'BLOCK_SIZE': 2048}, num_warps=4, num_stages=2), triton.Config({'BLOCK_SIZE': 4096}, num_warps=8, num_stages=3), triton.Config({'BLOCK_SIZE': 8192}, num_warps=8, num_stages=4)], key=['n_elements'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_SIZE": 2048}, num_warps=4, num_stages=2),
+        triton.Config({"BLOCK_SIZE": 4096}, num_warps=8, num_stages=3),
+        triton.Config({"BLOCK_SIZE": 8192}, num_warps=8, num_stages=4),
+    ],
+    key=["n_elements"],
+)
 @triton.jit
 def kg_stack_copy_kernel_optimized(in_ptr, out_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
     pid = tl.program_id(0)
@@ -1427,12 +1671,38 @@ def kg_stack_copy_kernel_optimized(in_ptr, out_ptr, n_elements, BLOCK_SIZE: tl.c
     offsets = block_start + tl.arange(0, BLOCK_SIZE)
     offsets = offsets.to(tl.int64)
     mask = offsets < n_elements
-    x = tl.load(in_ptr + offsets, mask=mask, eviction_policy='evict_last')
+    x = tl.load(in_ptr + offsets, mask=mask, eviction_policy="evict_last")
     tl.store(out_ptr + offsets, x, mask=mask)
 
-@triton.autotune(configs=[triton.Config({'BLOCK_M': 128, 'BLOCK_N': 128, 'BLOCK_K': 32}, num_warps=4, num_stages=3), triton.Config({'BLOCK_M': 128, 'BLOCK_N': 256, 'BLOCK_K': 32}, num_warps=8, num_stages=3), triton.Config({'BLOCK_M': 256, 'BLOCK_N': 128, 'BLOCK_K': 32}, num_warps=8, num_stages=3)], key=['M', 'N', 'K'])
+
+@triton.autotune(
+    configs=[
+        triton.Config({"BLOCK_M": 128, "BLOCK_N": 128, "BLOCK_K": 32}, num_warps=4, num_stages=3),
+        triton.Config({"BLOCK_M": 128, "BLOCK_N": 256, "BLOCK_K": 32}, num_warps=8, num_stages=3),
+        triton.Config({"BLOCK_M": 256, "BLOCK_N": 128, "BLOCK_K": 32}, num_warps=8, num_stages=3),
+    ],
+    key=["M", "N", "K"],
+)
 @triton.jit
-def kg_mm_mm_kernel(A, B, C, M: tl.constexpr, N: tl.constexpr, K: tl.constexpr, stride_am: tl.constexpr, stride_ak: tl.constexpr, stride_bk: tl.constexpr, stride_bn: tl.constexpr, stride_cm: tl.constexpr, stride_cn: tl.constexpr, dot_out_dtype: tl.constexpr, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr, GROUP_M: tl.constexpr):
+def kg_mm_mm_kernel(
+    A,
+    B,
+    C,
+    M: tl.constexpr,
+    N: tl.constexpr,
+    K: tl.constexpr,
+    stride_am: tl.constexpr,
+    stride_ak: tl.constexpr,
+    stride_bk: tl.constexpr,
+    stride_bn: tl.constexpr,
+    stride_cm: tl.constexpr,
+    stride_cn: tl.constexpr,
+    dot_out_dtype: tl.constexpr,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+    BLOCK_K: tl.constexpr,
+    GROUP_M: tl.constexpr,
+):
     pid = tl.program_id(0)
     grid_m = tl.cdiv(M, BLOCK_M)
     grid_n = tl.cdiv(N, BLOCK_N)
@@ -1453,8 +1723,12 @@ def kg_mm_mm_kernel(A, B, C, M: tl.constexpr, N: tl.constexpr, K: tl.constexpr, 
         k_start = k * BLOCK_K
         rk_cur = k_start + tl.arange(0, BLOCK_K)
         mask_k = rk_cur < K
-        a = tl.load(A_base, mask=mask_m[:, None] & mask_k[None, :], other=0.0, eviction_policy='evict_last')
-        b = tl.load(B_base, mask=mask_k[:, None] & mask_n[None, :], other=0.0, eviction_policy='evict_last')
+        a = tl.load(
+            A_base, mask=mask_m[:, None] & mask_k[None, :], other=0.0, eviction_policy="evict_last"
+        )
+        b = tl.load(
+            B_base, mask=mask_k[:, None] & mask_n[None, :], other=0.0, eviction_policy="evict_last"
+        )
         acc = tl.dot(a, b, acc=acc, out_dtype=dot_out_dtype, allow_tf32=False)
         A_base += BLOCK_K * stride_ak
         B_base += BLOCK_K * stride_bk
@@ -1465,12 +1739,20 @@ def kg_mm_mm_kernel(A, B, C, M: tl.constexpr, N: tl.constexpr, K: tl.constexpr, 
     mask = mask_m[:, None] & mask_n[None, :]
     tl.store(C_ptr, acc, mask=mask)
 
-def kg_mean_mean_autotune_configs():
-    return [triton.Config({'BLOCK_K': 2048}, num_warps=8, num_stages=2), triton.Config({'BLOCK_K': 4096}, num_warps=8, num_stages=2), triton.Config({'BLOCK_K': 8192}, num_warps=16, num_stages=2)]
 
-@triton.autotune(configs=kg_mean_mean_autotune_configs(), key=['K', 'N'])
+def kg_mean_mean_autotune_configs():
+    return [
+        triton.Config({"BLOCK_K": 2048}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_K": 4096}, num_warps=8, num_stages=2),
+        triton.Config({"BLOCK_K": 8192}, num_warps=16, num_stages=2),
+    ]
+
+
+@triton.autotune(configs=kg_mean_mean_autotune_configs(), key=["K", "N"])
 @triton.jit
-def kg_mean_mean_dim_non_inner_contiguous_kernel(X, Mean, K, N: tl.constexpr, BLOCK_K: tl.constexpr):
+def kg_mean_mean_dim_non_inner_contiguous_kernel(
+    X, Mean, K, N: tl.constexpr, BLOCK_K: tl.constexpr
+):
     pid_m = tl.program_id(0)
     pid_k = tl.program_id(1)
     k_start = pid_k * BLOCK_K
@@ -1480,114 +1762,182 @@ def kg_mean_mean_dim_non_inner_contiguous_kernel(X, Mean, K, N: tl.constexpr, BL
     acc = tl.zeros([BLOCK_K], dtype=tl.float32)
     for n in range(0, N):
         offset = base + n * K + k.to(tl.int64)
-        value = tl.load(X + offset, mask=k_mask, other=0.0, eviction_policy='evict_last')
+        value = tl.load(X + offset, mask=k_mask, other=0.0, eviction_policy="evict_last")
         acc += value.to(tl.float32)
     out_offset = (pid_m * K).to(tl.int64) + k.to(tl.int64)
     tl.store(Mean + out_offset, acc / N, mask=k_mask)
 
+
 def kg_gelu_forward(x):
     out = torch.empty_like(x)
-    kg_gelu_gelu_kernel_exact[lambda meta: (triton.cdiv(x.numel(), meta['BLOCK_SIZE']),)](x, out, x.numel())
+    kg_gelu_gelu_kernel_exact[lambda meta: (triton.cdiv(x.numel(), meta["BLOCK_SIZE"]),)](
+        x, out, x.numel()
+    )
     return out
+
 
 def kg_gelu_backward_forward(grad, x):
     out = torch.empty_like(x)
-    kg_gelubw_gelu_backward_none_kernel[lambda meta: (triton.cdiv(x.numel(), meta['BLOCK_SIZE']),)](grad, x, out, x.numel())
+    kg_gelubw_gelu_backward_none_kernel[lambda meta: (triton.cdiv(x.numel(), meta["BLOCK_SIZE"]),)](
+        grad, x, out, x.numel()
+    )
     return out
+
 
 def kg_softmax_backward_forward(grad, out, dim, input_dtype):
     n = out.shape[-1]
     m = out.numel() // n
     result = torch.empty_like(out, dtype=input_dtype)
-    kg_softbw_softmax_backward_kernel_small_n[lambda meta: (triton.cdiv(m, meta['BLOCK_M']), 1, 1)](out, grad, result, m, n)
+    kg_softbw_softmax_backward_kernel_small_n[lambda meta: (triton.cdiv(m, meta["BLOCK_M"]), 1, 1)](
+        out, grad, result, m, n
+    )
     return result
+
 
 def kg_sub_forward(a, b, alpha=1):
     out = torch.empty_like(a)
-    kg_sub_sub_kernel_contiguous[lambda meta: (triton.cdiv(a.numel(), meta['BLOCK_SIZE']),)](a, b, out, float(alpha), a.numel())
+    kg_sub_sub_kernel_contiguous[lambda meta: (triton.cdiv(a.numel(), meta["BLOCK_SIZE"]),)](
+        a, b, out, float(alpha), a.numel()
+    )
     return out
+
 
 def kg_add_forward(a, b, alpha=1):
     out = torch.empty_like(a)
-    kg_add_add_kernel_contiguous[lambda meta: (triton.cdiv(a.numel(), meta['BLOCK_SIZE']),)](a, b, out, a.numel(), alpha)
+    kg_add_add_kernel_contiguous[lambda meta: (triton.cdiv(a.numel(), meta["BLOCK_SIZE"]),)](
+        a, b, out, a.numel(), alpha
+    )
     return out
+
 
 def kg_neg_forward(a):
     out = torch.empty_like(a)
-    kg_neg_neg_contiguous_kernel[lambda meta: (triton.cdiv(a.numel(), meta['BLOCK_SIZE']),)](a, out, a.numel())
+    kg_neg_neg_contiguous_kernel[lambda meta: (triton.cdiv(a.numel(), meta["BLOCK_SIZE"]),)](
+        a, out, a.numel()
+    )
     return out
+
 
 def kg_add_inplace_forward(a, b, alpha=1):
     temporary = torch.empty_like(a)
     block = max(2048, triton.next_power_of_2(triton.cdiv(a.numel(), 65535)))
     grid = (triton.cdiv(a.numel(), block),)
-    kg_addinplace_add_inplace_compute_kernel[grid](a, b, temporary, a.numel(), alpha, BLOCK_SIZE=block)
+    kg_addinplace_add_inplace_compute_kernel[grid](
+        a, b, temporary, a.numel(), alpha, BLOCK_SIZE=block
+    )
     kg_addinplace_add_inplace_copy_kernel[grid](temporary, a, a.numel(), BLOCK_SIZE=block)
     return a
 
+
 def kg_stack_forward(tensors):
-    out = torch.empty((len(tensors), *tensors[0].shape), device=tensors[0].device, dtype=tensors[0].dtype)
+    out = torch.empty(
+        (len(tensors), *tensors[0].shape), device=tensors[0].device, dtype=tensors[0].dtype
+    )
     for index, tensor in enumerate(tensors):
-        kg_stack_copy_kernel_optimized[lambda meta: (triton.cdiv(tensor.numel(), meta['BLOCK_SIZE']),)](tensor, out[index], tensor.numel())
+        kg_stack_copy_kernel_optimized[
+            lambda meta, tensor=tensor: (triton.cdiv(tensor.numel(), meta["BLOCK_SIZE"]),)
+        ](tensor, out[index], tensor.numel())
     return out
+
 
 def kg_mm_forward(a, b):
     m, k = a.shape
     n = b.shape[1]
     out = torch.empty((m, n), device=a.device, dtype=torch.float32)
-    kg_mm_mm_kernel[lambda meta: (triton.cdiv(m, meta['BLOCK_M']) * triton.cdiv(n, meta['BLOCK_N']),)](a, b, out, m, n, k, *a.stride(), *b.stride(), *out.stride(), dot_out_dtype=tl.float32, GROUP_M=8)
+    kg_mm_mm_kernel[
+        lambda meta: (triton.cdiv(m, meta["BLOCK_M"]) * triton.cdiv(n, meta["BLOCK_N"]),)
+    ](
+        a,
+        b,
+        out,
+        m,
+        n,
+        k,
+        *a.stride(),
+        *b.stride(),
+        *out.stride(),
+        dot_out_dtype=tl.float32,
+        GROUP_M=8,
+    )
     return out
+
 
 def kg_mean_forward(x):
     m, n, h, w = x.shape
     k = h * w
     out = torch.empty((m, h, w), device=x.device, dtype=x.dtype)
-    kg_mean_mean_dim_non_inner_contiguous_kernel[lambda meta: (m, triton.cdiv(k, meta['BLOCK_K']))](x, out, k, N=n)
+    kg_mean_mean_dim_non_inner_contiguous_kernel[lambda meta: (m, triton.cdiv(k, meta["BLOCK_K"]))](
+        x, out, k, N=n
+    )
     return out
 
+
 @triton.jit
-def kg_addinplace_direct_kernel(a,b,n,alpha:tl.constexpr,BLOCK_SIZE:tl.constexpr):
-    off=tl.program_id(0)*BLOCK_SIZE+tl.arange(0,BLOCK_SIZE)
-    x=tl.load(a+off,off<n,other=0)
-    y=tl.load(b+off,off<n,other=0)
-    tl.store(a+off,x+y*alpha,off<n)
-def kg_add_direct_forward(a,b,alpha=1):
-    kg_addinplace_direct_kernel[(triton.cdiv(a.numel(),4096),)](a,b,a.numel(),alpha,BLOCK_SIZE=4096,num_warps=4)
+def kg_addinplace_direct_kernel(a, b, n, alpha: tl.constexpr, BLOCK_SIZE: tl.constexpr):
+    off = tl.program_id(0) * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    x = tl.load(a + off, off < n, other=0)
+    y = tl.load(b + off, off < n, other=0)
+    tl.store(a + off, x + y * alpha, off < n)
+
+
+def kg_add_direct_forward(a, b, alpha=1):
+    kg_addinplace_direct_kernel[(triton.cdiv(a.numel(), 4096),)](
+        a, b, a.numel(), alpha, BLOCK_SIZE=4096, num_warps=4
+    )
     return a
-def kg_gelu_backward_nofma_forward(grad,x):
-    out=torch.empty_like(x)
-    kg_gelubw_gelu_backward_none_kernel[lambda meta:(triton.cdiv(x.numel(),meta['BLOCK_SIZE']),)](grad,x,out,x.numel(),enable_fp_fusion=False)
+
+
+def kg_gelu_backward_nofma_forward(grad, x):
+    out = torch.empty_like(x)
+    kg_gelubw_gelu_backward_none_kernel[lambda meta: (triton.cdiv(x.numel(), meta["BLOCK_SIZE"]),)](
+        grad, x, out, x.numel(), enable_fp_fusion=False
+    )
     return out
+
 
 # Launch under the input device without synchronizing or moving tensors.
 from functools import wraps as _kg_wraps
+
+
 def _kg_device_guard(function):
     @_kg_wraps(function)
-    def guarded(first,*args,**kwargs):
-        tensor=first[0] if isinstance(first,(list,tuple)) else first
+    def guarded(first, *args, **kwargs):
+        tensor = first[0] if isinstance(first, list | tuple) else first
         with torch_device_fn.device(tensor.device):
-            return function(first,*args,**kwargs)
+            return function(first, *args, **kwargs)
+
     return guarded
+
+
 for _kg_name in tuple(globals()):
-    if _kg_name.startswith('kg_') and _kg_name.endswith('_forward'):
-        globals()[_kg_name]=_kg_device_guard(globals()[_kg_name])
+    if _kg_name.startswith("kg_") and _kg_name.endswith("_forward"):
+        globals()[_kg_name] = _kg_device_guard(globals()[_kg_name])
 
 # Supplementary locally verified KernelGen entry wrappers.
 
-def kg_extra_addmm_forward(*args,**kwargs):
-    from flag_gems.fengwu_kernelgen_extra import _kgx_addmmrun
-    return _kgx_addmmrun(*args,**kwargs)
 
-def kg_extra_bmm_forward(*args,**kwargs):
+def kg_extra_addmm_forward(*args, **kwargs):
+    from flag_gems.fengwu_kernelgen_extra import _kgx_addmmrun
+
+    return _kgx_addmmrun(*args, **kwargs)
+
+
+def kg_extra_bmm_forward(*args, **kwargs):
     from flag_gems.fengwu_kernelgen_extra import _kgx_bmmrun
-    return _kgx_bmmrun(*args,**kwargs)
+
+    return _kgx_bmmrun(*args, **kwargs)
+
 
 # Locally validated deep KernelGen entry wrappers.
 
-def kg_deep_mul_forward(*args,**kwargs):
-    from flag_gems.fengwu_kernelgen_deep import _kgx_mulrun
-    return _kgx_mulrun(*args,**kwargs)
 
-def kg_deep_copy_forward(*args,**kwargs):
+def kg_deep_mul_forward(*args, **kwargs):
+    from flag_gems.fengwu_kernelgen_deep import _kgx_mulrun
+
+    return _kgx_mulrun(*args, **kwargs)
+
+
+def kg_deep_copy_forward(*args, **kwargs):
     from flag_gems.fengwu_kernelgen_deep import _kgx_copy_run
-    return _kgx_copy_run(*args,**kwargs)
+
+    return _kgx_copy_run(*args, **kwargs)

@@ -3,14 +3,16 @@
 Native Linear/FA are not claimed as FlagGems. No changes to installed packages,
 training, parameter values, FP32 storage, or AMP. OFF restores the original path.
 """
+
 from __future__ import annotations
+
 import ctypes
 import hashlib
 import json
 import os
-from pathlib import Path
 import socket
 import tempfile
+from pathlib import Path
 
 
 def configure(model, initial_input, means, stds, runtime, flag_gems_status):
@@ -26,9 +28,12 @@ def configure(model, initial_input, means, stds, runtime, flag_gems_status):
         return None
     import numpy as np
     import torch
+
     if model.training or tuple(initial_input.shape) != (1, 138, 721, 1440):
         raise RuntimeError("Validated Ascend profile requires eval and [1,138,721,1440]")
-    if initial_input.dtype != torch.float32 or {p.dtype for p in model.parameters()} != {torch.float32}:
+    if initial_input.dtype != torch.float32 or {p.dtype for p in model.parameters()} != {
+        torch.float32
+    }:
         raise RuntimeError("Validated Ascend profile requires FP32 input/parameters")
     if torch.is_autocast_enabled("npu"):
         raise RuntimeError("Validated Ascend profile requires AMP off")
@@ -46,7 +51,8 @@ def configure(model, initial_input, means, stds, runtime, flag_gems_status):
     generated = cache / "generated"
     generated.mkdir(parents=True, exist_ok=True)
     private = Path(tempfile.mkdtemp(prefix=f"{socket.gethostname()}_{os.getpid()}_", dir=generated))
-    from . import rope_tiled, attention_fused, linear_selected, linear_expanded, rope_qk
+    from . import attention_fused, linear_expanded, linear_selected, rope_qk, rope_tiled
+
     pointers = {name: p.data_ptr() for name, p in model.named_parameters()}
     for module in model.modules():
         for attribute in ("scale", "sin1", "cos1", "sin2", "cos2"):
@@ -80,6 +86,7 @@ def configure(model, initial_input, means, stds, runtime, flag_gems_status):
 
     class Profile:
         preparation_iterations = 3
+
         def __init__(self):
             self.library = library
             self.means = np.ascontiguousarray(means)
@@ -88,27 +95,44 @@ def configure(model, initial_input, means, stds, runtime, flag_gems_status):
                 raise RuntimeError("Host denormalization requires original FP64 constants")
             if self.means.size != 69 or self.stds.size != 69:
                 raise RuntimeError("Host denormalization requires 69 channels")
+
         def denormalize(self, raw):
-            if raw.dtype != np.float32 or raw.shape != (1, 69, 721, 1440) or not raw.flags.c_contiguous:
+            if (
+                raw.dtype != np.float32
+                or raw.shape != (1, 69, 721, 1440)
+                or not raw.flags.c_contiguous
+            ):
                 raise RuntimeError("Unexpected prediction contract in CPU denormalization")
             result = np.empty(raw.shape, dtype=np.float64)
-            function(raw.ctypes.data, self.stds.ctypes.data, self.means.ctypes.data,
-                     result.ctypes.data, 69, 721 * 1440, 2)
+            function(
+                raw.ctypes.data,
+                self.stds.ctypes.data,
+                self.means.ctypes.data,
+                result.ctypes.data,
+                69,
+                721 * 1440,
+                2,
+            )
             return result
+
         def evidence(self):
             return {
-                "state": "enabled", "profile": "ascend_v7_20261016",
+                "state": "enabled",
+                "profile": "ascend_v7_20261016",
                 "generated_sources": str(private),
                 "matmul_hf32": bool(torch.npu.matmul.allow_hf32),
                 "conv_hf32": bool(torch.npu.conv.allow_hf32),
-                "model_dtype": "FP32", "AMP": False,
+                "model_dtype": "FP32",
+                "AMP": False,
                 "host_denorm": "FP64 mul then add; no FMA; 2 CPU threads",
-                "native_linear_calls": sum(linear_selected.HITS.values()) + sum(linear_expanded.HITS.values()),
+                "native_linear_calls": sum(linear_selected.HITS.values())
+                + sum(linear_expanded.HITS.values()),
                 "native_fa_calls": sum(attention_fused.HITS.values()),
                 "direct_qk_calls": sum(rope_qk.HITS.values()),
                 "rope_contract_checks": rope_tiled.CHECKS,
                 "coverage_scope": "native FA/Linear and custom RoPE are NOT claimed as FlagGems; remaining genuine FG paths retained",
             }
+
     profile = Profile()
     model._fengwu_ascend_infer_opt = profile
     print("[AscendInferenceOpt] " + json.dumps(profile.evidence()), flush=True)

@@ -7,6 +7,7 @@ Optimizations over the semantic seed:
   * Flat contiguous indexing, streaming eviction hints, in-place single pass.
   * enable_fp_fusion=False preserved for strict FP32 semantics.
 """
+
 import torch
 import triton
 import triton.language as tl

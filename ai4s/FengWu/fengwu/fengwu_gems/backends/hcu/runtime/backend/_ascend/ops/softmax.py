@@ -102,9 +102,7 @@ def softmax_kernel_inner(
         offset = pid_m * N + n_offsets
         input_ptrs = input_ptr + offset
         mask = n_offsets < N
-        inp = tl.load(input_ptrs, mask=mask, other=-float("inf")).to(
-            output_ptr.dtype.element_ty
-        )
+        inp = tl.load(input_ptrs, mask=mask, other=-float("inf")).to(output_ptr.dtype.element_ty)
         m = tl.max(inp, 0)
         e = tl.exp(inp - m)
         z = tl.sum(e, 0)
@@ -259,9 +257,9 @@ def softmax_backward_kernel_inner(
             n_offsets = tl.arange(0, TILE_N) + off
             offsets = m_offsets[:, None] * N + n_offsets
             mask = (m_offsets[:, None] < M) & (n_offsets < N)
-            out_tile = tl.load(
-                out_ptr + offsets, mask=mask, eviction_policy="evict_last"
-            ).to(tl.float32)
+            out_tile = tl.load(out_ptr + offsets, mask=mask, eviction_policy="evict_last").to(
+                tl.float32
+            )
             out_grad_tile = tl.load(out_grad_ptr + offsets, mask=mask).to(tl.float32)
             # scale += out_tile * out_grad_tile
             scale += tl.sum(out_tile * out_grad_tile, axis=1)
@@ -273,9 +271,9 @@ def softmax_backward_kernel_inner(
             n_offsets = tl.arange(0, TILE_N) + off
             offsets = m_offsets[:, None] * N + n_offsets
             mask = (m_offsets[:, None] < M) & (n_offsets < N)
-            out_tile = tl.load(
-                out_ptr + offsets, mask=mask, eviction_policy="evict_first"
-            ).to(tl.float32)
+            out_tile = tl.load(out_ptr + offsets, mask=mask, eviction_policy="evict_first").to(
+                tl.float32
+            )
             out_grad_tile = tl.load(out_grad_ptr + offsets, mask=mask).to(tl.float32)
             in_grad_tile = out_tile * (out_grad_tile - scale[:, None])
             tl.store(in_grad_ptr + offsets, in_grad_tile, mask=mask)
@@ -356,9 +354,7 @@ def softmax_backward(grad_output, output, dim, input_dtype):
     with torch_device_fn.device(in_grad.device):
         if K > 1:
             grid = lambda meta: (M, triton.cdiv(K, meta["TILE_K"]), 1)
-            softmax_backward_kernel_non_inner[grid](
-                output, grad_output, in_grad, M, N, K
-            )
+            softmax_backward_kernel_non_inner[grid](output, grad_output, in_grad, M, N, K)
         else:
             grid = lambda meta: (triton.cdiv(M, meta["TILE_M"]), 1, 1)
             softmax_backward_kernel_inner[grid](output, grad_output, in_grad, M, N)
@@ -383,9 +379,7 @@ def softmax_backward_out(grad_output, output, dim, input_dtype, *, grad_input):
     with torch_device_fn.device(grad_input.device):
         if K > 1:
             grid = lambda meta: (M, triton.cdiv(K, meta["TILE_K"]), 1)
-            softmax_backward_kernel_non_inner[grid](
-                output, grad_output, grad_input, M, N, K
-            )
+            softmax_backward_kernel_non_inner[grid](output, grad_output, grad_input, M, N, K)
         else:
             grid = lambda meta: (triton.cdiv(M, meta["TILE_M"]), 1, 1)
             softmax_backward_kernel_inner[grid](output, grad_output, grad_input, M, N)

@@ -17,6 +17,7 @@ def rne(x):
     rounded = bits + 4095 + (bits >> 13 & 1) & 4294959104
     return tl.where(bits & 2139095040 == 2139095040, bits, rounded).to(tl.float32, bitcast=True)
 
+
 @triton.jit
 def round_kernel(X, Y, N: tl.constexpr, B: tl.constexpr):
     i = tl.program_id(0) * B + tl.arange(0, B)
@@ -26,8 +27,9 @@ def round_kernel(X, Y, N: tl.constexpr, B: tl.constexpr):
     y = tl.where(bits & 2139095040 == 2139095040, bits, rounded).to(tl.float32, bitcast=True)
     tl.store(Y + i, y, i < N)
 
+
 def round_tensor(x):
-    assert x.device.type == 'musa' and x.dtype == torch.float32
+    assert x.device.type == "musa" and x.dtype == torch.float32
     if x.ndim >= 2 and x.stride(-2) == 1 and x.transpose(-2, -1).is_contiguous():
         return round_tensor(x.transpose(-2, -1)).transpose(-2, -1)
     x = x.contiguous()
@@ -35,8 +37,25 @@ def round_tensor(x):
     round_kernel[triton.cdiv(x.numel(), 4096),](x, out, x.numel(), 4096, num_warps=4)
     return out
 
+
 @triton.jit
-def window_fused_pack_kernel_rne(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr, WH: tl.constexpr, WW: tl.constexpr, DH: tl.constexpr, DW: tl.constexpr, SH: tl.constexpr, SW: tl.constexpr, S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr, TILE: tl.constexpr):
+def window_fused_pack_kernel_rne(
+    X,
+    Y,
+    H: tl.constexpr,
+    W: tl.constexpr,
+    C: tl.constexpr,
+    WH: tl.constexpr,
+    WW: tl.constexpr,
+    DH: tl.constexpr,
+    DW: tl.constexpr,
+    SH: tl.constexpr,
+    SW: tl.constexpr,
+    S0: tl.constexpr,
+    S1: tl.constexpr,
+    S2: tl.constexpr,
+    TILE: tl.constexpr,
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < H * W * C
     c = i % C
@@ -50,8 +69,25 @@ def window_fused_pack_kernel_rne(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.c
     v = tl.load(X + h * S0 + w * S1 + c * S2, ok, other=0)
     tl.store(Y + i, rne(v), ok)
 
+
 @triton.jit
-def window_fused_unpack_kernel_rne(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl.constexpr, WH: tl.constexpr, WW: tl.constexpr, DH: tl.constexpr, DW: tl.constexpr, SH: tl.constexpr, SW: tl.constexpr, NH: tl.constexpr, SRC_N: tl.constexpr, SRC_D: tl.constexpr, TILE: tl.constexpr):
+def window_fused_unpack_kernel_rne(
+    X,
+    Y,
+    H: tl.constexpr,
+    W: tl.constexpr,
+    C: tl.constexpr,
+    WH: tl.constexpr,
+    WW: tl.constexpr,
+    DH: tl.constexpr,
+    DW: tl.constexpr,
+    SH: tl.constexpr,
+    SW: tl.constexpr,
+    NH: tl.constexpr,
+    SRC_N: tl.constexpr,
+    SRC_D: tl.constexpr,
+    TILE: tl.constexpr,
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < H * W * C
     c = i % C
@@ -68,8 +104,11 @@ def window_fused_unpack_kernel_rne(X, Y, H: tl.constexpr, W: tl.constexpr, C: tl
     v = tl.load(X + src, ok, other=0)
     tl.store(Y + i, rne(v), ok)
 
+
 @triton.jit
-def rope_pair_value_kernel_rne(X, Y, B: tl.constexpr, NH: tl.constexpr, N: tl.constexpr, D: tl.constexpr, TILE: tl.constexpr):
+def rope_pair_value_kernel_rne(
+    X, Y, B: tl.constexpr, NH: tl.constexpr, N: tl.constexpr, D: tl.constexpr, TILE: tl.constexpr
+):
     i = tl.program_id(0) * TILE + tl.arange(0, TILE)
     ok = i < B * NH * N * D
     c = i % D
@@ -79,8 +118,23 @@ def rope_pair_value_kernel_rne(X, Y, B: tl.constexpr, NH: tl.constexpr, N: tl.co
     v = tl.load(X + b * N * 3 * NH * D + t * 3 * NH * D + 2 * NH * D + h * D + c, ok, other=0)
     tl.store(Y + i, rne(v), ok)
 
+
 @triton.jit
-def round2_rope_scale_paired_rne(QKV, Q, K, S1, C1, S2, C2, SCALE, B: tl.constexpr, NH: tl.constexpr, N: tl.constexpr, D: tl.constexpr, TILE: tl.constexpr):
+def round2_rope_scale_paired_rne(
+    QKV,
+    Q,
+    K,
+    S1,
+    C1,
+    S2,
+    C2,
+    SCALE,
+    B: tl.constexpr,
+    NH: tl.constexpr,
+    N: tl.constexpr,
+    D: tl.constexpr,
+    TILE: tl.constexpr,
+):
     z = tl.program_id(0) * TILE + tl.arange(0, TILE)
     quarter: tl.constexpr = D // 4
     valid = z < B * NH * N * quarter
@@ -114,8 +168,21 @@ def round2_rope_scale_paired_rne(QKV, Q, K, S1, C1, S2, C2, SCALE, B: tl.constex
     tl.store(K + dst + 2 * quarter, rne(ka2 * c1 + ka * s1), valid)
     tl.store(K + dst + 3 * quarter, rne(kb2 * c2 + kb * s2), valid)
 
+
 @triton.jit
-def round2_selected_norm_kernel_rne(A, B, W, BIAS, R, Y, ROWS: tl.constexpr, C: tl.constexpr, EPS: tl.constexpr, BR: tl.constexpr, BC: tl.constexpr):
+def round2_selected_norm_kernel_rne(
+    A,
+    B,
+    W,
+    BIAS,
+    R,
+    Y,
+    ROWS: tl.constexpr,
+    C: tl.constexpr,
+    EPS: tl.constexpr,
+    BR: tl.constexpr,
+    BC: tl.constexpr,
+):
     row = tl.program_id(0) * BR + tl.arange(0, BR)
     col = tl.arange(0, BC)
     valid = (row[:, None] < ROWS) & (col[None, :] < C)
@@ -132,12 +199,13 @@ def round2_selected_norm_kernel_rne(A, B, W, BIAS, R, Y, ROWS: tl.constexpr, C: 
     out = normalized * weight[None, :] + bias[None, :]
     tl.store(Y + row[:, None] * C + col[None, :], rne(out), valid)
 
+
 @triton.jit
 def masked_softmax_kernel_rne(X, M, Y, ROWS: tl.constexpr, NH: tl.constexpr, BR: tl.constexpr):
     r = tl.program_id(0) * BR + tl.arange(0, BR)
     c = tl.arange(0, 128)
     ok = (r[:, None] < ROWS) & (c[None, :] < 72)
-    a = tl.load(X + r[:, None] * 72 + c[None, :], ok, other=-float('inf'))
+    a = tl.load(X + r[:, None] * 72 + c[None, :], ok, other=-float("inf"))
     b = r // (NH * 72)
     q = r % 72
     m = tl.load(M + b[:, None] * 72 * 72 + q[:, None] * 72 + c[None, :], ok, other=0)
@@ -146,15 +214,17 @@ def masked_softmax_kernel_rne(X, M, Y, ROWS: tl.constexpr, NH: tl.constexpr, BR:
     out = p / tl.sum(p, 1)[:, None]
     tl.store(Y + r[:, None] * 72 + c[None, :], rne(out), ok)
 
+
 @triton.jit
 def softmax_rne(X, Y, ROWS: tl.constexpr, N: tl.constexpr, BR: tl.constexpr, BC: tl.constexpr):
     row = tl.program_id(0) * BR + tl.arange(0, BR)
     col = tl.arange(0, BC)
     valid = (row[:, None] < ROWS) & (col[None, :] < N)
-    value = tl.load(X + row[:, None] * N + col[None, :], valid, other=-float('inf')).to(tl.float32)
+    value = tl.load(X + row[:, None] * N + col[None, :], valid, other=-float("inf")).to(tl.float32)
     exp = tl.exp(value - tl.max(value, 1)[:, None])
     out = exp / tl.sum(exp, 1)[:, None]
     tl.store(Y + row[:, None] * N + col[None, :], rne(out), valid)
+
 
 @triton.jit
 def gelu_rne(X, Y, N: tl.constexpr, BLOCK: tl.constexpr):

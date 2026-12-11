@@ -68,6 +68,14 @@ print(r.platform)
     fi
   fi
 
+  case "$device_backend:$FENGWU_SELECTED_PLATFORM" in
+    :*|cuda:nvidia|cuda:hcu|cuda:metax|cuda:thead|npu:ascend|musa:mthreads|cpu:cpu) ;;
+    *)
+      echo "ERROR: --device $requested_device conflicts with --platform $FENGWU_SELECTED_PLATFORM" >&2
+      return 2
+      ;;
+  esac
+
   if [[ ! "${device_index}" =~ ^[0-9]+$ ]]; then
     echo "ERROR: device must be an integer, cuda[:N], npu[:N], musa[:N], or cpu." >&2
     return 2
@@ -111,4 +119,3 @@ print(r.platform)
   [[ "${FENGWU_SELECTED_PLATFORM}" == "nvidia" ]] && default_fp32=on
   export FENGWU_FP32_ACCEL="${FENGWU_FP32_ACCEL:-${default_fp32}}"
 }
-

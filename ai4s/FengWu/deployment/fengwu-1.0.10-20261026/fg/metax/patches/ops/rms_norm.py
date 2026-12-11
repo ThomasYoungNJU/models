@@ -163,10 +163,10 @@ def rms_norm_infer_kernel(
 def rms_norm_infer_forward(x, normalized_shape, weight, eps=1e-5):
     """
     Inference-only rms_norm forward.
-    
+
     Optimized for inference: no inv_rms storage, no contiguous copy
     (assumes input is already contiguous), simpler launch grid.
-    
+
     Returns only y (no inv_rms), saving memory bandwidth.
     """
     logger.debug("GEMS RMS_NORM INFER FORWARD")
@@ -314,10 +314,10 @@ def rms_norm_forward(x, normalized_shape, weight, eps=1e-5):
 def rms_norm_infer(x, normalized_shape, weight, eps=1e-5):
     """
     Inference-only RMS normalization.
-    
+
     Same interface as rms_norm() but optimized for forward-only execution.
     Skips inv_rms computation/storage, uses simpler kernel launch.
-    
+
     When called with torch.no_grad(), returns only the normalized tensor.
     This gives approximately 2x kernel speedup vs the full rms_norm().
     """

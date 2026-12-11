@@ -199,9 +199,7 @@ if HAS_TLE:
                 a_tile = tl.load(a_ptrs, mask=a_mask_tile, other=0.0)
             else:
                 a_tile = tl.load(a_ptrs)
-            a_local_ptr_tile = tle_exp.gpu.local_ptr(
-                a_buf, (slot0_full, a_rows_full, a_cols_full)
-            )
+            a_local_ptr_tile = tle_exp.gpu.local_ptr(a_buf, (slot0_full, a_rows_full, a_cols_full))
             if USE_MASK:
                 tl.store(a_local_ptr_tile, a_tile, mask=a_mask_tile)
             else:
@@ -217,20 +215,14 @@ if HAS_TLE:
                 k_local = ks + tl.arange(0, DOT_K)
                 a_cols_t = tl.broadcast_to(k_local[:, None], (DOT_K, BM))
                 slot_dot_t = tl.zeros((DOT_K, BM), dtype=tl.int32) + slot
-                a_ptr_remote = tle_exp.gpu.local_ptr(
-                    a_buf_remote, (slot_dot_t, a_rows_t, a_cols_t)
-                )
+                a_ptr_remote = tle_exp.gpu.local_ptr(a_buf_remote, (slot_dot_t, a_rows_t, a_cols_t))
                 if USE_MASK:
                     a_mask_t = ((k0 + k_local)[:, None] < K) & (offs_m[None, :] < M)
                     a = tl.trans(tl.load(a_ptr_remote, mask=a_mask_t, other=0.0))
                 else:
                     a = tl.trans(tl.load(a_ptr_remote))
 
-                b_ptrs = (
-                    b_ptr
-                    + (k0 + k_local)[:, None] * stride_bk
-                    + offs_n[None, :] * stride_bn
-                )
+                b_ptrs = b_ptr + (k0 + k_local)[:, None] * stride_bk + offs_n[None, :] * stride_bn
                 if USE_MASK:
                     b_mask = ((k0 + k_local)[:, None] < K) & (offs_n[None, :] < N)
                     b = tl.load(b_ptrs, mask=b_mask, other=0.0)
@@ -248,14 +240,10 @@ if HAS_TLE:
             next_slot_full = tl.zeros((BM, BK), dtype=tl.int32) + next_slot
             if has_next and cluster_rank == 0:
                 a_ptrs = (
-                    a_ptr
-                    + offs_m[:, None] * stride_am
-                    + (next_k0 + offs_k)[None, :] * stride_ak
+                    a_ptr + offs_m[:, None] * stride_am + (next_k0 + offs_k)[None, :] * stride_ak
                 )
                 if USE_MASK:
-                    a_mask_tile = (offs_m[:, None] < M) & (
-                        (next_k0 + offs_k)[None, :] < K
-                    )
+                    a_mask_tile = (offs_m[:, None] < M) & ((next_k0 + offs_k)[None, :] < K)
                     a_tile = tl.load(a_ptrs, mask=a_mask_tile, other=0.0)
                 else:
                     a_tile = tl.load(a_ptrs)
@@ -400,9 +388,7 @@ def get_higher_dtype(a, b):
 
 
 def general_mm(a, b, c, M, N, K):
-    grid = lambda META: (
-        triton.cdiv(M, META["BLOCK_M"]) * triton.cdiv(N, META["BLOCK_N"]),
-    )
+    grid = lambda META: (triton.cdiv(M, META["BLOCK_M"]) * triton.cdiv(N, META["BLOCK_N"]),)
     with torch_device_fn.device(a.device):
         mm_kernel_general[grid](
             a,
@@ -516,9 +502,7 @@ def syrk_mm(a, c, M, K):
         # Number of tile rows is tiles = ceil(M / BLOCK_M).
         # Packed lower triangle contains:
         #   1 + 2 + ... + tiles = tiles * (tiles + 1) / 2
-        triton.cdiv(M, META["BLOCK_M"])
-        * (triton.cdiv(M, META["BLOCK_M"]) + 1)
-        // 2,
+        triton.cdiv(M, META["BLOCK_M"]) * (triton.cdiv(M, META["BLOCK_M"]) + 1) // 2,
     )
     with torch_device_fn.device(a.device):
         mm_kernel_syrk[grid](
@@ -613,10 +597,15 @@ def router_gemm(x: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
     b = weight.t().contiguous()
     return general_mm(x, b, c, M, N, K)
 
+
 # Personal deep optimization; prior implementation remains fallback.
 from flag_gems.fengwu_dispatch import kg_deep_eligible
 from flag_gems.fengwu_operators import kg_deep_mm_forward
-_kgd_prior_mm=mm
-def mm(A,B):
-    if kg_deep_eligible('mm',A,B):return kg_deep_mm_forward(A,B)
-    return _kgd_prior_mm(A,B)
+
+_kgd_prior_mm = mm
+
+
+def mm(A, B):
+    if kg_deep_eligible("mm", A, B):
+        return kg_deep_mm_forward(A, B)
+    return _kgd_prior_mm(A, B)

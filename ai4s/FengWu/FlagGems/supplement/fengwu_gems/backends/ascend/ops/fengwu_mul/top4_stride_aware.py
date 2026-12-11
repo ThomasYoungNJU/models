@@ -1,4 +1,5 @@
 """Compatibility shim; active personal implementation is centralized."""
+
 from flag_gems.fengwu_dispatch import (
     TOP4_BLOCK4_SUPPORTED_X_STORAGE_OFFSETS as TOP4_BLOCK4_SUPPORTED_X_STORAGE_OFFSETS,
     TOP4_BLOCK4_X_STRIDE as TOP4_BLOCK4_X_STRIDE,

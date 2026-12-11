@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | `nvidia`（H100） | Torch `2.10.0a0+b558c986e8.nv25.11` | CUDA，FlagGems 关闭，推理支持 Inductor |
 | `ascend`（昇腾 910C） | 3.11.14 / Torch `2.8.0+cpu`、torch_npu `2.8.0.post2` | NPU，triton_ascend，FlagGems `5.3.0rc2` |
-| `hcu`（海光 BW1101） | 3.10.12 / Torch `2.10.0+das.opt1.dtk2604.20260325.g6b060a` | HIP、DTK、Triton `3.6.0+gitc73250c4.staging`，FlagGems `5.0.2` |
+| `hcu`（海光 BW1101） | 3.10.12 / Torch `2.10.0+das.opt1.dtk2604.20260325.g6b060a` | gfx938，DTK `26.04-DCC2602-0317`，HIP `6.3.26093`，Triton `3.5.0`，FlagGems `5.0.2` |
 | `metax`（沐曦 C550） | 3.12.11 / Torch `2.8.0+metax3.3.0.2` | MACA，Triton `3.1.0`，FlagGems `5.0.2` |
 | `mthreads`（摩尔线程 S5000） | 3.10.12 / Torch `2.5.0`、torch_musa `2.5.0+40465d1` | MUSA，Triton `3.1.0`，FlagGems `5.0.2` |
 | `thead`（平头哥 PPU-ZW810E） | 3.12.3 / Torch `2.10.0` | CUDA Bridge，Triton `3.5.0+gitcc5446cf`，FlagGems `5.0.2` |

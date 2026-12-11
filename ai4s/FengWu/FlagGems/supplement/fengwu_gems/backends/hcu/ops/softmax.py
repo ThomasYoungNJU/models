@@ -102,9 +102,7 @@ def softmax_kernel_inner(
         offset = pid_m * N + n_offsets
         input_ptrs = input_ptr + offset
         mask = n_offsets < N
-        inp = tl.load(input_ptrs, mask=mask, other=-float("inf")).to(
-            output_ptr.dtype.element_ty
-        )
+        inp = tl.load(input_ptrs, mask=mask, other=-float("inf")).to(output_ptr.dtype.element_ty)
         m = tl.max(inp, 0)
         e = tl.exp(inp - m)
         z = tl.sum(e, 0)
@@ -176,9 +174,7 @@ def softmax_kernel_inner_72_batched_rows(
     offsets = rows[:, None] * 72 + cols[None, :]
     mask = (rows[:, None] < M) & (cols[None, :] < 72)
 
-    inp = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(
-        tl.float32
-    )
+    inp = tl.load(input_ptr + offsets, mask=mask, other=-float("inf")).to(tl.float32)
     max_value = tl.max(inp, axis=1)
     numerator = tl.exp(inp - max_value[:, None])
     denominator = tl.sum(numerator, axis=1)
@@ -283,9 +279,9 @@ def softmax_backward_kernel_inner(
         offsets = m_offsets[:, None] * N + n_offsets
         for _ in range(0, N, TILE_N):
             mask = (m_offsets[:, None] < M) & (n_offsets < N)
-            out_tile = tl.load(
-                out_ptr + offsets, mask=mask, eviction_policy="evict_last"
-            ).to(tl.float32)
+            out_tile = tl.load(out_ptr + offsets, mask=mask, eviction_policy="evict_last").to(
+                tl.float32
+            )
             out_grad_tile = tl.load(out_grad_ptr + offsets, mask=mask).to(tl.float32)
             scale += out_tile * out_grad_tile
             n_offsets += TILE_N
@@ -296,9 +292,9 @@ def softmax_backward_kernel_inner(
         offsets = m_offsets[:, None] * N + n_offsets
         for _ in range(0, N, TILE_N):
             mask = (m_offsets[:, None] < M) & (n_offsets < N)
-            out_tile = tl.load(
-                out_ptr + offsets, mask=mask, eviction_policy="evict_first"
-            ).to(tl.float32)
+            out_tile = tl.load(out_ptr + offsets, mask=mask, eviction_policy="evict_first").to(
+                tl.float32
+            )
             out_grad_tile = tl.load(out_grad_ptr + offsets, mask=mask).to(tl.float32)
             in_grad_tile = out_tile * (out_grad_tile - scale[:, None])
             tl.store(in_grad_ptr + offsets, in_grad_tile, mask=mask)
@@ -433,20 +429,24 @@ def softmax_backward_out(grad_output, output, dim, input_dtype, *, grad_input):
 def softmax_backward(grad_output, output, dim, input_dtype):
     logger.debug("GEMS SOFTMAX_BACKWARD")
     in_grad = torch.empty_like(output, dtype=input_dtype)
-    return softmax_backward_out(
-        grad_output, output, dim, input_dtype, grad_input=in_grad
-    )
+    return softmax_backward_out(grad_output, output, dim, input_dtype, grad_input=in_grad)
 
 
 # Personal FengWu cross-platform fast path; original implementation remains fallback.
 _fengwu_original_softmax = softmax
+
+
 def softmax(self, dim, half_to_float=False):
     from flag_gems.fengwu_dispatch import enabled, use_softmax_72
+
     if self.ndim and -self.ndim <= dim < self.ndim and dim % self.ndim == self.ndim - 1:
         N = self.shape[-1]
         M = self.numel() // N if N else 0
-        if use_softmax_72(self, M, N, self.is_contiguous(), half_to_float) and enabled('softmax', self):
+        if use_softmax_72(self, M, N, self.is_contiguous(), half_to_float) and enabled(
+            "softmax", self
+        ):
             from flag_gems.fengwu_operators import softmax_72_forward
+
             out = torch.empty_like(self)
             softmax_72_forward(out, self, M)
             return out

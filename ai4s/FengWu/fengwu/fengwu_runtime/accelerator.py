@@ -18,10 +18,9 @@ import importlib
 import importlib.util
 import os
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from typing import Any
 
 import torch
-
 
 _PLATFORM_ALIASES = {
     "auto": "auto",
@@ -50,9 +49,7 @@ def _normalize_platform(value: str) -> str:
     normalized = value.strip().lower().replace("-", "_")
     if normalized not in _PLATFORM_ALIASES:
         supported = ", ".join(sorted(_PLATFORM_ALIASES))
-        raise ValueError(
-            f"Unsupported FENGWU_PLATFORM={value!r}. Supported values: {supported}"
-        )
+        raise ValueError(f"Unsupported FENGWU_PLATFORM={value!r}. Supported values: {supported}")
     return _PLATFORM_ALIASES[normalized]
 
 
@@ -155,16 +152,16 @@ class AcceleratorRuntime:
             self.module.empty_cache()
 
     def synchronize(self) -> None:
-        if self.available and hasattr(self.module, 'synchronize'):
+        if self.available and hasattr(self.module, "synchronize"):
             self.module.synchronize()
 
     def extension_version(self) -> str:
-        name = {'ascend':'torch_npu','mthreads':'torch_musa'}.get(self.platform)
+        name = {"ascend": "torch_npu", "mthreads": "torch_musa"}.get(self.platform)
         if name is None:
-            return 'not-installed'
-        return str(getattr(importlib.import_module(name),'__version__','unknown'))
+            return "not-installed"
+        return str(getattr(importlib.import_module(name), "__version__", "unknown"))
 
-    def record_event(self) -> Optional[Any]:
+    def record_event(self) -> Any | None:
         """Record a non-blocking event on the current default stream."""
 
         if not self.available or not hasattr(self.module, "Event"):
@@ -177,7 +174,7 @@ class AcceleratorRuntime:
             return None
 
     @staticmethod
-    def event_ready(event: Optional[Any]) -> bool:
+    def event_ready(event: Any | None) -> bool:
         if event is None:
             return False
         try:
@@ -186,9 +183,7 @@ class AcceleratorRuntime:
             return False
 
     @classmethod
-    def event_elapsed_seconds(
-        cls, start_event: Optional[Any], end_event: Optional[Any]
-    ) -> Optional[float]:
+    def event_elapsed_seconds(cls, start_event: Any | None, end_event: Any | None) -> float | None:
         if start_event is None or not cls.event_ready(end_event):
             return None
         try:
@@ -201,8 +196,7 @@ class AcceleratorRuntime:
 
     def summary(self) -> str:
         return (
-            f"platform={self.platform}, device_type={self.device_type}, "
-            f"available={self.available}"
+            f"platform={self.platform}, device_type={self.device_type}, available={self.available}"
         )
 
 
@@ -235,55 +229,85 @@ def _detect_runtime() -> AcceleratorRuntime:
     return AcceleratorRuntime("cpu", "cpu", None)
 
 
-_RUNTIME: Optional[AcceleratorRuntime] = None
+_RUNTIME: AcceleratorRuntime | None = None
 
 
 def get_accelerator() -> AcceleratorRuntime:
     global _RUNTIME
     from utils.runtime_guard import verify_source_manifest
+
     if _RUNTIME is None:
         verify_source_manifest()
         _RUNTIME = _detect_runtime()
         if not _RUNTIME.available and os.environ.get("FENGWU_PLATFORM") != "cpu":
-            raise RuntimeError("No accelerator available; check container mounts/visibility. CPU fallback forbidden.")
+            raise RuntimeError(
+                "No accelerator available; check container mounts/visibility. CPU fallback forbidden."
+            )
         if _RUNTIME.device_type == "cuda" and _RUNTIME.available:
             actual = _cuda_platform_hint()
             if actual != "generic_cuda" and _RUNTIME.platform not in {actual, "generic_cuda"}:
-                raise RuntimeError(f"Platform override {_RUNTIME.platform} conflicts with detected {actual}")
+                raise RuntimeError(
+                    f"Platform override {_RUNTIME.platform} conflicts with detected {actual}"
+                )
     return _RUNTIME
 
 
 def configure_fp32_acceleration(runtime):
     """Process-local native Torch switches, NOT FlagGems kernel precision control."""
     mode = os.environ.get("FENGWU_FP32_ACCEL", "auto").strip().lower()
-    if mode in {"1", "true", "on", "yes"}: desired = True
-    elif mode in {"0", "false", "off", "no"}: desired = False
-    elif mode == "auto": desired = None
-    else: raise ValueError("FENGWU_FP32_ACCEL must be on, off, or auto")
-    targets=[]
+    if mode in {"1", "true", "on", "yes"}:
+        desired = True
+    elif mode in {"0", "false", "off", "no"}:
+        desired = False
+    elif mode == "auto":
+        desired = None
+    else:
+        raise ValueError("FENGWU_FP32_ACCEL must be on, off, or auto")
+    targets = []
     if runtime.platform == "ascend":
-        targets=[("torch.npu.matmul.allow_hf32", torch.npu.matmul, "allow_hf32"),
-                 ("torch.npu.conv.allow_hf32", torch.npu.conv, "allow_hf32")]
+        targets = [
+            ("torch.npu.matmul.allow_hf32", torch.npu.matmul, "allow_hf32"),
+            ("torch.npu.conv.allow_hf32", torch.npu.conv, "allow_hf32"),
+        ]
     elif runtime.platform == "mthreads":
         _optional_import("torch_musa")
-        targets=[("torch.backends.mudnn.allow_tf32", getattr(torch.backends, "mudnn", None), "allow_tf32")]
-    elif runtime.platform in {"hcu","metax","thead","nvidia","generic_cuda"}:
-        targets=[("torch.backends.cuda.matmul.allow_tf32", torch.backends.cuda.matmul, "allow_tf32"),
-                 ("torch.backends.cudnn.allow_tf32", torch.backends.cudnn, "allow_tf32")]
+        targets = [
+            (
+                "torch.backends.mudnn.allow_tf32",
+                getattr(torch.backends, "mudnn", None),
+                "allow_tf32",
+            )
+        ]
+    elif runtime.platform in {"hcu", "metax", "thead", "nvidia", "generic_cuda"}:
+        targets = [
+            ("torch.backends.cuda.matmul.allow_tf32", torch.backends.cuda.matmul, "allow_tf32"),
+            ("torch.backends.cudnn.allow_tf32", torch.backends.cudnn, "allow_tf32"),
+        ]
     switches, unavailable = {}, []
     for name, obj, attr in targets:
         try:
-            if obj is None or not hasattr(obj, attr): raise AttributeError(name)
-            if desired is not None: setattr(obj, attr, desired)
-            value=bool(getattr(obj, attr))
-            if desired is not None and value != desired: raise RuntimeError(f"readback={value}")
-            switches[name]=value
+            if obj is None or not hasattr(obj, attr):
+                raise AttributeError(name)
+            if desired is not None:
+                setattr(obj, attr, desired)
+            value = bool(getattr(obj, attr))
+            if desired is not None and value != desired:
+                raise RuntimeError(f"readback={value}")
+            switches[name] = value
         except Exception as exc:
             unavailable.append(f"{name}: {exc}")
     # Unsupported native control is reported, not allowed to disable FlagGems.
-    return {"state": "partial_or_unsupported" if unavailable or not targets else ("inherited" if desired is None else ("enabled" if desired else "disabled")),
-            "platform": runtime.platform, "mode": mode, "switches": switches,
-            "unavailable": unavailable, "scope": "native Torch only; FlagGems internal precision unchanged"}
+    return {
+        "state": "partial_or_unsupported"
+        if unavailable or not targets
+        else ("inherited" if desired is None else ("enabled" if desired else "disabled")),
+        "platform": runtime.platform,
+        "mode": mode,
+        "switches": switches,
+        "unavailable": unavailable,
+        "scope": "native Torch only; FlagGems internal precision unchanged",
+    }
+
 
 def format_fp32_acceleration_status(status):
     return str(status)

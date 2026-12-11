@@ -1,4 +1,5 @@
 """Compatibility shim; active personal implementation is centralized."""
+
 from flag_gems.fengwu_dispatch import (
     TOP7_OUTPUT_STORAGE_OFFSET as TOP7_OUTPUT_STORAGE_OFFSET,
     TOP7_OUTPUT_STRIDE as TOP7_OUTPUT_STRIDE,

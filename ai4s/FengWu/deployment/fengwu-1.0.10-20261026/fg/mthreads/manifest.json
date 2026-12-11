@@ -2937,5 +2937,371 @@
   "unchanged_file_count": 1386,
   "delta_archive_sha256": "2014396c49f877104f51c10d0b8aa474fac6bc2dcbe1097e79ce4fdaf189aca4",
   "original_qualified_backup_sha256": "781f6e3417346091145354ee5d6728e09a5768d1ba49ace9da426cc068046ea6",
-  "all_catalog_sources_verified": true
+  "all_catalog_sources_verified": true,
+  "export_whitespace": {
+    "fengwu_kernelgen_extra_policy.json": {
+      "crlf": false,
+      "end": ""
+    },
+    "fengwu_kernelgen_deep_policy.json": {
+      "crlf": false,
+      "end": ""
+    },
+    "fengwu_kernelgen_policy.json": {
+      "crlf": true,
+      "end": ""
+    },
+    "fengwu_operators.py": {
+      "crlf": true,
+      "end": "\n",
+      "suffix": {
+        "1573": "",
+        "1574": "",
+        "1575": "",
+        "1576": "",
+        "1577": "",
+        "1578": "",
+        "1579": "",
+        "1580": "",
+        "1581": "",
+        "1582": "",
+        "1583": "",
+        "1584": "",
+        "1585": "",
+        "1586": "",
+        "1587": "",
+        "1588": "",
+        "1589": "",
+        "1590": "",
+        "1591": ""
+      }
+    },
+    "fengwu_port_policy.json": {
+      "crlf": true,
+      "end": ""
+    },
+    "fengwu_dispatch.py": {
+      "crlf": true,
+      "end": "\n",
+      "suffix": {
+        "672": "",
+        "673": "",
+        "674": "",
+        "675": "",
+        "676": "",
+        "677": "",
+        "678": "",
+        "679": "",
+        "680": "",
+        "681": "",
+        "682": "",
+        "683": "",
+        "684": "",
+        "685": "",
+        "686": "",
+        "687": "",
+        "688": "",
+        "689": "",
+        "690": "",
+        "691": "",
+        "692": "",
+        "693": "",
+        "694": "",
+        "695": "",
+        "696": "",
+        "697": "",
+        "698": "",
+        "699": "",
+        "700": ""
+      }
+    },
+    "runtime/backend/_enflame/gcu300/ops/masked_fill.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_enflame/gcu400/ops/index_add.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_enflame/gcu400/ops/masked_fill.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_cambricon/ops/masked_fill.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_mthreads/ops/gelu.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/fused/fused_add_rms_norm.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/fused/rotary_embedding.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/fused/skip_layernorm.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/vector_norm.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/slice_scatter.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/flip.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/diagonal.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/linspace.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/polar.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/multinomial.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/embedding.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/ones_like.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/rms_norm.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/diag.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/index.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/resolve_neg.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/unique.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/zeros_like.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "runtime/backend/_ascend/ops/sort.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/outer.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/arange.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/isin.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/index_select.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/select_scatter.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "runtime/backend/_ascend/ops/angle.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/cumsum.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/mean.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "runtime/backend/_ascend/ops/randperm.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/dot.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/exponential_.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/any.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/var_mean.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/stack.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/zeros.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "runtime/backend/_ascend/ops/index_add.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/count_nonzero.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/full_like.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "runtime/backend/_ascend/ops/vstack.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/softmax.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/hstack.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/masked_select.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/diag_embed.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/repeat_interleave.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/groupnorm.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/argmin.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/gather.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/masked_fill.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/full.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "runtime/backend/_ascend/ops/cat.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/threshold.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/where.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_ascend/ops/ones.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_kunlunxin/ops/slice_scatter.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_kunlunxin/ops/select_scatter.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_kunlunxin/ops/index_add.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "runtime/backend/_kunlunxin/ops/masked_fill.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "ops/add.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "ops/gelu.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "ops/mean.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "ops/index_add.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "ops/nll_loss_nd.py": {
+      "crlf": true,
+      "end": "\n"
+    },
+    "ops/sub.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "ops/masked_fill.py": {
+      "crlf": true,
+      "end": "\r\n"
+    },
+    "fengwu_missing_ops/policy.json": {
+      "crlf": false,
+      "end": ""
+    },
+    "fengwu_missing_ops/pointwise_candidate.py": {
+      "crlf": true,
+      "end": ""
+    },
+    "fengwu_missing_ops/foreach_candidate.py": {
+      "crlf": true,
+      "end": ""
+    },
+    "fengwu_missing_ops/conv_candidate.py": {
+      "crlf": true,
+      "end": ""
+    }
+  }
 }

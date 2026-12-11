@@ -3,46 +3,65 @@
 This module never launches a kernel and never imports fengwu_operators.
 Checks preserve the pre-refactor eligibility (including its existing scope).
 """
+
 from __future__ import annotations
 import math
 import os
 from typing import Any, Optional
 import torch
 
+
 def mean_dim_plan(x, dims, shape):
     if len(dims) == 1:
         dim0 = dims[0]
         M = math.prod(shape[:dim0])
         N = shape[dim0]
-        K = math.prod(shape[dim0 + 1:])
+        K = math.prod(shape[dim0 + 1 :])
         if dim0 != x.ndim - 1 and x.is_contiguous() and K >= 1024:
             return M, N, K, dim0
     return None
 
+
 def use_softmax_72(x, M, N, was_contiguous, half_to_float):
     # Caller reaches this branch only for K == 1; layout is BEFORE contiguous().
-    return N == 72 and M >= 4096 and was_contiguous and x.dtype == torch.float32 and not half_to_float
+    return (
+        N == 72 and M >= 4096 and was_contiguous and x.dtype == torch.float32 and not half_to_float
+    )
+
 
 _LAYERNORM_TILES = {
-    (1,360,720,96): (64,128),
-    (1,90,180,384): (16,512),
-    (1,180,360,192): (32,256),
-    (1,90,180,1152): (4,2048),
-    (1,64800,384): (16,512),
-    (1,16200,768): (8,1024),
+    (1, 360, 720, 96): (64, 128),
+    (1, 90, 180, 384): (16, 512),
+    (1, 180, 360, 192): (32, 256),
+    (1, 90, 180, 1152): (4, 2048),
+    (1, 64800, 384): (16, 512),
+    (1, 16200, 768): (8, 1024),
 }
+
 
 def layer_norm_plan(x, normalized_shape, weight, bias):
     shape = tuple(x.shape)
-    if (x.dtype == torch.float32 and weight is not None and bias is not None
-            and weight.dtype == torch.float32 and bias.dtype == torch.float32
-            and tuple(normalized_shape) == (shape[-1],)):
+    if (
+        x.dtype == torch.float32
+        and weight is not None
+        and bias is not None
+        and weight.dtype == torch.float32
+        and bias.dtype == torch.float32
+        and tuple(normalized_shape) == (shape[-1],)
+    ):
         return _LAYERNORM_TILES.get(shape)
     return None
 
+
 def use_native_mixed_mul(A, B):
-    return (isinstance(A, torch.Tensor) and isinstance(B, torch.Tensor)
-            and A.device.type == "npu" and B.device == A.device and A.dtype != B.dtype)
+    return (
+        isinstance(A, torch.Tensor)
+        and isinstance(B, torch.Tensor)
+        and A.device.type == "npu"
+        and B.device == A.device
+        and A.dtype != B.dtype
+    )
+
 
 def prepare_addmm_inputs(bias, mat1, mat2, output_shape):
     # Preserve compact bias and row/column-contiguous matrix views.
@@ -61,6 +80,7 @@ def prepare_addmm_inputs(bias, mat1, mat2, output_shape):
         bias = bias.broadcast_to(output_shape)
         sm, sn = bias.stride(0), bias.stride(1)
     return bias, mat1, mat2, sm, sn, vector, scalar
+
 
 # Extracted unchanged (apart from private name qualification): fengwu_mul/top10_stride_aware.py
 TOP10_X_SHAPE = (1, 6, 16200, 192)
@@ -242,7 +262,7 @@ def is_top1_shape(x: torch.Tensor, y: torch.Tensor) -> bool:
 
 
 # Extracted unchanged (apart from private name qualification): fengwu_mul/top1_stride_aware.py
-def top1_x_layout_name(x: torch.Tensor) -> Optional[str]:
+def top1_x_layout_name(x: torch.Tensor) -> str | None:
     stride = tuple(x.stride())
     for name, expected in TOP1_X_LAYOUT_STRIDES.items():
         if stride == expected:
@@ -367,7 +387,9 @@ def _mul_top2_triton_top2_backward_enabled() -> bool:
 
 
 # Extracted unchanged (apart from private name qualification): fengwu_mul/top2_stride_aware.py
-def _mul_top2_check_backward_inputs(grad_out: torch.Tensor, x: torch.Tensor, y: torch.Tensor) -> bool:
+def _mul_top2_check_backward_inputs(
+    grad_out: torch.Tensor, x: torch.Tensor, y: torch.Tensor
+) -> bool:
     return (
         can_use_top2(x, y)
         and tuple(grad_out.shape) == TOP2_X_SHAPE
@@ -726,7 +748,9 @@ def can_use_top5(x: Any, y: Any) -> bool:
 
 
 # Extracted unchanged (apart from private name qualification): fengwu_mul/top5_stride_aware.py
-def _mul_top5_check_backward_inputs(grad_out: torch.Tensor, x: torch.Tensor, y: torch.Tensor) -> bool:
+def _mul_top5_check_backward_inputs(
+    grad_out: torch.Tensor, x: torch.Tensor, y: torch.Tensor
+) -> bool:
     return (
         can_use_top5(x, y)
         and tuple(grad_out.shape) == TOP5_X_SHAPE
@@ -1071,6 +1095,7 @@ def _can_use_top1_strict(x: Any, y: Any) -> bool:
         and y.is_contiguous()
     )
 
+
 _MUL_CASES = {
     ((10800, 6, 12, 8), (6, 12, 8)): (1, _can_use_top1_strict),
     ((5400, 6, 12, 8), (6, 12, 8)): (2, can_use_top2),
@@ -1085,10 +1110,16 @@ _MUL_CASES = {
     ((225, 6, 72, 64), ()): (11, can_use_top11),
 }
 
+
 def select_mul(A, B):
-    if not (isinstance(A, torch.Tensor) and isinstance(B, torch.Tensor)
-            and A.device.type == "npu" and B.device == A.device
-            and A.dtype == torch.float32 and B.dtype == torch.float32):
+    if not (
+        isinstance(A, torch.Tensor)
+        and isinstance(B, torch.Tensor)
+        and A.device.type == "npu"
+        and B.device == A.device
+        and A.dtype == torch.float32
+        and B.dtype == torch.float32
+    ):
         return None
     entry = _MUL_CASES.get((tuple(A.shape), tuple(B.shape)))
     if entry is not None:
@@ -1104,31 +1135,93 @@ def select_mul(A, B):
 
 
 # KernelGen verified exact-contract additions, 2026-10-10.
-_KG_ALLOW = {'gelu': ((((1, 90, 180, 1536), (24883200, 276480, 1536, 1)),), (((1, 90, 180, 4608), (74649600, 829440, 4608, 1)),), (((1, 180, 360, 768), (49766400, 276480, 768, 1)),), (((1, 360, 720, 384), (99532800, 276480, 384, 1)),)), 'gelu_backward': ((((1, 90, 180, 1536), (24883200, 276480, 1536, 1)), ((1, 90, 180, 1536), (24883200, 276480, 1536, 1))), (((1, 90, 180, 4608), (74649600, 829440, 4608, 1)), ((1, 90, 180, 4608), (74649600, 829440, 4608, 1))), (((1, 180, 360, 768), (49766400, 276480, 768, 1)), ((1, 180, 360, 768), (49766400, 276480, 768, 1))), (((1, 360, 720, 384), (99532800, 276480, 384, 1)), ((1, 360, 720, 384), (99532800, 276480, 384, 1)))), '_softmax_backward_data': ((((225, 6, 72, 72), (31104, 5184, 72, 1)), ((225, 6, 72, 72), (31104, 5184, 72, 1))), (((900, 6, 72, 72), (31104, 5184, 72, 1)), ((900, 6, 72, 72), (31104, 5184, 72, 1))), (((3600, 3, 72, 72), (15552, 5184, 72, 1)), ((3600, 3, 72, 72), (15552, 5184, 72, 1)))), 'sub': ((((1, 71638560), (71638560, 1)), ((1, 71638560), (71638560, 1))), (((1350, 6, 12, 16), (1152, 192, 16, 1)), ((1350, 6, 12, 16), (1152, 192, 16, 1))), (((5400, 6, 12, 8), (576, 96, 8, 1)), ((5400, 6, 12, 8), (576, 96, 8, 1))), (((10800, 6, 12, 8), (576, 96, 8, 1)), ((10800, 6, 12, 8), (576, 96, 8, 1)))), 'stack': ((((225, 6, 72, 64), (27648, 4608, 64, 1)), ((225, 6, 72, 64), (27648, 4608, 64, 1)), ((225, 6, 72, 64), (27648, 4608, 64, 1))), (((900, 6, 72, 32), (13824, 2304, 32, 1)), ((900, 6, 72, 32), (13824, 2304, 32, 1)), ((900, 6, 72, 32), (13824, 2304, 32, 1))), (((3600, 3, 72, 32), (6912, 2304, 32, 1)), ((3600, 3, 72, 32), (6912, 2304, 32, 1)), ((3600, 3, 72, 32), (6912, 2304, 32, 1)))), 'mm': ((((259200, 96), (96, 1)), ((96, 384), (384, 1))),), 'neg': ((((1, 71638560), (71638560, 1)),),), 'add': ((((1, 71638560), (71638560, 1)), ((1, 71638560), (71638560, 1))),), 'add_': ((((1, 71638560), (71638560, 1)), ((1, 71638560), (71638560, 1))),), 'mean': ((((3600, 3, 72, 72), (15552, 5184, 72, 1)),),)}
+_KG_ALLOW = {
+    "gelu": (
+        (((1, 90, 180, 1536), (24883200, 276480, 1536, 1)),),
+        (((1, 90, 180, 4608), (74649600, 829440, 4608, 1)),),
+        (((1, 180, 360, 768), (49766400, 276480, 768, 1)),),
+        (((1, 360, 720, 384), (99532800, 276480, 384, 1)),),
+    ),
+    "gelu_backward": (
+        (
+            ((1, 90, 180, 1536), (24883200, 276480, 1536, 1)),
+            ((1, 90, 180, 1536), (24883200, 276480, 1536, 1)),
+        ),
+        (
+            ((1, 90, 180, 4608), (74649600, 829440, 4608, 1)),
+            ((1, 90, 180, 4608), (74649600, 829440, 4608, 1)),
+        ),
+        (
+            ((1, 180, 360, 768), (49766400, 276480, 768, 1)),
+            ((1, 180, 360, 768), (49766400, 276480, 768, 1)),
+        ),
+        (
+            ((1, 360, 720, 384), (99532800, 276480, 384, 1)),
+            ((1, 360, 720, 384), (99532800, 276480, 384, 1)),
+        ),
+    ),
+    "_softmax_backward_data": (
+        (((225, 6, 72, 72), (31104, 5184, 72, 1)), ((225, 6, 72, 72), (31104, 5184, 72, 1))),
+        (((900, 6, 72, 72), (31104, 5184, 72, 1)), ((900, 6, 72, 72), (31104, 5184, 72, 1))),
+        (((3600, 3, 72, 72), (15552, 5184, 72, 1)), ((3600, 3, 72, 72), (15552, 5184, 72, 1))),
+    ),
+    "sub": (
+        (((1, 71638560), (71638560, 1)), ((1, 71638560), (71638560, 1))),
+        (((1350, 6, 12, 16), (1152, 192, 16, 1)), ((1350, 6, 12, 16), (1152, 192, 16, 1))),
+        (((5400, 6, 12, 8), (576, 96, 8, 1)), ((5400, 6, 12, 8), (576, 96, 8, 1))),
+        (((10800, 6, 12, 8), (576, 96, 8, 1)), ((10800, 6, 12, 8), (576, 96, 8, 1))),
+    ),
+    "stack": (
+        (
+            ((225, 6, 72, 64), (27648, 4608, 64, 1)),
+            ((225, 6, 72, 64), (27648, 4608, 64, 1)),
+            ((225, 6, 72, 64), (27648, 4608, 64, 1)),
+        ),
+        (
+            ((900, 6, 72, 32), (13824, 2304, 32, 1)),
+            ((900, 6, 72, 32), (13824, 2304, 32, 1)),
+            ((900, 6, 72, 32), (13824, 2304, 32, 1)),
+        ),
+        (
+            ((3600, 3, 72, 32), (6912, 2304, 32, 1)),
+            ((3600, 3, 72, 32), (6912, 2304, 32, 1)),
+            ((3600, 3, 72, 32), (6912, 2304, 32, 1)),
+        ),
+    ),
+    "mm": ((((259200, 96), (96, 1)), ((96, 384), (384, 1))),),
+    "neg": ((((1, 71638560), (71638560, 1)),),),
+    "add": ((((1, 71638560), (71638560, 1)), ((1, 71638560), (71638560, 1))),),
+    "add_": ((((1, 71638560), (71638560, 1)), ((1, 71638560), (71638560, 1))),),
+    "mean": ((((3600, 3, 72, 72), (15552, 5184, 72, 1)),),),
+}
 
-def kg_eligible(op, *tensors, alpha=1, approximate="none", dim=None,
-                keepdim=False, dtype=None):
+
+def kg_eligible(op, *tensors, alpha=1, approximate="none", dim=None, keepdim=False, dtype=None):
     """Fail closed before launch. Existing FlagGems remains the fallback."""
     if not tensors or not all(isinstance(t, torch.Tensor) for t in tensors):
         return False
-    if not all(t.device.type == 'npu' and t.dtype == torch.float32
-               and t.device == tensors[0].device and t.storage_offset() == 0
-               for t in tensors):
+    if not all(
+        t.device.type == "npu"
+        and t.dtype == torch.float32
+        and t.device == tensors[0].device
+        and t.storage_offset() == 0
+        for t in tensors
+    ):
         return False
-    if op in ('add', 'add_', 'sub') and (type(alpha) not in (int,float) or alpha != 1):
+    if op in ("add", "add_", "sub") and (type(alpha) not in (int, float) or alpha != 1):
         return False
-    if op in ('gelu', 'gelu_backward') and approximate != 'none':
+    if op in ("gelu", "gelu_backward") and approximate != "none":
         return False
-    if op == 'stack' and (type(dim) is not int or dim != 0):
+    if op == "stack" and (type(dim) is not int or dim != 0):
         return False
-    if op == '_softmax_backward_data':
-        if type(dim) is not int or dim not in (-1, tensors[0].ndim-1) or dtype != torch.float32:
+    if op == "_softmax_backward_data":
+        if type(dim) is not int or dim not in (-1, tensors[0].ndim - 1) or dtype != torch.float32:
             return False
-    if op in ('mean', 'sum'):
-        target = -3 if op == 'mean' else 0
+    if op in ("mean", "sum"):
+        target = -3 if op == "mean" else 0
         if isinstance(dim, int):
             dims = (dim,)
-        elif isinstance(dim, (list,tuple)):
+        elif isinstance(dim, list | tuple):
             dims = tuple(dim)
         else:
             return False
@@ -1136,7 +1229,7 @@ def kg_eligible(op, *tensors, alpha=1, approximate="none", dim=None,
             return False
         if dtype not in (None, torch.float32):
             return False
-        if bool(keepdim) != (op == 'sum'):
+        if bool(keepdim) != (op == "sum"):
             return False
     signature = tuple((tuple(t.shape), tuple(t.stride())) for t in tensors)
     return signature in _KG_ALLOW.get(op, ())

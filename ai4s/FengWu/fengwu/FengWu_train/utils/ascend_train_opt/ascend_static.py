@@ -30,23 +30,26 @@ import textwrap
 import threading
 import types
 
-
 _CONTRACT = {
-    "Attention.py": "013206e54812ec2252059bba1f6e4754a0de1a16118b294109d872f47bde6d63",
-    "Blocks.py": "44d9ae481f5d2a2eb92a92ee8667033000e8baa0d5e274045a25413cd4cd41aa",
-    "positional_encodings.py": "2b405b4509d8382119221efba5d5d3deeba5e300057a7092c2450010f2e1ac1c",
-    "checkpoint_wrapper.py": "fedde22c5fba7f461314920a7a880b5bd33767d240e61fe35a7daca3fbc6f309",
+    "Attention.py": "150f6386eca76f3e55dad89b7bc6302fe683c5b49ca814272bf7ec1aa30aba1b",
+    "Blocks.py": "ea07d645af4f8701c8f230479fba8fade97cb086218858ad977a54c09ac6e8ae",
+    "positional_encodings.py": "6f202d59d9cfc4690b2e4f77ba890ad2aa381cb72ee4e746e2743fc19852b6db",
+    "checkpoint_wrapper.py": "6af600d8d82af89dc2ebcd667d4f83e85ae9312c1b367fbdb69cba8e4c669967",
 }
 _BLOCK = contextvars.ContextVar("fengwu_ascend_static_block", default=None)
 _ATTENTION = contextvars.ContextVar("fengwu_ascend_static_attention", default=None)
 _SENTINEL = object()
 _HOOK_NAMES = (
-    "_forward_hooks", "_forward_pre_hooks", "_backward_hooks",
+    "_forward_hooks",
+    "_forward_pre_hooks",
+    "_backward_hooks",
     "_backward_pre_hooks",
 )
 _GLOBAL_HOOK_NAMES = (
-    "_global_forward_hooks", "_global_forward_pre_hooks",
-    "_global_backward_hooks", "_global_backward_pre_hooks",
+    "_global_forward_hooks",
+    "_global_forward_pre_hooks",
+    "_global_backward_hooks",
+    "_global_backward_pre_hooks",
 )
 
 
@@ -55,10 +58,7 @@ def _has_observers(module, torch):
     registry = torch.nn.modules.module
     if any(bool(getattr(registry, name, {})) for name in _GLOBAL_HOOK_NAMES):
         return True
-    return any(
-        bool(getattr(child, name, {}))
-        for child in module.modules() for name in _HOOK_NAMES
-    )
+    return any(bool(getattr(child, name, {})) for child in module.modules() for name in _HOOK_NAMES)
 
 
 def _source_variant(function, old, new, label):
@@ -114,9 +114,11 @@ class _Handle:
                 "all_138_prediction_channels_preserved": True,
                 "original_attention_return_preserved_for_direct_or_observed_calls": True,
                 "retained_real_mean_module": next(
-                    (row["name"] for row in self.rows if row.get("retain_mean")), None),
+                    (row["name"] for row in self.rows if row.get("retain_mean")), None
+                ),
                 "retained_real_mask_module": next(
-                    (row["name"] for row in self.rows if row.get("retain_mask")), None),
+                    (row["name"] for row in self.rows if row.get("retain_mask")), None
+                ),
             },
             "checkpoint_contract": (
                 "Constants are moved before any forward. Cached masks are requires_grad=False, "
@@ -151,10 +153,17 @@ class _Handle:
         self.active = False
 
 
-def install(model, *, preload_constants=True, cache_masks=True,
-            omit_unconsumed_means=True, retain_mean_name=None,
-            retain_mask_name=None, max_masks_per_module=4,
-            max_mask_cache_bytes=512 * 1024 * 1024):
+def install(
+    model,
+    *,
+    preload_constants=True,
+    cache_masks=True,
+    omit_unconsumed_means=True,
+    retain_mean_name=None,
+    retain_mask_name=None,
+    max_masks_per_module=4,
+    max_mask_cache_bytes=512 * 1024 * 1024,
+):
     """Install only on this model's exact known modules, never on global classes.
 
     One original real mean and one original shifted-mask construction path are
@@ -176,17 +185,21 @@ def install(model, *, preload_constants=True, cache_masks=True,
         raise RuntimeError("An already-created model with NPU parameters is required")
     device = parameters[0].device
     if device.type != "npu" or any(
-            p.device != device or (p.is_floating_point() and p.dtype != torch.float32)
-            for p in parameters):
+        p.device != device or (p.is_floating_point() and p.dtype != torch.float32)
+        for p in parameters
+    ):
         raise RuntimeError("Candidate requires same single NPU and FP32 model parameters")
     if torch.is_autocast_enabled("npu"):
         raise RuntimeError("The audited candidate requires NPU autocast disabled")
     if any("_ascend_static_handle" in module.__dict__ for _, module in modules):
         raise RuntimeError("This model already has an ascend_static installation")
 
-    attentions = [(name, module) for name, module in modules
-                  if type(module).__name__ == "SD_attn"
-                  and type(module).__module__.endswith("networks.utils.Attention")]
+    attentions = [
+        (name, module)
+        for name, module in modules
+        if type(module).__name__ == "SD_attn"
+        and type(module).__module__.endswith("networks.utils.Attention")
+    ]
     if not attentions:
         raise RuntimeError("No audited training SD_attn modules found")
     types_found = {type(module) for _, module in attentions}
@@ -194,11 +207,15 @@ def install(model, *, preload_constants=True, cache_masks=True,
         raise RuntimeError("Mixed attention classes are outside the source contract")
     attention_type = next(iter(types_found))
     source_root = pathlib.Path(inspect.getfile(attention_type)).resolve().parent
-    source_sha = {name: hashlib.sha256((source_root / name).read_bytes()).hexdigest()
-                  for name in _CONTRACT}
+    source_sha = {
+        name: hashlib.sha256((source_root / name).read_bytes()).hexdigest() for name in _CONTRACT
+    }
     if source_sha != _CONTRACT:
         raise RuntimeError(f"Training source contract differs: {source_sha}")
-    if pathlib.Path(attention_type.forward.__code__.co_filename).resolve() != source_root / "Attention.py":
+    if (
+        pathlib.Path(attention_type.forward.__code__.co_filename).resolve()
+        != source_root / "Attention.py"
+    ):
         raise RuntimeError("Attention class forward was replaced by another process-local helper")
 
     occurrence_count = collections.Counter(id(module) for _, module in modules)
@@ -213,14 +230,17 @@ def install(model, *, preload_constants=True, cache_masks=True,
         if occurrence_count[id(attention)] != 1 or len(owners) != 1:
             continue
         block = owners[0]
-        if (type(block).__name__ != "Windowattn_block"
-                or not type(block).__module__.endswith("networks.utils.Blocks")
-                or block._modules.get("attn") is not attention
-                or getattr(block, "attn_type", None) != "windowattn"
-                or "forward" in block.__dict__ or "forward" in attention.__dict__
-                or "create_mask" in attention.__dict__
-                or pathlib.Path(type(block).forward.__code__.co_filename).resolve()
-                != source_root / "Blocks.py"):
+        if (
+            type(block).__name__ != "Windowattn_block"
+            or not type(block).__module__.endswith("networks.utils.Blocks")
+            or block._modules.get("attn") is not attention
+            or getattr(block, "attn_type", None) != "windowattn"
+            or "forward" in block.__dict__
+            or "forward" in attention.__dict__
+            or "create_mask" in attention.__dict__
+            or pathlib.Path(type(block).forward.__code__.co_filename).resolve()
+            != source_root / "Blocks.py"
+        ):
             continue
         eligible.append((name, attention, block))
     if not eligible:
@@ -230,8 +250,11 @@ def install(model, *, preload_constants=True, cache_masks=True,
         retain_mean_name = eligible[0][0]
     if retain_mean_name not in names:
         raise ValueError("retain_mean_name must name an eligible real attention module")
-    shifted = [name for name, attention, _ in eligible
-               if len(attention.window_size) == 2 and attention.shift_size[-1] > 0]
+    shifted = [
+        name
+        for name, attention, _ in eligible
+        if len(attention.window_size) == 2 and attention.shift_size[-1] > 0
+    ]
     if retain_mask_name is None and shifted:
         retain_mask_name = shifted[0]
     if retain_mask_name is not None and retain_mask_name not in shifted:
@@ -239,15 +262,19 @@ def install(model, *, preload_constants=True, cache_masks=True,
 
     original_forward = attention_type.forward
     no_mean_forward, no_mean_sha = _source_variant(
-        original_forward, "    save_attn = attn.mean(dim=-3)",
+        original_forward,
+        "    save_attn = attn.mean(dim=-3)",
         "    save_attn = None  # Audited parent does not return/consume this value.",
-        "unconsumed_mean_only")
+        "unconsumed_mean_only",
+    )
     options = {
-        "preload_constants": bool(preload_constants), "cache_masks": bool(cache_masks),
+        "preload_constants": bool(preload_constants),
+        "cache_masks": bool(cache_masks),
         "omit_unconsumed_means": bool(omit_unconsumed_means),
         "max_masks_per_module": max_masks_per_module,
         "max_mask_cache_bytes": max_mask_cache_bytes,
-        "retain_mean_name": retain_mean_name, "retain_mask_name": retain_mask_name,
+        "retain_mean_name": retain_mean_name,
+        "retain_mask_name": retain_mask_name,
     }
     handle = _Handle(model, torch, options, source_sha)
     handle.generated_sha["unconsumed_mean_forward"] = no_mean_sha
@@ -257,22 +284,26 @@ def install(model, *, preload_constants=True, cache_masks=True,
     def block_wrapper(original, attention_id):
         @functools.wraps(original)
         def forward(block, *args, **kwargs):
-            valid = (handle.active and not bool(block.save_attn)
-                     and not _has_observers(block, torch))
+            valid = handle.active and not bool(block.save_attn) and not _has_observers(block, torch)
             token = _BLOCK.set((id(block), attention_id) if valid else None)
             try:
                 return original(*args, **kwargs)
             finally:
                 _BLOCK.reset(token)
+
         return forward
 
     def attention_wrapper(original, owner_id, name):
         @functools.wraps(original)
         def forward(attention, x):
-            valid = (handle.active and _BLOCK.get() == (owner_id, id(attention))
-                     and x.device == device and x.dtype == torch.float32
-                     and not torch.is_autocast_enabled("npu")
-                     and not _has_observers(attention, torch))
+            valid = (
+                handle.active
+                and _BLOCK.get() == (owner_id, id(attention))
+                and x.device == device
+                and x.dtype == torch.float32
+                and not torch.is_autocast_enabled("npu")
+                and not _has_observers(attention, torch)
+            )
             token = _ATTENTION.set(id(attention) if valid else None)
             try:
                 if valid and omit_unconsumed_means and name != retain_mean_name:
@@ -282,21 +313,33 @@ def install(model, *, preload_constants=True, cache_masks=True,
                 return original(x)
             finally:
                 _ATTENTION.reset(token)
+
         return forward
 
     def mask_wrapper(original, name):
         @functools.wraps(original)
         def create_mask(attention, x):
-            valid = (handle.active and cache_masks and name != retain_mask_name
-                     and _ATTENTION.get() == id(attention)
-                     and x.device == device and x.dtype == torch.float32
-                     and len(attention.window_size) == 2)
+            valid = (
+                handle.active
+                and cache_masks
+                and name != retain_mask_name
+                and _ATTENTION.get() == id(attention)
+                and x.device == device
+                and x.dtype == torch.float32
+                and len(attention.window_size) == 2
+            )
             if not valid:
                 handle.hits["original_mask_construction"] += 1
                 return original(x)
-            key = (tuple(x.shape[1:3]), str(x.device), str(x.dtype),
-                   tuple(attention.window_size), tuple(attention.total_window_size),
-                   tuple(attention.shift_size), tuple(attention.dilated_size))
+            key = (
+                tuple(x.shape[1:3]),
+                str(x.device),
+                str(x.dtype),
+                tuple(attention.window_size),
+                tuple(attention.total_window_size),
+                tuple(attention.shift_size),
+                tuple(attention.dilated_size),
+            )
             with handle.lock:
                 cache = handle.cache[id(attention)]
                 if key in cache:
@@ -327,6 +370,7 @@ def install(model, *, preload_constants=True, cache_masks=True,
                 handle.cached_mask_bytes += size
                 handle.hits["mask_cache_miss_original_construction"] += 1
                 return mask
+
         return create_mask
 
     try:
@@ -341,28 +385,48 @@ def install(model, *, preload_constants=True, cache_masks=True,
                 with torch.no_grad():
                     for attribute in ("sin1", "cos1", "sin2", "cos2"):
                         value = getattr(rope, attribute)
-                        if (not torch.is_tensor(value) or value.requires_grad
-                                or value.dtype != torch.float32):
+                        if (
+                            not torch.is_tensor(value)
+                            or value.requires_grad
+                            or value.dtype != torch.float32
+                        ):
                             raise RuntimeError("Expected immutable FP32 RoPE constants")
                         handle._set(rope, attribute, value.to(device=device))
                     scale = attention.scale
-                    if not torch.is_tensor(scale) or scale.requires_grad or scale.dtype != torch.float32:
+                    if (
+                        not torch.is_tensor(scale)
+                        or scale.requires_grad
+                        or scale.dtype != torch.float32
+                    ):
                         raise RuntimeError("Expected immutable FP32 attention scale")
                     handle._set(attention, "scale", scale.to(device=device))
-            handle._set(block, "forward", types.MethodType(
-                block_wrapper(block.forward, id(attention)), block))
-            handle._set(attention, "forward", types.MethodType(
-                attention_wrapper(attention.forward, id(block), name), attention))
-            handle._set(attention, "create_mask", types.MethodType(
-                mask_wrapper(attention.create_mask, name), attention))
-            handle.rows.append({
-                "name": name, "retain_mean": name == retain_mean_name,
-                "retain_mask": name == retain_mask_name,
-                "window": list(attention.window_size), "shift": list(attention.shift_size),
-                "head_dim": attention.dim // attention.num_heads,
-                "observed_call_fallback": "original full attention and original mask",
-                "direct_attention_call_fallback": "original full attention and original mask",
-            })
+            handle._set(
+                block,
+                "forward",
+                types.MethodType(block_wrapper(block.forward, id(attention)), block),
+            )
+            handle._set(
+                attention,
+                "forward",
+                types.MethodType(attention_wrapper(attention.forward, id(block), name), attention),
+            )
+            handle._set(
+                attention,
+                "create_mask",
+                types.MethodType(mask_wrapper(attention.create_mask, name), attention),
+            )
+            handle.rows.append(
+                {
+                    "name": name,
+                    "retain_mean": name == retain_mean_name,
+                    "retain_mask": name == retain_mask_name,
+                    "window": list(attention.window_size),
+                    "shift": list(attention.shift_size),
+                    "head_dim": attention.dim // attention.num_heads,
+                    "observed_call_fallback": "original full attention and original mask",
+                    "direct_attention_call_fallback": "original full attention and original mask",
+                }
+            )
         handle._set(model, "_ascend_static_handle", handle)
         if tuple(id(p) for p in model.parameters()) != before_parameters:
             raise RuntimeError("Parameter identity changed unexpectedly")

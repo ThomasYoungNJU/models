@@ -1,5 +1,5 @@
-from flag_gems.fengwu_dispatch import kg_eligible,kg_variant
-from flag_gems.fengwu_operators import kg_add_direct_forward,kg_add_forward
+from flag_gems.fengwu_dispatch import kg_eligible, kg_variant
+from flag_gems.fengwu_operators import kg_add_direct_forward, kg_add_forward
 import logging
 
 import torch
@@ -17,17 +17,13 @@ def add_func(x, y, alpha):
     return x + y * alpha
 
 
-@pointwise_dynamic(
-    is_tensor=[True, False, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[True, False, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def add_func_tensor_scalar(x, y, alpha):
     return x + y * alpha
 
 
-@pointwise_dynamic(
-    is_tensor=[False, True, False], promotion_methods=[(0, 1, "DEFAULT")]
-)
+@pointwise_dynamic(is_tensor=[False, True, False], promotion_methods=[(0, 1, "DEFAULT")])
 @triton.jit
 def add_func_scalar_tensor(x, y, alpha):
     return x + y * alpha
@@ -45,15 +41,11 @@ add_func_scalar_tensor.register_complex(
 
 def add(A, B, *, alpha=1):
     # Only locally measured exact contracts; original implementation below.
-    if kg_eligible('add', A, B, alpha=alpha):
-        return kg_add_forward(A,B,alpha)
+    if kg_eligible("add", A, B, alpha=alpha):
+        return kg_add_forward(A, B, alpha)
     logger.debug("GEMS ADD")
-    A_is_complex = (isinstance(A, torch.Tensor) and A.is_complex()) or isinstance(
-        A, complex
-    )
-    B_is_complex = (isinstance(B, torch.Tensor) and B.is_complex()) or isinstance(
-        B, complex
-    )
+    A_is_complex = (isinstance(A, torch.Tensor) and A.is_complex()) or isinstance(A, complex)
+    B_is_complex = (isinstance(B, torch.Tensor) and B.is_complex()) or isinstance(B, complex)
     if A_is_complex or B_is_complex:
         if A_is_complex and B_is_complex:
             Ar = torch.view_as_real(A)
@@ -100,8 +92,8 @@ def add(A, B, *, alpha=1):
 
 def add_(A, B, *, alpha=1):
     # Only locally measured exact contracts; original implementation below.
-    if kg_eligible('add_', A, B, alpha=alpha):
-        return kg_add_direct_forward(A,B,alpha)
+    if kg_eligible("add_", A, B, alpha=alpha):
+        return kg_add_direct_forward(A, B, alpha)
     logger.debug("GEMS ADD_")
     if isinstance(A, torch.Tensor) and isinstance(B, torch.Tensor):
         if B.device != A.device:
@@ -114,10 +106,15 @@ def add_(A, B, *, alpha=1):
     else:
         raise ValueError("Unreachable.")
 
+
 # Personal deep optimization; prior implementation remains fallback.
 from flag_gems.fengwu_dispatch import kg_deep_eligible
 from flag_gems.fengwu_operators import kg_deep_add_forward
-_kgd_prior_add_=add_
-def add_(A,B,*,alpha=1):
-    if kg_deep_eligible('add_',A,B,alpha=alpha):return kg_deep_add_forward(A,B,alpha=alpha)
-    return _kgd_prior_add_(A,B,alpha=alpha)
+
+_kgd_prior_add_ = add_
+
+
+def add_(A, B, *, alpha=1):
+    if kg_deep_eligible("add_", A, B, alpha=alpha):
+        return kg_deep_add_forward(A, B, alpha=alpha)
+    return _kgd_prior_add_(A, B, alpha=alpha)
